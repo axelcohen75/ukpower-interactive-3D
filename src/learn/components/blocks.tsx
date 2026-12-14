@@ -1,0 +1,85 @@
+import { useState, type ReactNode } from "react";
+import { usePrefs, useT } from "../prefs";
+import type { Pitfall, QuizItem } from "../notions/types";
+
+export function Analogy({ children }: { children: ReactNode }) {
+  const t = useT();
+  return (
+    <aside className="lr-callout lr-callout-analogy">
+      <div className="lr-callout-label">{t({ en: "Think of it like this", fr: "Pour te le représenter" })}</div>
+      {children}
+    </aside>
+  );
+}
+
+export function KeyIdea({ children }: { children: ReactNode }) {
+  const t = useT();
+  return (
+    <aside className="lr-callout lr-callout-key">
+      <div className="lr-callout-label">{t({ en: "Key idea", fr: "L'idée clé" })}</div>
+      {children}
+    </aside>
+  );
+}
+
+export function Warning({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <aside className="lr-callout lr-callout-warn">
+      <div className="lr-callout-label">{title}</div>
+      {children}
+    </aside>
+  );
+}
+
+export function Pitfalls({ items }: { items: Pitfall[] }) {
+  const t = useT();
+  return (
+    <section className="lr-section">
+      <h2>{t({ en: "Where people go wrong", fr: "Les pièges classiques" })}</h2>
+      <ol className="lr-pitfalls">
+        {items.map((p, i) => (
+          <li key={i}>
+            <div className="lr-myth">{t(p.myth)}</div>
+            <div className="lr-truth">{t(p.truth)}</div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function QuizQuestion({ item, index }: { item: QuizItem; index: number }) {
+  const [open, setOpen] = useState(false);
+  const t = useT();
+  return (
+    <li className="lr-quiz-item">
+      <div className="lr-quiz-q">
+        <span className="lr-quiz-num">{index + 1}</span>
+        {t(item.q)}
+      </div>
+      {open ? (
+        <div className="lr-quiz-a">{t(item.a)}</div>
+      ) : (
+        <button className="lr-btn-ghost" onClick={() => setOpen(true)}>
+          {t({ en: "Show the answer", fr: "Voir la réponse" })}
+        </button>
+      )}
+    </li>
+  );
+}
+
+export function Quiz({ items }: { items: QuizItem[] }) {
+  const t = useT();
+  const lang = usePrefs((s) => s.lang);
+  return (
+    <section className="lr-section">
+      <h2>{t({ en: "Test yourself", fr: "Teste-toi" })}</h2>
+      {/* keyed by language so revealed answers reset cleanly when switching */}
+      <ol className="lr-quiz" key={lang}>
+        {items.map((item, i) => (
+          <QuizQuestion key={i} item={item} index={i} />
+        ))}
+      </ol>
+    </section>
+  );
+}

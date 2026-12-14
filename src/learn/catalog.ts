@@ -1,0 +1,213 @@
+import type { L } from "./prefs";
+
+export interface CatalogNotion {
+  slug: string;
+  title: L;
+  /** 3D Lab scenario this notion maps to, if any (see sim/scenarios.ts). */
+  lab?: string;
+}
+
+export interface Chapter {
+  id: string;
+  title: L;
+  blurb: L;
+  notions: CatalogNotion[];
+}
+
+const n = (slug: string, en: string, fr: string, lab?: string): CatalogNotion => ({
+  slug,
+  title: { en, fr },
+  lab,
+});
+
+// Mirrors the "Power" page in Notion, chapter by chapter. Only notions with
+// real content in the notes are listed; empty placeholders are left out.
+export const CHAPTERS: Chapter[] = [
+  {
+    id: "fundamentals",
+    title: { en: "Power Fundamentals", fr: "Les fondamentaux" },
+    blurb: {
+      en: "Why electricity behaves like no other commodity, and the physics behind it.",
+      fr: "Pourquoi l'électricité ne ressemble à aucune autre commodity, et la physique derrière.",
+    },
+    notions: [
+      n("power-is-different", "What makes power different from other commodities", "Ce qui rend l'électricité unique parmi les commodities"),
+      n("physics", "Physics that actually shapes the market", "La physique qui façonne le marché"),
+      n("ac-vs-dc", "AC vs DC: what's actually flowing", "AC vs DC : ce qui circule vraiment"),
+      n("how-big-is-a-megawatt", "How big is a megawatt?", "Un megawatt, c'est gros comment ?"),
+      n("metrics-recap", "Metrics recap", "Récap des unités"),
+    ],
+  },
+  {
+    id: "system",
+    title: { en: "The Electricity System", fr: "Le système électrique" },
+    blurb: {
+      en: "Generation, transmission, distribution, demand — and frequency holding it all together.",
+      fr: "Production, transport, distribution, demande — et la fréquence qui tient le tout.",
+    },
+    notions: [
+      n("four-stages", "The 4 stages of the electricity system", "Les 4 étapes du système électrique"),
+      n("generation", "What does 'generation' mean?", "Que veut dire « generation » ?"),
+      n("comparing-generation", "How to compare generation sources", "Comparer les sources de production"),
+      n("generation-fleet", "The generation fleet", "Le parc de production"),
+      n("demand", "What does 'demand' mean?", "Que veut dire « demand » ?"),
+      n("transmission", "What does 'transmission' mean?", "Le transport (transmission)"),
+      n("distribution", "What does 'distribution' mean?", "La distribution"),
+      n("frequency", "What is frequency, and why does it matter?", "La fréquence, et pourquoi elle compte"),
+    ],
+  },
+  {
+    id: "price-formation",
+    title: { en: "Price Formation", fr: "Formation des prix" },
+    blurb: {
+      en: "Marginal cost, the merit order, and how one plant sets the price for everyone.",
+      fr: "Coût marginal, merit order, et comment une seule centrale fixe le prix pour tous.",
+    },
+    notions: [
+      n("marginal-pricing", "Marginal pricing mechanism", "Le mécanisme du prix marginal"),
+      n("capex-vs-srmc", "CAPEX vs short-run marginal cost", "CAPEX vs short-run marginal cost"),
+      n("generation-stack", "The generation stack & merit order", "Generation stack & merit order"),
+      n("setting-the-price", "Setting the electricity price", "Comment se fixe le prix de l'électricité"),
+      n("wholesale-market", "The wholesale market", "Le marché de gros"),
+      n("daily-price-shape", "Typical electricity price over a day", "Le prix typique sur une journée"),
+    ],
+  },
+  {
+    id: "gb-architecture",
+    title: { en: "GB Market Architecture", fr: "Architecture du marché GB" },
+    blurb: {
+      en: "Who does what in GB power, and the clock every product is built on.",
+      fr: "Qui fait quoi sur le marché GB, et l'horloge sur laquelle tout produit est construit.",
+    },
+    notions: [
+      n("gb-market-evolution", "Evolution of the GB electricity market", "Évolution du marché électrique GB"),
+      n("market-layout", "Layout of the market", "Organisation du marché"),
+      n("whos-who", "Who's who: parties & institutions", "Qui fait quoi : acteurs & institutions"),
+      n("efa-day", "Settlement periods & EFA day", "Settlement periods & EFA day"),
+      n("timeline-to-delivery", "Timeline to delivery", "Chronologie jusqu'à la livraison"),
+    ],
+  },
+  {
+    id: "trading",
+    title: { en: "Trading Products & Venues", fr: "Produits & lieux de trading" },
+    blurb: {
+      en: "OTC vs exchange, the curve, day-ahead and intraday, and the reference prices.",
+      fr: "OTC vs exchange, la courbe, le day-ahead et l'intraday, et les prix de référence.",
+    },
+    notions: [
+      n("otc-vs-exchange", "OTC vs exchange", "OTC vs exchange"),
+      n("curve-market", "Curve market: forwards & futures", "Marché de la courbe : forwards & futures"),
+      n("spot-da-id", "Spot market: day-ahead & intraday", "Marché spot : day-ahead & intraday"),
+      n("spot-auctions", "Spot market: auction trading", "Marché spot : les enchères"),
+      n("spot-continuous", "Spot market: continuous trading", "Marché spot : le trading continu"),
+      n("contract-notification", "Contract notification & submission deadlines", "Notification des contrats & deadlines"),
+      n("reference-prices", "Market reference prices: DA, MIP, System Price", "Prix de référence : DA, MIP, System Price"),
+    ],
+  },
+  {
+    id: "balancing",
+    title: { en: "Balancing Mechanism", fr: "Balancing Mechanism" },
+    blurb: {
+      en: "How NESO keeps the system balanced after gate closure, unit by unit.",
+      fr: "Comment NESO équilibre le système après la gate closure, unité par unité.",
+    },
+    notions: [
+      n("bm-concept", "The Balancing Mechanism: general concept", "Le Balancing Mechanism : principe"),
+      n("fpn", "FPN: physical vs contractual position", "FPN : position physique vs contractuelle"),
+      n("bm-units", "BM Units: primary, secondary & naming", "Les BM Units : primaires, secondaires & nommage"),
+      n("bmu-parameters", "BMU physical parameters", "Paramètres physiques des BMU"),
+      n("bod-ladder", "Bids, Offers & the BOD ladder", "Bids, offers & l'échelle BOD"),
+      n("boas", "BOAs: instructions, spot points & delivery", "BOA : instructions, spot points & livraison"),
+      n("constraints", "Technical and network constraints", "Contraintes techniques et réseau"),
+      n("ancillary-services", "Introduction to ancillary services", "Introduction aux ancillary services"),
+      n("neso-trades", "NESO trades, PGBT, SO-to-SO & BSAD", "NESO trades, PGBT, SO-to-SO & BSAD"),
+      n("system-stress", "System stress: from margin warnings to load shedding", "Tension système : des margin warnings au délestage"),
+    ],
+  },
+  {
+    id: "imbalance",
+    title: { en: "Imbalance Settlement", fr: "Imbalance Settlement" },
+    blurb: {
+      en: "What happens when your physical position doesn't match your contracts.",
+      fr: "Ce qui se passe quand ta position physique ne colle pas à tes contrats.",
+    },
+    notions: [
+      n("imbalance-settlement", "What imbalance settlement is", "Qu'est-ce que l'imbalance settlement"),
+      n("imbalance-volume", "Imbalance volume: long / short", "Volume d'imbalance : long / short"),
+      n("cash-out", "Cash-out price (System Price)", "Le prix de cash-out (System Price)"),
+      n("imbalance-pricing", "How imbalance pricing works", "Comment se calcule le prix d'imbalance"),
+    ],
+  },
+  {
+    id: "assets",
+    title: { en: "Assets & Revenues", fr: "Actifs & revenus" },
+    blurb: {
+      en: "How a plant or a battery actually makes money: the revenue stack.",
+      fr: "Comment une centrale ou une batterie gagne vraiment de l'argent : le revenue stack.",
+    },
+    notions: [
+      n("revenue-stack", "The revenue stack", "Le revenue stack"),
+      n("support-schemes", "Support schemes: CfD, RO & REGOs", "Mécanismes de soutien : CfD, RO & REGO"),
+      n("cfd-impact", "Impact of CfDs on the market", "L'impact des CfD sur le marché"),
+      n("capacity-market", "The Capacity Market", "Le Capacity Market"),
+      n("storage", "Storage assets", "Les actifs de stockage"),
+    ],
+  },
+  {
+    id: "weather",
+    title: { en: "Weather & System Stress", fr: "Météo & tension du système" },
+    blurb: {
+      en: "The weather patterns that push the GB system to its limits — playable in the Lab.",
+      fr: "Les situations météo qui poussent le système GB à ses limites — jouables dans le Lab.",
+    },
+    notions: [
+      n("heatwaves", "Heatwaves: thermal generation constraints", "Canicules : contraintes sur le thermique", "heatwave"),
+      n("wind-droughts", "Wind droughts (Dunkelflaute)", "Sécheresses de vent (Dunkelflaute)", "windDrought"),
+      n("solar-eclipses", "Solar eclipses", "Éclipses solaires", "eclipse"),
+      n("cold-snaps", "Cold snaps", "Vagues de froid", "coldSnap"),
+    ],
+  },
+  {
+    id: "res-trading",
+    title: { en: "RES Trading", fr: "RES Trading" },
+    blurb: {
+      en: "PPAs, capture prices and the costs of trading intermittent renewables.",
+      fr: "PPA, capture prices et les coûts du trading de renouvelables intermittents.",
+    },
+    notions: [
+      n("what-res-traders-do", "What RES traders do", "Le métier de trader RES"),
+      n("ppa", "PPAs (Power Purchase Agreements)", "Les PPA (Power Purchase Agreements)"),
+      n("hybrid-ppa", "Hybrid PPAs", "Les PPA hybrides"),
+      n("capture-price", "Capture price & cannibalisation", "Capture price & cannibalisation"),
+      n("shape", "Shape value, shape cost & shape risk", "Shape value, shape cost & shape risk"),
+      n("profile-cost", "Profile cost", "Profile cost"),
+      n("balancing-cost", "Balancing cost", "Balancing cost"),
+      // The next three may describe desk-specific methodology: review the
+      // notes for anything internal before writing them up publicly.
+      n("res-mtm", "RES mark-to-market", "Mark-to-market RES"),
+      n("booking-structure", "Booking structure", "Booking structure"),
+      n("risk-blocs", "Risk blocs & sensitivities", "Risk blocs & sensibilités"),
+    ],
+  },
+  {
+    id: "derivatives",
+    title: { en: "Derivatives", fr: "Dérivés" },
+    blurb: {
+      en: "Gas–power links and cross-commodity structures.",
+      fr: "Les liens gaz–power et les structures cross-commodity.",
+    },
+    notions: [
+      n("gas-power-link", "The gas ↔ power link", "Le lien gaz ↔ power"),
+      n("cross-commodity-swap", "Cross-commodity swaps", "Les swaps cross-commodity"),
+    ],
+  },
+];
+
+export function findNotion(slug: string) {
+  for (let ci = 0; ci < CHAPTERS.length; ci++) {
+    const chapter = CHAPTERS[ci];
+    const notion = chapter.notions.find((x) => x.slug === slug);
+    if (notion) return { chapter, chapterNumber: ci + 1, notion };
+  }
+  return null;
+}
