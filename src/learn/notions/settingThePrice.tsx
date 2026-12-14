@@ -1,5 +1,6 @@
 /* eslint-disable react/only-export-components -- content module: exports one data object whose fields are its page components */
-import { Analogy, Fact, KeyIdea, RealWorld } from "../components/blocks";
+import { Analogy, Fact, KeyIdea, RealWorld, Sources, type SourceLink } from "../components/blocks";
+import { SrmcWidget } from "../widgets/SrmcWidget";
 import { MeritOrderWidget } from "../widgets/MeritOrderWidget";
 import type { Lang } from "../prefs";
 import type { NotionContent } from "./types";
@@ -225,6 +226,17 @@ function Simple({ lang }: { lang: Lang }) {
   );
 }
 
+const SOURCES: SourceLink[] = [
+  { label: "RTE, Bilan électrique 2024 (synthèse)", url: "https://analysesetdonnees.rte-france.com/bilan-electrique-2024/synthese" },
+  { label: "HMRC, Excise Notice CCL16: a guide to carbon price floor (CPS rates)", url: "https://www.gov.uk/government/publications/excise-notice-ccl16-a-guide-to-carbon-price-floor/excise-notice-ccl16-a-guide-to-carbon-price-floor" },
+  { label: "Wikipedia: Merit order (incl. Sensfuß, Ragwitz & Genoese, Energy Policy, 2008)", url: "https://en.wikipedia.org/wiki/Merit_order" },
+  { label: "Wikipedia: New Electricity Trading Arrangements (NETA)", url: "https://en.wikipedia.org/wiki/New_Electricity_Trading_Arrangements" },
+  { label: "Wikipedia: Electricity market (pay-as-clear vs pay-as-bid, GB Capacity Market)", url: "https://en.wikipedia.org/wiki/Electricity_market" },
+  { label: "Wikipedia: Electricity in Great Britain", url: "https://en.wikipedia.org/wiki/Electricity_sector_in_the_United_Kingdom" },
+  { label: "EPEX SPOT", url: "https://www.epexspot.com" },
+  { label: "Nord Pool (N2EX)", url: "https://www.nordpoolgroup.com" },
+];
+
 function Detailed({ lang }: { lang: Lang }) {
   if (lang === "fr") {
     return (
@@ -236,73 +248,154 @@ function Detailed({ lang }: { lang: Lang }) {
           basse la nuit, en hausse le matin, au plus haut en début de soirée, en baisse ensuite.
         </p>
         <UnitsTable lang={lang} />
-
-        <h2>Exemple à 14:00</h2>
-        <ul>
-          <li>
-            Demande = <b>50 MW</b> (soit 50 MWh à fournir entre 14h et 15h).
-          </li>
-          <li>
-            Journée venteuse : l'éolien tourne à pleine capacité, <b>20 MW</b>.
-          </li>
-          <li>
-            Les <b>30 MW</b> restants sont couverts par le nucléaire (capacité 50 MW).
-          </li>
-          <li>Le gaz n'est pas appelé : son SRMC est plus élevé, et le merit order appelle d'abord le moins cher.</li>
-        </ul>
+        <p>
+          À 14:00, la demande est de <b>50 MW</b> (soit 50 MWh à fournir entre 14h et 15h). Journée venteuse : l'éolien
+          tourne à pleine capacité, <b>20 MW</b>. Les <b>30 MW</b> restants viennent du nucléaire, et le gaz n'est pas
+          appelé.
+        </p>
 
         <h2>Le test du « MWh de plus »</h2>
         <p>
           Le prix se définit par une question : <i>combien coûterait un MWh supplémentaire, maintenant ?</i> Pour le
           produire, il faudrait demander au nucléaire de monter d'1 MW pendant une heure, ce qui coûte <b>£2</b>. Le prix
           à 14:00 est donc de <b>£2/MWh</b>, et c'est <b>le nucléaire qui fixe le prix</b> : c'est lui qui absorbe la
-          dernière variation de demande.
+          dernière variation de demande. En économie, c'est la définition même du coût marginal du système.
         </p>
+        <p>
+          Sur la journée, la centrale marginale change : l'éolien la nuit (£1), le nucléaire en journée (£2), les turbines
+          gaz au pic du soir (£4), le peaker un soir sans vent (£6). Si même le peaker ne suffit pas, aucun prix ne clear
+          dans ce modèle : c'est là qu'interviennent le scarcity pricing et le Balancing Mechanism.
+        </p>
+        <MeritOrderWidget />
 
-        <h2>Sur toute la journée</h2>
+        <h2>Dans la vraie vie, le prix sort d'une enchère</h2>
+        <p>
+          La GB n'a plus de pool central depuis <b>NETA, le 27 mars 2001</b> : l'électricité se vend en bilatéral (OTC) ou
+          sur des exchanges. Le prix « de référence » de la veille sort des <b>enchères day-ahead</b> d'EPEX SPOT et de
+          Nord Pool (N2EX), et chacune applique exactement la logique du widget :
+        </p>
         <ul>
           <li>
-            <b>Demande la plus basse</b> (la nuit) : l'éolien seul suffit, il fixe le prix (£1).
+            L'exchange empile tous les <b>ordres de vente</b>, du moins cher au plus cher : c'est la courbe d'offre, le
+            merit order.
           </li>
           <li>
-            <b>Journée</b> : le nucléaire est marginal (£2).
+            Il empile tous les <b>ordres d'achat</b>, du plus offrant au moins offrant : c'est la courbe de demande. Elle
+            n'est pas parfaitement verticale, car certains acheteurs (industriels, stockage) ne veulent acheter qu'en
+            dessous d'un certain prix.
           </li>
           <li>
-            <b>Pic du soir</b> : les turbines gaz deviennent marginales (£4). Un soir moins venteux, le peaker doit tourner
-            et le prix grimpe à £6.
-          </li>
-          <li>
-            Si même le peaker ne suffit pas, aucun prix ne « clear » dans ce modèle simple. Dans la réalité, c'est là
-            qu'interviennent le scarcity pricing et le Balancing Mechanism (chapitres suivants).
+            Le <b>clearing price</b> est à l'intersection des deux courbes. Tous les ordres exécutés sont payés à ce prix :
+            c'est le <b>pay-as-clear</b>.
           </li>
         </ul>
-        <MeritOrderWidget />
+        <p>
+          Comme EPEX et N2EX ont chacun leur carnet d'ordres, il n'y a pas <i>un</i> prix day-ahead GB mais plusieurs. Si
+          deux enchères divergent trop, les traders achètent sur la moins chère et vendent sur l'autre, ce qui rapproche
+          les prix.
+        </p>
+        <p>
+          Les offres des producteurs ne sont pas non plus exactement leur SRMC. Une centrale qui doit démarrer paie un coût
+          de démarrage et doit tourner un minimum d'heures : elle préfère vendre un <b>bloc</b> de plusieurs heures
+          (ordres « block »). Une batterie ou un barrage n'ont presque pas de coût de production, mais l'énergie vendue
+          maintenant ne pourra plus être vendue plus tard : ils offrent à leur <b>coût d'opportunité</b>.
+        </p>
+
+        <h2>D'où viennent les marches : le SRMC d'une centrale gaz</h2>
+        <p>
+          En GB, la centrale marginale est le plus souvent une CCGT au gaz. Même en 2024, quand l'éolien a fourni environ
+          30 % de la production et le gaz un peu plus de 25 %, le gaz restait la technologie qui « ferme » le stack la
+          plupart des heures. Son SRMC se calcule ainsi :
+        </p>
+        <p className="lr-formula">
+          SRMC = prix du gaz ÷ rendement + prix du carbone × 0,184 ÷ rendement + O&M variable
+        </p>
+        <ul>
+          <li>
+            Le <b>prix du gaz</b> (NBP) est coté en pence par therm. 1 therm = 29,3071 kWh, donc 90 p/therm ≈ £30,7 par MWh
+            de gaz.
+          </li>
+          <li>
+            Le <b>rendement</b> dit combien de MWh de gaz il faut pour un MWh d'électricité : environ 50 à 58 % pour une
+            CCGT, 35 à 40 % pour un peaker (OCGT). À 53 %, il faut 1,89 MWh de gaz par MWh produit.
+          </li>
+          <li>
+            Le <b>carbone</b> : brûler un MWh de gaz émet environ 0,184 tCO₂. Les producteurs GB paient le prix du{" "}
+            <b>UK ETS</b> plus le <b>Carbon Price Support</b>, une taxe de £18/tCO₂ (le taux officiel pour le gaz est de
+            £3,31 par MWh de gaz brûlé, ce qui revient au même).
+          </li>
+        </ul>
+        <p>
+          L'écart entre le prix de l'électricité et ce SRMC s'appelle le <b>clean spark spread</b> (« clean » car il
+          inclut le carbone). Positif, la centrale gagne de l'argent à tourner ; négatif, elle reste à l'arrêt.
+        </p>
+        <SrmcWidget />
+        <p>
+          Conséquence directe : comme le gaz est le plus souvent marginal, <b>le prix de l'électricité GB suit le prix du
+          gaz</b>. Quand le NBP double, le SRMC des CCGT bondit, et avec lui le prix payé à <i>toutes</i> les centrales,
+          y compris l'éolien et le nucléaire.
+        </p>
 
         <h2>Pourquoi tout le monde touche le même prix</h2>
         <p>
           Dans un marché concurrentiel, une centrale qui demanderait plus que le prix marginal se ferait concurrencer
           par une autre ayant de la capacité libre, et personne ne produit en dessous de son coût. Le seul prix stable est
-          donc celui de la centrale marginale, payé à <b>toutes</b> les centrales appelées (voir{" "}
+          celui de la centrale marginale, payé à <b>toutes</b> les centrales appelées (voir{" "}
           <i>Le mécanisme du prix marginal</i>).
         </p>
         <p>
-          Conséquence importante : quand le gaz fixe le prix à £4, le nucléaire gagne £2/MWh au-dessus de son coût de
-          fonctionnement. Cette marge (l'<b>inframarginal rent</b>) est ce qui permet aux centrales à faible SRMC de
-          rembourser leur CAPEX.
+          À noter : le pay-as-clear n'est pas universel. En GB, le <b>Balancing Mechanism</b> fonctionne en{" "}
+          <b>pay-as-bid</b> : chaque action acceptée par NESO est payée à son propre prix, pas à un prix commun.
+        </p>
+
+        <h2>Inframarginal rent, « missing money » et Capacity Market</h2>
+        <p>
+          Quand le gaz fixe le prix à £4, le nucléaire gagne £2 par MWh au-dessus de son coût de fonctionnement. Cette marge
+          est l'<b>inframarginal rent</b> : c'est elle qui rembourse le CAPEX des centrales à faible SRMC.
+        </p>
+        <p>
+          Le problème se pose pour la centrale la plus chère. Un peaker n'est marginal que quelques heures par an, et quand
+          il l'est, le prix égale son propre coût : sa rente est presque nulle. Il ne peut couvrir ses coûts fixes que
+          grâce à quelques heures de prix très élevés en période de pénurie. Si ces pics sont plafonnés ou trop rares,
+          personne ne finance les centrales dont le système a besoin pour les pires heures de l'année : c'est le problème
+          du <b>« missing money »</b>.
+        </p>
+        <p>
+          La réponse de la GB est le <b>Capacity Market</b>, introduit avec l'Electricity Market Reform : on paie des
+          centrales (et du stockage, de la flexibilité) pour <i>être disponibles</i>, au nom de la sécurité
+          d'approvisionnement, en plus de ce qu'elles gagnent en vendant de l'énergie.
+        </p>
+
+        <h2>Le « merit order effect »</h2>
+        <p>
+          Les renouvelables ont un coût marginal quasi nul : elles se placent en bas du stack et poussent toute la courbe
+          d'offre vers la droite. À demande égale, l'intersection se fait plus bas, sur une centrale moins chère. C'est ce
+          que tu vois dans le widget en montant le vent.
+        </p>
+        <p>
+          L'effet a été mesuré. Sensfuß, Ragwitz et Genoese (<i>Energy Policy</i>, 2008) ont estimé qu'en Allemagne, les
+          renouvelables faisaient baisser le prix de la bourse d'environ <b>10 % en moyenne</b>, et jusqu'à{" "}
+          <b>40 % en début d'après-midi</b>, quand le solaire produit le plus.
+        </p>
+        <p>
+          Le revers de la médaille : plus il y a d'éolien et de solaire, plus ils produisent tous en même temps, et plus ils
+          font baisser le prix précisément aux heures où ils vendent. C'est la <b>cannibalisation</b>, au cœur du chapitre
+          RES Trading.
         </p>
         <Real lang={lang} />
 
         <h2>Les simplifications assumées</h2>
         <ul>
           <li>Une vraie centrale nucléaire ne passe pas instantanément de 0 à 100 %.</li>
-          <li>La production éolienne dépend de la météo (et s'il n'y a pas de vent ?).</li>
-          <li>Le stockage (batteries) n'est pas pris en compte.</li>
+          <li>La production éolienne dépend de la météo.</li>
+          <li>Le stockage, les interconnexions et la demande flexible ne sont pas modélisés.</li>
           <li>
-            Les vrais marchés ont bien plus de centrales et de complexité, mais la logique de fond (merit order + prix
-            marginal) est la même sur le marché de gros GB et ailleurs.
+            Le modèle ignore le réseau : en vrai, une contrainte de transport peut obliger NESO à rappeler une centrale plus
+            chère à un endroit précis, ce qui se règle dans le Balancing Mechanism.
           </li>
         </ul>
         <Facts lang={lang} />
+        <Sources items={SOURCES} />
       </>
     );
   }
@@ -315,77 +408,152 @@ function Detailed({ lang }: { lang: Lang }) {
         morning, peaking in the early evening, falling again at night.
       </p>
       <UnitsTable lang={lang} />
-
-      <h2>Example at 14:00</h2>
-      <ul>
-        <li>
-          Demand = <b>50 MW</b> (i.e. 50 MWh needed between 2 and 3pm).
-        </li>
-        <li>
-          It's a windy day, so wind runs at full capacity: <b>20 MW</b>.
-        </li>
-        <li>
-          The remaining <b>30 MW</b> is covered by nuclear (capacity 50 MW).
-        </li>
-        <li>Gas isn't needed: it has a higher SRMC, and the merit order dispatches cheaper generation first.</li>
-      </ul>
+      <p>
+        At 14:00, demand is <b>50 MW</b> (i.e. 50 MWh needed between 2 and 3pm). It's a windy day, so wind runs at full
+        capacity: <b>20 MW</b>. The remaining <b>30 MW</b> comes from nuclear, and gas isn't needed.
+      </p>
 
       <h2>The one-extra-MWh test</h2>
       <p>
         The price is defined by one question: <i>what would one more MWh cost, right now?</i> Producing it would mean
         asking nuclear to ramp up by 1 MW for an hour, which costs <b>£2</b>. So the price at 14:00 is <b>£2/MWh</b>, and{" "}
-        <b>nuclear sets the price</b>: it's the unit absorbing the last change in demand.
+        <b>nuclear sets the price</b>: it's the unit absorbing the last change in demand. In economic terms, that's the
+        very definition of the system's marginal cost.
       </p>
+      <p>
+        Across the day, the marginal plant changes: wind overnight (£1), nuclear during the day (£2), gas turbines at the
+        evening peak (£4), the peaker on a still evening (£6). If even the peaker isn't enough, no price clears in this
+        model: that's where scarcity pricing and the Balancing Mechanism come in.
+      </p>
+      <MeritOrderWidget />
 
-      <h2>Across the full day</h2>
+      <h2>In real life, the price comes out of an auction</h2>
+      <p>
+        GB has had no central pool since <b>NETA, on 27 March 2001</b>: power is sold bilaterally (OTC) or on exchanges.
+        The day-before "reference" price comes out of the <b>day-ahead auctions</b> run by EPEX SPOT and Nord Pool (N2EX),
+        and each one applies exactly the logic of the widget:
+      </p>
       <ul>
         <li>
-          <b>Lowest demand</b> (overnight): wind alone can cover it, so wind sets the price (£1).
+          The exchange stacks every <b>sell order</b> from cheapest to most expensive: that's the supply curve, the merit
+          order.
         </li>
         <li>
-          <b>Daytime</b>: nuclear is marginal (£2).
+          It stacks every <b>buy order</b> from highest to lowest bid: that's the demand curve. It isn't perfectly vertical,
+          because some buyers (industrials, storage) only want to buy below a certain price.
         </li>
         <li>
-          <b>Evening peak</b>: gas turbines become marginal (£4). On a less windy evening the peaker must run, and the
-          price spikes to £6.
-        </li>
-        <li>
-          If even the peaker isn't enough, no price clears in this simple model. In reality that's where scarcity pricing
-          and the Balancing Mechanism come in (later chapters).
+          The <b>clearing price</b> sits where the two curves cross. Every executed order is paid that price: that's{" "}
+          <b>pay-as-clear</b>.
         </li>
       </ul>
-      <MeritOrderWidget />
+      <p>
+        Since EPEX and N2EX each have their own order book, there isn't <i>one</i> GB day-ahead price but several. When two
+        auctions drift too far apart, traders buy on the cheaper one and sell on the other, which pulls prices back
+        together.
+      </p>
+      <p>
+        Generators' offers aren't exactly their SRMC either. A plant that has to start up pays a start-up cost and must run
+        for a minimum number of hours, so it prefers to sell a <b>block</b> of several hours ("block orders"). A battery
+        or a dam has almost no production cost, but energy sold now can't be sold later, so they offer at their{" "}
+        <b>opportunity cost</b>.
+      </p>
+
+      <h2>Where the steps come from: a gas plant's SRMC</h2>
+      <p>
+        In GB, the marginal plant is most often a gas CCGT. Even in 2024, when wind supplied about 30% of generation and gas
+        just over 25%, gas was still the technology "closing" the stack in most hours. Its SRMC works out as:
+      </p>
+      <p className="lr-formula">SRMC = gas price ÷ efficiency + carbon price × 0.184 ÷ efficiency + variable O&M</p>
+      <ul>
+        <li>
+          The <b>gas price</b> (NBP) is quoted in pence per therm. 1 therm = 29.3071 kWh, so 90 p/therm ≈ £30.7 per MWh of
+          gas.
+        </li>
+        <li>
+          <b>Efficiency</b> tells you how many MWh of gas it takes to make a MWh of power: roughly 50–58% for a CCGT, 35–40%
+          for a peaker (OCGT). At 53%, it takes 1.89 MWh of gas per MWh produced.
+        </li>
+        <li>
+          <b>Carbon</b>: burning a MWh of gas emits about 0.184 tCO₂. GB generators pay the <b>UK ETS</b> price plus the{" "}
+          <b>Carbon Price Support</b>, a £18/tCO₂ tax (the official rate for gas is £3.31 per MWh of gas burned, which
+          amounts to the same thing).
+        </li>
+      </ul>
+      <p>
+        The gap between the power price and that SRMC is the <b>clean spark spread</b> ("clean" because it includes
+        carbon). Positive, the plant makes money by running; negative, it stays off.
+      </p>
+      <SrmcWidget />
+      <p>
+        The direct consequence: since gas is most often marginal, <b>the GB power price tracks the gas price</b>. When NBP
+        doubles, CCGTs' SRMC jumps, and so does the price paid to <i>every</i> plant, wind and nuclear included.
+      </p>
 
       <h2>Why everyone gets the same price</h2>
       <p>
-        In a competitive market, a plant asking more than the marginal price gets undercut by one with spare capacity,
-        and nobody produces below cost. The only stable price is the marginal plant's cost, paid to <b>every</b> plant
-        that runs (see <i>Marginal pricing mechanism</i>).
+        In a competitive market, a plant asking more than the marginal price gets undercut by one with spare capacity, and
+        nobody produces below cost. The only stable price is the marginal plant's cost, paid to <b>every</b> plant that
+        runs (see <i>Marginal pricing mechanism</i>).
       </p>
       <p>
-        An important consequence: when gas sets the price at £4, nuclear earns £2/MWh above its running cost. That margin,
-        the <b>inframarginal rent</b>, is how low-SRMC plants pay back their CAPEX.
+        Note that pay-as-clear isn't universal. In GB, the <b>Balancing Mechanism</b> runs <b>pay-as-bid</b>: each action
+        NESO accepts is paid at its own price, not at a common one.
+      </p>
+
+      <h2>Inframarginal rent, "missing money" and the Capacity Market</h2>
+      <p>
+        When gas sets the price at £4, nuclear earns £2 per MWh above its running cost. That margin is the{" "}
+        <b>inframarginal rent</b>, and it's what pays back low-SRMC plants' CAPEX.
+      </p>
+      <p>
+        The problem is the most expensive plant. A peaker is marginal only a few hours a year, and when it is, the price
+        equals its own cost: its rent is close to zero. It can only cover its fixed costs through a handful of very
+        high-priced scarcity hours. If those spikes are capped or too rare, nobody funds the plants the system needs for
+        its worst hours of the year: that's the <b>"missing money"</b> problem.
+      </p>
+      <p>
+        GB's answer is the <b>Capacity Market</b>, introduced with Electricity Market Reform: plants (and storage, and
+        flexibility) are paid to <i>be available</i>, for security of supply, on top of what they earn selling energy.
+      </p>
+
+      <h2>The "merit order effect"</h2>
+      <p>
+        Renewables have near-zero marginal cost: they sit at the bottom of the stack and push the whole supply curve to the
+        right. For the same demand, the curves cross lower, on a cheaper plant. That's what you see in the widget when you
+        raise the wind.
+      </p>
+      <p>
+        The effect has been measured. Sensfuß, Ragwitz and Genoese (<i>Energy Policy</i>, 2008) estimated that in Germany,
+        renewables lowered the exchange price by about <b>10% on average</b>, and by up to <b>40% in the early
+        afternoon</b>, when solar output peaks.
+      </p>
+      <p>
+        The flip side: the more wind and solar there is, the more they all produce at the same time, and the more they push
+        the price down precisely in the hours they sell. That's <b>cannibalisation</b>, at the heart of the RES Trading
+        chapter.
       </p>
       <Real lang={lang} />
 
       <h2>Simplifications acknowledged</h2>
       <ul>
         <li>Real nuclear plants can't ramp instantly from 0 to 100%.</li>
-        <li>Wind output depends on the weather (what if it's not windy?).</li>
-        <li>Battery storage isn't factored into this model.</li>
+        <li>Wind output depends on the weather.</li>
+        <li>Storage, interconnectors and flexible demand aren't modelled.</li>
         <li>
-          Real markets have far more generators and far more complexity, but the underlying logic (merit order + marginal
-          pricing) is the same as in the real GB wholesale market.
+          The model ignores the network: in reality, a transmission constraint can force NESO to call on a more expensive
+          plant in a specific place, which is settled in the Balancing Mechanism.
         </li>
       </ul>
       <Facts lang={lang} />
+      <Sources items={SOURCES} />
     </>
   );
 }
 
 export const settingThePrice: NotionContent = {
   slug: "setting-the-price",
-  minutes: 7,
+  minutes: 14,
   lede: {
     en: "At any moment, the price of electricity is the running cost of the most expensive plant still needed to meet demand, and every plant that runs is paid that same price.",
     fr: "À chaque instant, le prix de l'électricité est le coût de fonctionnement de la centrale la plus chère encore nécessaire pour couvrir la demande, et toutes les centrales appelées touchent ce même prix.",

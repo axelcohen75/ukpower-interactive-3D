@@ -660,6 +660,113 @@ html[data-lr-theme="dark"] {
   min-width: 600px;
 }
 
+/* timeline (one SP, from the forward market to cash-out) */
+.lr-timeline {
+  list-style: none;
+  margin: 12px 0 24px;
+  padding: 0;
+  border-left: 2px solid var(--lr-line);
+}
+
+.lr-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 4px 14px;
+  padding: 8px 0 10px 18px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.lr-timeline li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 15px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lr-bg);
+  border: 2px solid var(--lr-faint);
+}
+
+.lr-timeline li.lr-tl-key::before {
+  background: var(--lr-accent);
+  border-color: var(--lr-accent);
+}
+
+.lr-tl-when {
+  font-weight: 700;
+  color: var(--lr-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.lr-tl-key .lr-tl-when,
+.lr-tl-key .lr-tl-what {
+  color: var(--lr-accent);
+}
+
+.lr-tl-what {
+  font-weight: 650;
+  color: var(--lr-ink);
+}
+
+.lr-tl-detail {
+  color: var(--lr-ink-2);
+  font-size: 14.5px;
+}
+
+/* sources */
+.lr-sources {
+  margin-top: 36px;
+  padding-top: 8px;
+  border-top: 1px solid var(--lr-line);
+}
+
+.lr-sources h2 {
+  font-size: 17px !important;
+  margin: 16px 0 8px !important;
+}
+
+.lr-sources ul {
+  font-size: 14.5px;
+  padding-left: 20px;
+}
+
+.lr-sources a {
+  color: var(--lr-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lr-formula {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14.5px !important;
+  background: var(--lr-soft);
+  border: 1px solid var(--lr-line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--lr-ink);
+  overflow-x: auto;
+}
+
+/* SRMC breakdown bar */
+.lr-stackbar {
+  display: flex;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 14px;
+}
+
+.lr-stat-mid.lr-good {
+  color: #16a34a;
+}
+
+.lr-stat-mid.lr-bad-text {
+  color: var(--lr-bad);
+}
+
 /* lab button */
 .lr-lab-btn {
   display: inline-block;
@@ -1263,5 +1370,8 @@ html[data-lr-theme="dark"] {
   }
   .lr-fact summary {
     flex-wrap: wrap;
+  }
+  .lr-timeline li {
+    grid-template-columns: 1fr;
   }
 }

@@ -49,6 +49,53 @@ export function Fact({ title, children }: { title: string; children: ReactNode }
   );
 }
 
+export interface TimelineStep {
+  when: string;
+  what: string;
+  detail: string;
+  /** Highlight the steps that lock something (gate closure, deadlines). */
+  key?: boolean;
+}
+
+export function Timeline({ steps }: { steps: TimelineStep[] }) {
+  return (
+    <ol className="lr-timeline">
+      {steps.map((s, i) => (
+        <li key={i} className={s.key ? "lr-tl-key" : undefined}>
+          <div className="lr-tl-when">{s.when}</div>
+          <div>
+            <div className="lr-tl-what">{s.what}</div>
+            <div className="lr-tl-detail">{s.detail}</div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export interface SourceLink {
+  label: string;
+  url: string;
+}
+
+export function Sources({ items }: { items: SourceLink[] }) {
+  const t = useT();
+  return (
+    <section className="lr-sources">
+      <h2>{t({ en: "Sources & further reading", fr: "Sources & pour aller plus loin" })}</h2>
+      <ul>
+        {items.map((s) => (
+          <li key={s.url}>
+            <a href={s.url} target="_blank" rel="noopener noreferrer">
+              {s.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function Warning({ title, children }: { title: string; children: ReactNode }) {
   return (
     <aside className="lr-callout lr-callout-warn">

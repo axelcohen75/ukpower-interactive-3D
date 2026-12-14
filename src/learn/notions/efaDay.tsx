@@ -1,5 +1,5 @@
 /* eslint-disable react/only-export-components -- content module: exports one data object whose fields are its page components */
-import { Analogy, Fact, KeyIdea, RealWorld, Warning } from "../components/blocks";
+import { Analogy, Fact, KeyIdea, RealWorld, Sources, Timeline, Warning, type SourceLink, type TimelineStep } from "../components/blocks";
 import { EfaDayWidget } from "../widgets/EfaDayWidget";
 import type { Lang } from "../prefs";
 import type { NotionContent } from "./types";
@@ -201,163 +201,252 @@ function Simple({ lang }: { lang: Lang }) {
   );
 }
 
+const SP35_TIMELINE: { en: TimelineStep[]; fr: TimelineStep[] } = {
+  en: [
+    { when: "Weeks/months ahead", what: "Forward market (OTC via brokers, or exchange)", detail: "Sell the EFA 5 block, or a longer product (January, Q1, Winter). This locks in a price, but not the half-hourly shape inside it." },
+    { when: "D-1, 09:20", what: "EPEX hourly day-ahead auction", detail: "Sell the 17:00–18:00 hour. An hourly product covers SP35 and SP36 together." },
+    { when: "D-1, 09:50", what: "N2EX (Nord Pool) hourly day-ahead auction", detail: "Same hourly product, separate order book: its price can differ from EPEX's." },
+    { when: "D-1, 14:30", what: "Nord Pool half-hourly day-ahead auction", detail: "First chance to sell SP35 on its own." },
+    { when: "D-1, 15:30", what: "EPEX half-hourly day-ahead auction", detail: "The last day-ahead auction for SP35." },
+    { when: "D-1, 17:30", what: "IDA1 (GB–Ireland intraday auction)", detail: "First intraday auction, to adjust to an updated forecast. It's intraday even though it runs the day before." },
+    { when: "D, 08:00", what: "IDA2", detail: "Second intraday auction, for the remaining periods of the day." },
+    { when: "Until ~15:45", what: "Continuous intraday on exchange", detail: "Buy or sell as the wind or demand forecast moves. Exchange products close shortly before Gate Closure (check each product's specs)." },
+    { when: "16:00", what: "Gate Closure (H-1)", detail: "The Final Physical Notification and bid/offer data are locked. From here, NESO takes over through the Balancing Mechanism.", key: true },
+    { when: "16:00 → 17:30", what: "Balancing Mechanism", detail: "NESO accepts bids and offers (BOAs) to move units away from their FPN. Each accepted action is paid at its own price." },
+    { when: "Before 17:00", what: "Submission Deadline", detail: "Last moment to notify contract volumes to Elexon for SP35. After that, contracts are frozen.", key: true },
+    { when: "17:00 → 17:30", what: "Delivery", detail: "Metered output is recorded for SP35." },
+    { when: "Afterwards", what: "Cash-out", detail: "Residual = metered − contracted − BM volumes, settled at the System Price. Long receives, short pays. The first figure is indicative and gets revised in later settlement runs." },
+  ],
+  fr: [
+    { when: "Semaines/mois avant", what: "Marché forward (OTC via brokers, ou exchange)", detail: "Vendre l'EFA block 5, ou un produit plus long (janvier, Q1, Winter). On fixe un prix, mais pas la forme demi-heure par demi-heure à l'intérieur." },
+    { when: "J-1, 09:20", what: "Enchère day-ahead horaire EPEX", detail: "Vendre l'heure 17:00–18:00. Un produit horaire couvre SP35 et SP36 ensemble." },
+    { when: "J-1, 09:50", what: "Enchère day-ahead horaire N2EX (Nord Pool)", detail: "Même produit horaire, carnet d'ordres séparé : son prix peut différer de celui d'EPEX." },
+    { when: "J-1, 14:30", what: "Enchère day-ahead semi-horaire Nord Pool", detail: "Première occasion de vendre SP35 seul." },
+    { when: "J-1, 15:30", what: "Enchère day-ahead semi-horaire EPEX", detail: "La dernière enchère day-ahead pour SP35." },
+    { when: "J-1, 17:30", what: "IDA1 (enchère intraday GB–Irlande)", detail: "Première enchère intraday, pour s'ajuster à une prévision mise à jour. Elle est intraday alors qu'elle a lieu la veille." },
+    { when: "J, 08:00", what: "IDA2", detail: "Deuxième enchère intraday, pour les périodes restantes de la journée." },
+    { when: "Jusqu'à ~15:45", what: "Intraday continu sur exchange", detail: "Acheter ou vendre à mesure que la prévision de vent ou de demande bouge. Les produits exchange ferment peu avant la Gate Closure (voir les specs de chaque produit)." },
+    { when: "16:00", what: "Gate Closure (H-1)", detail: "La Final Physical Notification et les bids/offers sont figés. À partir de là, NESO reprend la main via le Balancing Mechanism.", key: true },
+    { when: "16:00 → 17:30", what: "Balancing Mechanism", detail: "NESO accepte des bids et offers (BOA) pour éloigner des unités de leur FPN. Chaque action acceptée est payée à son propre prix." },
+    { when: "Avant 17:00", what: "Submission Deadline", detail: "Dernier moment pour notifier les volumes contractés à Elexon pour SP35. Ensuite, les contrats sont figés.", key: true },
+    { when: "17:00 → 17:30", what: "Livraison", detail: "La production mesurée est enregistrée pour SP35." },
+    { when: "Ensuite", what: "Cash-out", detail: "Résidu = mesuré − contracté − volumes BM, réglé au System Price. Le long reçoit, le short paie. Le premier chiffre est indicatif et révisé lors des runs de settlement suivants." },
+  ],
+};
+
+const SOURCES: SourceLink[] = [
+  { label: "Elexon: The Electricity Trading Arrangements, A Beginner's Guide", url: "https://bscdocs.elexon.co.uk/bsc-module/guidance-notes/the-electricity-trading-arrangements-a-beginners-guide" },
+  { label: "EPEX SPOT (GB day-ahead and intraday auctions)", url: "https://www.epexspot.com" },
+  { label: "Nord Pool (N2EX and half-hourly GB auctions)", url: "https://www.nordpoolgroup.com" },
+  { label: "Wikipedia: Electricity in Great Britain", url: "https://en.wikipedia.org/wiki/Electricity_sector_in_the_United_Kingdom" },
+];
+
 function Detailed({ lang }: { lang: Lang }) {
   if (lang === "fr") {
     return (
       <>
         <h2>La structure de l'EFA day</h2>
-        <ul>
-          <li>
-            L'EFA (Electricity Forward Agreement) day est l'horloge standard sur laquelle sont construits les produits
-            power GB.
-          </li>
-          <li>
-            Il commence à <b>23:00 la veille</b> et se découpe en <b>six blocs de 4 heures</b>, les <b>EFA blocks</b>.
-            Ainsi, <i>l'EFA block 1 du 16 septembre court de 23:00 le 15 à 03:00 le 16.</i>
-          </li>
-          <li>
-            Chaque bloc se divise en deux <b>sous-blocs A/B</b> de 2 heures.
-          </li>
-        </ul>
+        <p>
+          L'EFA (Electricity Forward Agreement) day est l'horloge sur laquelle sont définis les produits power GB, qu'ils
+          soient tradés en OTC via des brokers ou sur exchange. Il commence à <b>23:00 la veille</b> et se découpe en{" "}
+          <b>six blocs de 4 heures</b>. Ainsi, l'EFA block 1 du 16 septembre court de 23:00 le 15 à 03:00 le 16. Chaque
+          bloc se divise à son tour en deux <b>sous-blocs A et B</b> de 2 heures (EFA 5A = 15:00 à 17:00, EFA 5B = 17:00 à
+          19:00).
+        </p>
         <BlocksTable lang={lang} />
 
         <h2>Les Settlement Periods</h2>
-        <ul>
-          <li>
-            Le règlement fonctionne sur <b>48 Settlement Periods (SP)</b> d'une demi-heure, de minuit à minuit, en heure
-            locale.
-          </li>
-          <li>
-            Un EFA day couvre donc 48 SP à cheval sur deux jours calendaires : <b>EFA 1 commence par les SP47 et SP48 de la
-            veille</b>, puis SP1 à SP46 du jour même. Les SP47 et SP48 du jour appartiennent à l'EFA day suivant.
-          </li>
-        </ul>
+        <p>
+          Sous cette horloge de trading tourne celle du règlement. Le Balancing and Settlement Code (BSC), le règlement
+          administré par Elexon, découpe chaque jour calendaire en <b>Settlement Periods</b> d'une demi-heure, de minuit à
+          minuit en heure locale. C'est l'unité de base de tout ce qui se mesure et se paie : volumes contractés,
+          production et consommation mesurées, imbalance.
+        </p>
+        <p>
+          Les deux horloges sont décalées d'une heure. Un EFA day couvre donc 48 SP à cheval sur deux jours calendaires :{" "}
+          <b>EFA 1 commence par les SP47 et SP48 de la veille</b>, puis SP1 à SP46 du jour même. Les SP47 et SP48 du jour
+          appartiennent déjà à l'EFA day suivant. C'est la source d'erreur la plus classique quand on convertit un produit
+          tradé en volumes à notifier.
+        </p>
         <EfaDayWidget />
 
-        <h2>Les produits standards</h2>
+        <h2>Des produits longs aux produits fins</h2>
+        <p>
+          La courbe forward GB se trade d'abord en gros morceaux, puis en morceaux de plus en plus fins à l'approche de la
+          livraison :
+        </p>
         <ul>
           <li>
-            <b>Baseload</b> : les 6 blocs, de 23:00 à 23:00 (24 h un jour normal).
+            <b>Saisons</b> (Winter = octobre à mars, Summer = avril à septembre), <b>trimestres</b>, <b>mois</b>, puis{" "}
+            <b>semaines</b>, <b>week-ends</b> et <b>jours</b>.
           </li>
           <li>
-            <b>Peak</b> : EFA 3 à 5, soit de 07:00 à 19:00 (12 h, SP15 à SP38 un jour normal), en général sur les jours
-            ouvrés.
+            À l'intérieur de chacun, une forme : <b>Baseload</b> (les 6 blocs, 24 h), <b>Peak</b> (EFA 3 à 5, de 07:00 à
+            19:00, sur les jours ouvrés du lundi au vendredi), <b>Overnight</b> (EFA 1 et 2, de 23:00 à 07:00).
           </li>
           <li>
-            <b>Overnight</b> : EFA 1 et 2, soit de 23:00 à 07:00.
+            Puis, près du temps réel : un EFA block, un sous-bloc A/B, une heure, une demi-heure.
           </li>
-          <li>En plus fin : un EFA block, un sous-bloc A/B, une heure, voire un seul SP.</li>
         </ul>
-        <ClockChangeWarning lang={lang} />
         <p>
-          Conséquence concrète : un contrat baseload de 10 MW livre <b>230 MWh</b> le jour du passage à l'heure d'été et{" "}
-          <b>250 MWh</b> à l'automne, au lieu de 240. Et les numéros de SP du Peak se décalent (SP13 à SP36 au printemps,
-          SP17 à SP40 à l'automne).
+          Un calcul qu'il faut savoir faire de tête : le volume livré par MW. Un contrat baseload d'1 MW sur octobre 2026 a
+          livré <b>745 MWh</b> (31 jours × 24 h, plus l'heure gagnée le 25 octobre). Le Peak du même mois : 22 jours
+          ouvrés × 12 h = <b>264 MWh</b>. En mars 2027, le baseload livrera 743 MWh, à cause de l'heure perdue le 28.
         </p>
+        <ClockChangeWarning lang={lang} />
         <Real lang={lang} />
 
-        <h2>Granularité et proximité de la livraison</h2>
+        <h2>Une SP de bout en bout : SP35 du vendredi 15 janvier 2027</h2>
+        <p>
+          Prenons un producteur qui veut vendre sa production entre 17:00 et 17:30 ce jour-là, soit <b>SP35</b>, dans{" "}
+          <b>EFA 5</b> (15:00 à 19:00). Voici toutes les occasions qu'il a de la vendre, puis les moments où tout se fige
+          (heures GB ; les exchanges publient leurs horaires en CET) :
+        </p>
+        <Timeline steps={SP35_TIMELINE.fr} />
+        <p>
+          Deux heures butoirs à ne pas confondre : la <b>Gate Closure</b>, une heure avant la SP, fige la position{" "}
+          <i>physique</i> (la FPN) ; la <b>Submission Deadline</b>, au début de la SP, fige la position <i>contractuelle</i>.
+          Entre les deux, un trade ne change plus ce que la centrale produit, seulement l'exposition au cash-out.
+        </p>
+
+        <h2>Granularité et liquidité</h2>
         <ul>
           <li>
-            Les gros produits (baseload, peak…) se tradent plutôt sur les marchés <b>forward/futures</b>.
+            Les <b>enchères horaires</b> (EPEX et N2EX) passent en premier et sont historiquement les plus liquides : elles
+            servent de prix de référence day-ahead. Chaque produit horaire couvre deux SP.
           </li>
           <li>
-            Les produits plus fins (un EFA block, un sous-bloc A/B, une heure, voire une demi-heure) se tradent{" "}
-            <b>plus près du temps réel</b>, à mesure que les prévisions de demande s'affinent. Ils existent en <b>OTC</b>{" "}
-            et sur les <b>exchanges</b> (EPEX, Nord Pool), qui organisent des enchères horaires et semi-horaires ainsi que
-            du trading intraday continu.
+            Les <b>enchères semi-horaires</b> collent à la granularité des SP et permettent d'affiner chaque demi-heure une
+            fois les résultats horaires connus.
+          </li>
+          <li>
+            Chaque enchère clear indépendamment, avec son propre prix. Il n'existe donc pas <i>un</i> prix day-ahead GB, et
+            si deux enchères divergent, les traders achètent sur la moins chère et vendent sur l'autre, ce qui rapproche
+            les prix.
           </li>
         </ul>
 
-        <h2>Pourquoi c'est important au quotidien</h2>
+        <h2>Ce que ça change dans un desk</h2>
         <ul>
-          <li>Les contrats sont notifiés à Elexon SP par SP, quelle que soit la façon dont ils ont été tradés.</li>
           <li>
-            Les imbalances sont mesurées et réglées par SP : être long sur un SP et short sur le suivant ne se compense
-            pas au sein du bloc.
+            Chaque trade, quel que soit le produit, doit être converti en <b>volumes par SP</b> et notifié à Elexon :
+            ECVN pour un volume fixe en MWh, MVRN pour une part de la production mesurée d'une unité (typique des PPA
+            pay-as-produced).
+          </li>
+          <li>
+            Les imbalances sont mesurées et réglées <b>SP par SP</b>, à un System Price propre à chaque SP. Être long sur
+            SP35 et short sur SP36 ne se compense pas au sein du bloc : ce sont deux règlements distincts.
+          </li>
+          <li>
+            Les jours de changement d'heure, tout ce qui suppose 48 SP par jour (tableurs, notifications evergreen, calculs
+            de volume) doit être vérifié.
           </li>
         </ul>
         <Facts lang={lang} />
+        <Sources items={SOURCES} />
       </>
     );
   }
   return (
     <>
       <h2>Structure of the EFA day</h2>
-      <ul>
-        <li>The EFA (Electricity Forward Agreement) day is the standard clock GB power products are built around.</li>
-        <li>
-          It starts at <b>23:00 the previous evening</b> and is split into <b>six 4-hour blocks</b>, called{" "}
-          <b>EFA blocks</b>. So <i>EFA block 1 on 16 September actually runs from 23:00 on the 15th to 03:00 on the 16th.</i>
-        </li>
-        <li>
-          Each block splits into two 2-hour <b>A/B sub-blocks</b>.
-        </li>
-      </ul>
+      <p>
+        The EFA (Electricity Forward Agreement) day is the clock GB power products are defined on, whether they're traded
+        OTC through brokers or on an exchange. It starts at <b>23:00 the previous evening</b> and is split into{" "}
+        <b>six 4-hour blocks</b>. So EFA block 1 on 16 September runs from 23:00 on the 15th to 03:00 on the 16th. Each
+        block splits again into two 2-hour <b>A and B sub-blocks</b> (EFA 5A = 15:00 to 17:00, EFA 5B = 17:00 to 19:00).
+      </p>
       <BlocksTable lang={lang} />
 
       <h2>Settlement Periods</h2>
-      <ul>
-        <li>
-          Settlement runs on <b>48 half-hour Settlement Periods (SPs)</b>, midnight to midnight, in local time.
-        </li>
-        <li>
-          An EFA day therefore covers 48 SPs straddling two calendar days: <b>EFA 1 starts with SP47 and SP48 of the
-          previous day</b>, then SP1 to SP46 of the day itself. That day's own SP47 and SP48 belong to the next EFA day.
-        </li>
-      </ul>
+      <p>
+        Under this trading clock runs the settlement clock. The Balancing and Settlement Code (BSC), the rulebook Elexon
+        administers, cuts every calendar day into half-hour <b>Settlement Periods</b>, midnight to midnight in local time.
+        It's the base unit of everything that gets measured and paid: contracted volumes, metered output and consumption,
+        imbalance.
+      </p>
+      <p>
+        The two clocks are one hour apart. An EFA day therefore covers 48 SPs straddling two calendar days:{" "}
+        <b>EFA 1 starts with SP47 and SP48 of the previous day</b>, then SP1 to SP46 of the day itself. That day's own SP47
+        and SP48 already belong to the next EFA day. It's the most common source of errors when turning a traded product
+        into volumes to notify.
+      </p>
       <EfaDayWidget />
 
-      <h2>Standard products</h2>
+      <h2>From long products to fine ones</h2>
+      <p>The GB forward curve trades in big chunks first, then in finer and finer pieces as delivery gets closer:</p>
       <ul>
         <li>
-          <b>Baseload</b>: all 6 blocks, from 23:00 to 23:00 (24h on a normal day).
+          <b>Seasons</b> (Winter = October to March, Summer = April to September), <b>quarters</b>, <b>months</b>, then{" "}
+          <b>weeks</b>, <b>weekends</b> and <b>days</b>.
         </li>
         <li>
-          <b>Peak</b>: EFA 3 to 5, i.e. from 07:00 to 19:00 (12h, SP15 to SP38 on a normal day), typically for working
-          days.
+          Within each, a shape: <b>Baseload</b> (all 6 blocks, 24h), <b>Peak</b> (EFA 3 to 5, 07:00 to 19:00, on working
+          days Monday to Friday), <b>Overnight</b> (EFA 1 and 2, 23:00 to 07:00).
         </li>
-        <li>
-          <b>Overnight</b>: EFA 1 and 2, i.e. from 23:00 to 07:00.
-        </li>
-        <li>Finer still: a single EFA block, an A/B sub-block, an hour, or even a single SP.</li>
+        <li>Then, close to real time: an EFA block, an A/B sub-block, an hour, a half-hour.</li>
       </ul>
-      <ClockChangeWarning lang={lang} />
       <p>
-        In practice: a 10 MW baseload contract delivers <b>230 MWh</b> on the spring clock-change day and <b>250 MWh</b> in
-        autumn, not 240. And Peak's SP numbers shift (SP13 to SP36 in spring, SP17 to SP40 in autumn).
+        A calculation worth knowing by heart: the volume delivered per MW. A 1 MW baseload contract for October 2026
+        delivered <b>745 MWh</b> (31 days × 24h, plus the extra hour on 25 October). Peak for the same month: 22 working
+        days × 12h = <b>264 MWh</b>. In March 2027, baseload will deliver 743 MWh, because of the hour lost on the 28th.
       </p>
+      <ClockChangeWarning lang={lang} />
       <Real lang={lang} />
 
-      <h2>How granularity relates to timing</h2>
+      <h2>One SP from start to finish: SP35 on Friday 15 January 2027</h2>
+      <p>
+        Take a generator that wants to sell its output between 17:00 and 17:30 that day, i.e. <b>SP35</b>, inside{" "}
+        <b>EFA 5</b> (15:00 to 19:00). Here is every chance it gets to sell it, then the moments everything gets locked
+        (GB times; exchanges publish theirs in CET):
+      </p>
+      <Timeline steps={SP35_TIMELINE.en} />
+      <p>
+        Two deadlines not to mix up: <b>Gate Closure</b>, one hour before the SP, locks the <i>physical</i> position (the
+        FPN); the <b>Submission Deadline</b>, at the start of the SP, locks the <i>contractual</i> position. Between the
+        two, a trade no longer changes what the plant produces, only its cash-out exposure.
+      </p>
+
+      <h2>Granularity and liquidity</h2>
       <ul>
         <li>
-          Larger products (baseload, peak, etc.) are typically traded on <b>forward/futures markets</b>.
+          The <b>hourly auctions</b> (EPEX and N2EX) run first and are historically the most liquid: they act as the
+          day-ahead reference prices. Each hourly product covers two SPs.
         </li>
         <li>
-          Smaller, more granular products (single EFA blocks, A/B sub-blocks, single hours, or even single half-hours) are
-          traded <b>closer to real time</b>, as demand forecasts get more accurate. They're available both <b>OTC</b> and
-          on <b>exchanges</b> (EPEX, Nord Pool), which run hourly and half-hourly auctions and continuous intraday
-          trading.
+          The <b>half-hourly auctions</b> match SP granularity and let participants refine each half-hour once the hourly
+          results are known.
+        </li>
+        <li>
+          Each auction clears independently, at its own price. So there is no single GB day-ahead price, and when two
+          auctions diverge, traders buy on the cheaper one and sell on the other, which pulls prices back together.
         </li>
       </ul>
 
-      <h2>Why it matters day to day</h2>
+      <h2>What it changes on a desk</h2>
       <ul>
-        <li>Contracts are notified to Elexon SP by SP, however they were traded.</li>
         <li>
-          Imbalances are measured and settled per SP: being long in one SP and short in the next doesn't net out within the
-          block.
+          Every trade, whatever the product, has to be turned into <b>volumes per SP</b> and notified to Elexon: an ECVN
+          for a fixed volume in MWh, an MVRN for a share of a unit's metered output (typical of pay-as-produced PPAs).
+        </li>
+        <li>
+          Imbalances are measured and settled <b>SP by SP</b>, at a System Price specific to each SP. Being long in SP35
+          and short in SP36 doesn't net out within the block: they are two separate settlements.
+        </li>
+        <li>
+          On clock-change days, anything that assumes 48 SPs a day (spreadsheets, evergreen notifications, volume
+          calculations) needs checking.
         </li>
       </ul>
       <Facts lang={lang} />
+      <Sources items={SOURCES} />
     </>
   );
 }
 
 export const efaDay: NotionContent = {
   slug: "efa-day",
-  minutes: 6,
+  minutes: 9,
   lede: {
     en: "GB power is traded in 4-hour EFA blocks that start at 23:00 the evening before, but everything is delivered and settled in 48 half-hour Settlement Periods that start at midnight.",
     fr: "L'électricité GB se trade en EFA blocks de 4 heures qui commencent à 23:00 la veille, mais tout se livre et se règle en 48 Settlement Periods d'une demi-heure qui commencent à minuit.",
