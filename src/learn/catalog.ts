@@ -42,8 +42,8 @@ export const CHAPTERS: Chapter[] = [
     id: "system",
     title: { en: "The Electricity System", fr: "Le système électrique" },
     blurb: {
-      en: "Generation, transmission, distribution, demand — and frequency holding it all together.",
-      fr: "Production, transport, distribution, demande — et la fréquence qui tient le tout.",
+      en: "Generation, transmission, distribution, demand, and the frequency holding it all together.",
+      fr: "Production, transport, distribution, demande, et la fréquence qui tient le tout.",
     },
     notions: [
       n("four-stages", "The 4 stages of the electricity system", "Les 4 étapes du système électrique"),
@@ -157,8 +157,8 @@ export const CHAPTERS: Chapter[] = [
     id: "weather",
     title: { en: "Weather & System Stress", fr: "Météo & tension du système" },
     blurb: {
-      en: "The weather patterns that push the GB system to its limits — playable in the Lab.",
-      fr: "Les situations météo qui poussent le système GB à ses limites — jouables dans le Lab.",
+      en: "The weather patterns that push the GB system to its limits, each one playable in the Lab.",
+      fr: "Les situations météo qui poussent le système GB à ses limites, chacune jouable dans le Lab.",
     },
     notions: [
       n("heatwaves", "Heatwaves: thermal generation constraints", "Canicules : contraintes sur le thermique", "heatwave"),

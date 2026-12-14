@@ -69,8 +69,8 @@ export function MeritOrderWidget() {
       <div className="lr-widget-title">{t({ en: "The merit order, live", fr: "Le merit order en direct" })}</div>
       <p className="lr-widget-desc">
         {t({
-          en: "Pick an hour and how windy it is. Generators are called cheapest-first until demand is met — the last one called sets the price for everyone.",
-          fr: "Choisis une heure et la force du vent. Les centrales sont appelées de la moins chère à la plus chère jusqu'à couvrir la demande — la dernière appelée fixe le prix pour tout le monde.",
+          en: "Pick an hour and how windy it is. Generators are called cheapest-first until demand is met. The last one called sets the price for everyone.",
+          fr: "Choisis une heure et la force du vent. Les centrales sont appelées de la moins chère à la plus chère jusqu'à couvrir la demande. La dernière appelée fixe le prix pour tout le monde.",
         })}
       </p>
 
@@ -138,8 +138,7 @@ export function MeritOrderWidget() {
                     width={xs(b.x0 + b.available) - xs(b.x0)}
                     height={ys(0) - ys(b.unit.srmc)}
                     fill="none"
-                    stroke="#0f172a"
-                    strokeWidth={2}
+                    className="lr-marginal-outline"
                   />
                 )}
                 {b.available >= 9 && (
@@ -172,7 +171,7 @@ export function MeritOrderWidget() {
         </div>
         <div className="lr-stat-right">
           <div className="lr-stat-label">{t({ en: "Set by", fr: "Fixé par" })}</div>
-          <div className="lr-stat-mid">{short ? "—" : result.marginal ? t(result.marginal.name) : "—"}</div>
+          <div className="lr-stat-mid">{short ? t({ en: "nobody", fr: "personne" }) : result.marginal ? t(result.marginal.name) : ""}</div>
         </div>
       </div>
 
@@ -204,7 +203,7 @@ export function MeritOrderWidget() {
 
       <div className="lr-day-strip">
         <div className="lr-stat-label">
-          {t({ en: "Price across the day (same wind) — click an hour", fr: "Le prix sur la journée (même vent) — clique sur une heure" })}
+          {t({ en: "Price across the day (same wind). Click an hour.", fr: "Le prix sur la journée (même vent). Clique sur une heure." })}
         </div>
         <div className="lr-day-bars">
           {DEMAND_BY_HOUR.map((d, h) => {
@@ -240,8 +239,8 @@ export function MeritOrderWidget() {
 
       <figcaption className="lr-widget-note">
         {t({
-          en: "Start at 14:00 with full wind: nuclear is marginal at £2. Slide to 18:00 — gas turbines take over and the price doubles. Now drop the wind below 15 MW: the peaker becomes marginal at £6. Drop it to zero: even the peaker isn't enough, and the system is short.",
-          fr: "Pars de 14:00 avec plein vent : le nucléaire est marginal à £2. Passe à 18:00 — les turbines gaz prennent le relais et le prix double. Descends maintenant le vent sous 15 MW : le peaker devient marginal à £6. Mets-le à zéro : même le peaker ne suffit plus, le système est en manque.",
+          en: "Start at 14:00 with full wind: nuclear is marginal at £2. Slide to 18:00: gas turbines take over and the price doubles. Now drop the wind below 15 MW: the peaker becomes marginal at £6. Drop it to zero: even the peaker isn't enough, and the system is short.",
+          fr: "Pars de 14:00 avec plein vent : le nucléaire est marginal à £2. Passe à 18:00 : les turbines gaz prennent le relais et le prix double. Descends maintenant le vent sous 15 MW : le peaker devient marginal à £6. Mets-le à zéro : même le peaker ne suffit plus, le système est en manque.",
         })}
       </figcaption>
     </figure>

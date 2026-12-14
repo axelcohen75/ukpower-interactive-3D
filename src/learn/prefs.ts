@@ -26,16 +26,28 @@ function save(key: string, value: string) {
 const browserLang: Lang =
   typeof navigator !== "undefined" && navigator.language?.toLowerCase().startsWith("fr") ? "fr" : "en";
 
+export type Theme = "light" | "dark";
+
+const systemTheme: Theme =
+  typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
 interface PrefsState {
   lang: Lang;
   depth: Depth;
+  theme: Theme;
   setLang: (lang: Lang) => void;
   setDepth: (depth: Depth) => void;
+  setTheme: (theme: Theme) => void;
 }
 
 export const usePrefs = create<PrefsState>((set) => ({
   lang: load("lr-lang", ["en", "fr"] as const, browserLang),
   depth: load("lr-depth", ["simple", "detailed"] as const, "simple"),
+  theme: load("lr-theme", ["light", "dark"] as const, systemTheme),
+  setTheme: (theme) => {
+    save("lr-theme", theme);
+    set({ theme });
+  },
   setLang: (lang) => {
     save("lr-lang", lang);
     set({ lang });

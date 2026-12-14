@@ -22,6 +22,33 @@ export function KeyIdea({ children }: { children: ReactNode }) {
   );
 }
 
+/** A real event or real market data that illustrates the notion. */
+export function RealWorld({ title, children }: { title: string; children: ReactNode }) {
+  const t = useT();
+  return (
+    <aside className="lr-callout lr-callout-real">
+      <div className="lr-callout-label">{t({ en: "In real life", fr: "Dans la vraie vie" })}</div>
+      <div className="lr-real-title">{title}</div>
+      {children}
+    </aside>
+  );
+}
+
+/** A collapsible "did you know" bubble: general knowledge around the notion,
+ *  hidden by default so it never slows down the main read. */
+export function Fact({ title, children }: { title: string; children: ReactNode }) {
+  const t = useT();
+  return (
+    <details className="lr-fact">
+      <summary>
+        <span className="lr-fact-tag">{t({ en: "Did you know?", fr: "Le saviez-vous ?" })}</span>
+        <span className="lr-fact-title">{title}</span>
+      </summary>
+      <div className="lr-fact-body">{children}</div>
+    </details>
+  );
+}
+
 export function Warning({ title, children }: { title: string; children: ReactNode }) {
   return (
     <aside className="lr-callout lr-callout-warn">

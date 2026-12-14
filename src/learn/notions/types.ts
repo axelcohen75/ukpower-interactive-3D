@@ -16,6 +16,8 @@ export interface NotionContent {
   minutes: number;
   /** One-sentence takeaway shown under the title, in both depths. */
   lede: L;
+  /** Slugs of notions worth reading first (may point to notions not written yet). */
+  prereqs: string[];
   Simple: ComponentType<{ lang: Lang }>;
   Detailed: ComponentType<{ lang: Lang }>;
   pitfalls: Pitfall[];

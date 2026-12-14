@@ -177,8 +177,8 @@ export function EfaDayWidget() {
 
       <figcaption className="lr-widget-note">
         {t({
-          en: "Select EFA 1 on a normal day: 4 hours, starting with SP47 and SP48 of the previous day. Switch to the autumn clock change — same block, 5 hours, because 01:00–02:00 happens twice. Then pick Peak on both clock-change days: always 07:00–19:00, but the SP numbers shift.",
-          fr: "Sélectionne EFA 1 un jour normal : 4 heures, qui commencent par les SP47 et SP48 de la veille. Passe au changement d'heure d'automne — même bloc, 5 heures, parce que 01:00–02:00 se produit deux fois. Puis choisis Peak les deux jours de changement d'heure : toujours 07:00–19:00, mais les numéros de SP se décalent.",
+          en: "Select EFA 1 on a normal day: 4 hours, starting with SP47 and SP48 of the previous day. Switch to the autumn clock change: same block, 5 hours, because the hour from 01:00 to 02:00 happens twice. Then pick Peak on both clock-change days: always 07:00 to 19:00, but the SP numbers shift.",
+          fr: "Sélectionne EFA 1 un jour normal : 4 heures, qui commencent par les SP47 et SP48 de la veille. Passe au changement d'heure d'automne : même bloc, 5 heures, parce que l'heure de 01:00 à 02:00 se produit deux fois. Puis choisis Peak les deux jours de changement d'heure : toujours de 07:00 à 19:00, mais les numéros de SP se décalent.",
         })}
       </figcaption>
     </figure>
