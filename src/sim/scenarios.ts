@@ -71,21 +71,21 @@ export const SCENARIOS: Record<ScenarioId, ScenarioDef> = {
   calm: {
     id: "calm",
     name: "Calm day",
-    description: "Normal demand, full availability, no weather stress — the baseline everything else is compared against.",
+    description: "Normal demand, full availability, no weather stress, the baseline everything else is compared against.",
     demandAtHour,
     windAvailability: () => 0.5,
   },
   windDrought: {
     id: "windDrought",
     name: "Wind drought (Dunkelflaute)",
-    description: "Wind pinned low all day — gas and imports end up setting the price far more often than usual.",
+    description: "Wind pinned low all day, gas and imports end up setting the price far more often than usual.",
     demandAtHour,
     windAvailability: () => 0.15,
   },
   coldSnap: {
     id: "coldSnap",
     name: "Cold snap + low wind",
-    description: "Winter peak demand meets a stalled weather system — the most dangerous combination GB actually plans for.",
+    description: "Winter peak demand meets a stalled weather system, the most dangerous combination GB actually plans for.",
     demandAtHour: coldSnapDemand,
     windAvailability: () => 0.12,
   },
@@ -101,7 +101,7 @@ export const SCENARIOS: Record<ScenarioId, ScenarioDef> = {
   eclipse: {
     id: "eclipse",
     name: "Solar eclipse",
-    description: "A calm mid-morning, until a scripted total solar dip hits partway through — watch the frequency response.",
+    description: "A calm mid-morning, until a scripted total solar dip hits partway through, watch the frequency response.",
     demandAtHour,
     windAvailability: () => 0.5,
     startHour: 10.5,

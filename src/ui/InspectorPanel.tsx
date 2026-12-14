@@ -9,14 +9,15 @@ import { GSPS, TOWN_BLOCKS } from "../data/cityLayout";
 function rampDescription(rampRateMWps: number, capacityMW: number): string {
   if (!Number.isFinite(rampRateMWps)) return "Tracks its target instantly.";
   const secondsForFullRange = capacityMW / rampRateMWps;
-  if (secondsForFullRange < 10) return `Very fast — full range in ~${Math.round(secondsForFullRange)}s.`;
-  if (secondsForFullRange < 120) return `Fairly fast — full range in ~${Math.round(secondsForFullRange)}s.`;
-  return `Slow — would take ~${Math.round(secondsForFullRange / 60)} min to swing its full range.`;
+  if (secondsForFullRange < 10) return `Very fast, full range in ~${Math.round(secondsForFullRange)}s.`;
+  if (secondsForFullRange < 120) return `Fairly fast, full range in ~${Math.round(secondsForFullRange)}s.`;
+  return `Slow, would take ~${Math.round(secondsForFullRange / 60)} min to swing its full range.`;
 }
 
 function GeneratorInspector({ id }: { id: string }) {
   const def = GENERATORS.find((g) => g.id === id);
   const state = useSimStore((s) => s.generators[id]);
+  const srmc = useSimStore((s) => s.srmc[id]);
   if (!def || !state) return null;
   const color = FUEL_COLOR[def.type];
   const loadFrac = Math.min(1, state.actualMW / def.capacityMW);
@@ -33,7 +34,7 @@ function GeneratorInspector({ id }: { id: string }) {
 
       {state.tripped ? (
         <div className="badge badge-critical" style={{ marginBottom: 8 }}>
-          TRIPPED — offline
+          TRIPPED · offline
         </div>
       ) : (
         <div className="inspector-bar-row">
@@ -50,7 +51,7 @@ function GeneratorInspector({ id }: { id: string }) {
         <tbody>
           <tr>
             <td>Cost to run (SRMC)</td>
-            <td>£{def.srmc}/MWh</td>
+            <td>£{srmc ?? def.srmc}/MWh</td>
           </tr>
           <tr>
             <td>Contributes inertia</td>
@@ -67,7 +68,7 @@ function GeneratorInspector({ id }: { id: string }) {
         </tbody>
       </table>
       <p className="inspector-blurb" style={{ opacity: 0.65, fontStyle: "italic", marginBottom: 10 }}>
-        Capacity factor = real-world annual output ÷ nameplate capacity —
+        Capacity factor = real-world annual output ÷ nameplate capacity,
         it's why peakers get paid to be <em>available</em> (Capacity Market),
         not just for what they produce.
       </p>
@@ -102,7 +103,7 @@ function GSPInspector({ id }: { id: string }) {
 
       <p className="inspector-blurb">
         The physical junction where the 400kV transmission network hands off
-        to the 33kV local distribution network — a step-down transformer
+        to the 33kV local distribution network, a step-down transformer
         substation, not a decision-maker. It just moves whatever power the
         blocks below it need.
       </p>

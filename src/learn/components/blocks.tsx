@@ -1,6 +1,38 @@
 import { useState, type ReactNode } from "react";
+import { findNotion } from "../catalog";
 import { usePrefs, useT } from "../prefs";
+import { notionHref } from "../router";
 import type { Pitfall, QuizItem } from "../notions/types";
+
+/** Inline link to another notion, e.g. <NL slug="capacity-market">Capacity Market</NL>. */
+export function NL({ slug, children }: { slug: string; children: ReactNode }) {
+  return (
+    <a className="lr-nl" href={notionHref(slug)}>
+      {children}
+    </a>
+  );
+}
+
+/** A short redirect to another notion: says how it connects to the current
+ *  one, and links there, instead of re-explaining it here. */
+export function Related({ slug, children }: { slug: string; children: ReactNode }) {
+  const t = useT();
+  const found = findNotion(slug);
+  if (!found) return null;
+  return (
+    <a className="lr-related" href={notionHref(slug)}>
+      <span className="lr-related-head">
+        <span className="lr-related-label">{t({ en: "Linked notion", fr: "Lien avec" })}</span>
+        <span className="lr-related-title">{t(found.notion.title)}</span>
+        <span className="lr-related-ch">
+          {t({ en: "Ch.", fr: "Ch." })} {found.chapterNumber}
+        </span>
+      </span>
+      <span className="lr-related-why">{children}</span>
+      <span className="lr-related-go">→</span>
+    </a>
+  );
+}
 
 export function Analogy({ children }: { children: ReactNode }) {
   const t = useT();

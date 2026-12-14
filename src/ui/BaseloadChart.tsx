@@ -49,7 +49,7 @@ export function BaseloadChart() {
   return (
     <div className="panel">
       <div className="panel-title">
-        Baseload vs peakload <span className="hint">— a typical 24h day</span>
+        Baseload vs peakload <span className="hint">· a typical 24h day</span>
       </div>
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ display: "block" }}>
         {bands.map(({ fuel, d }) => (
@@ -91,9 +91,9 @@ export function BaseloadChart() {
         ))}
       </div>
       <div className="baseload-note">
-        <strong>Baseload</strong> = the flat band GB demand never drops below — covered
+        <strong>Baseload</strong> = the flat band GB demand never drops below, covered
         by nuclear and wind running near-flat out. <strong>Peakload</strong> = the
-        variable part above it, switched on only when needed — mostly gas.
+        variable part above it, switched on only when needed, mostly gas.
       </div>
     </div>
   );

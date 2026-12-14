@@ -1,5 +1,5 @@
 /* eslint-disable react/only-export-components -- content module: exports one data object whose fields are its page components */
-import { Analogy, Fact, KeyIdea, RealWorld, Sources, type SourceLink } from "../components/blocks";
+import { Analogy, Fact, KeyIdea, NL, RealWorld, Related, Sources, type SourceLink } from "../components/blocks";
 import { SrmcWidget } from "../widgets/SrmcWidget";
 import { MeritOrderWidget } from "../widgets/MeritOrderWidget";
 import type { Lang } from "../prefs";
@@ -233,6 +233,9 @@ const SOURCES: SourceLink[] = [
   { label: "Wikipedia: New Electricity Trading Arrangements (NETA)", url: "https://en.wikipedia.org/wiki/New_Electricity_Trading_Arrangements" },
   { label: "Wikipedia: Electricity market (pay-as-clear vs pay-as-bid, GB Capacity Market)", url: "https://en.wikipedia.org/wiki/Electricity_market" },
   { label: "Wikipedia: Electricity in Great Britain", url: "https://en.wikipedia.org/wiki/Electricity_sector_in_the_United_Kingdom" },
+  { label: "Power 101, ch. 8: Merit Order and Marginal Cost", url: "https://power101.morgandowney.com/chapters/merit-order" },
+  { label: "Power 101, ch. 12: Scarcity and the Missing Money", url: "https://power101.morgandowney.com/chapters/scarcity-and-the-missing-money" },
+  { label: "Power 101, ch. 23: The Spark Spread", url: "https://power101.morgandowney.com/chapters/the-spark-spread" },
   { label: "EPEX SPOT", url: "https://www.epexspot.com" },
   { label: "Nord Pool (N2EX)", url: "https://www.nordpoolgroup.com" },
 ];
@@ -264,7 +267,8 @@ function Detailed({ lang }: { lang: Lang }) {
         <p>
           Sur la journée, la centrale marginale change : l'éolien la nuit (£1), le nucléaire en journée (£2), les turbines
           gaz au pic du soir (£4), le peaker un soir sans vent (£6). Si même le peaker ne suffit pas, aucun prix ne clear
-          dans ce modèle : c'est là qu'interviennent le scarcity pricing et le Balancing Mechanism.
+          dans ce modèle : c'est là qu'interviennent le scarcity pricing et le{" "}
+          <NL slug="bm-concept">Balancing Mechanism</NL>.
         </p>
         <MeritOrderWidget />
 
@@ -303,6 +307,7 @@ function Detailed({ lang }: { lang: Lang }) {
 
         <h2>D'où viennent les marches : le SRMC d'une centrale gaz</h2>
         <p>
+          Le SRMC est défini dans <NL slug="capex-vs-srmc">CAPEX vs short-run marginal cost</NL> ; ici, on le calcule.
           En GB, la centrale marginale est le plus souvent une CCGT au gaz. Même en 2024, quand l'éolien a fourni environ
           30 % de la production et le gaz un peu plus de 25 %, le gaz restait la technologie qui « ferme » le stack la
           plupart des heures. Son SRMC se calcule ainsi :
@@ -341,12 +346,16 @@ function Detailed({ lang }: { lang: Lang }) {
           Dans un marché concurrentiel, une centrale qui demanderait plus que le prix marginal se ferait concurrencer
           par une autre ayant de la capacité libre, et personne ne produit en dessous de son coût. Le seul prix stable est
           celui de la centrale marginale, payé à <b>toutes</b> les centrales appelées (voir{" "}
-          <i>Le mécanisme du prix marginal</i>).
+          <NL slug="marginal-pricing">Le mécanisme du prix marginal</NL>).
         </p>
         <p>
           À noter : le pay-as-clear n'est pas universel. En GB, le <b>Balancing Mechanism</b> fonctionne en{" "}
           <b>pay-as-bid</b> : chaque action acceptée par NESO est payée à son propre prix, pas à un prix commun.
         </p>
+        <Related slug="bod-ladder">
+          Après la gate closure, NESO n'utilise plus un prix unique : il remonte une échelle de bids et offers, chacun payé
+          à son prix. Même logique du moins cher d'abord, autre règle de paiement.
+        </Related>
 
         <h2>Inframarginal rent, « missing money » et Capacity Market</h2>
         <p>
@@ -360,11 +369,10 @@ function Detailed({ lang }: { lang: Lang }) {
           personne ne finance les centrales dont le système a besoin pour les pires heures de l'année : c'est le problème
           du <b>« missing money »</b>.
         </p>
-        <p>
-          La réponse de la GB est le <b>Capacity Market</b>, introduit avec l'Electricity Market Reform : on paie des
-          centrales (et du stockage, de la flexibilité) pour <i>être disponibles</i>, au nom de la sécurité
-          d'approvisionnement, en plus de ce qu'elles gagnent en vendant de l'énergie.
-        </p>
+        <Related slug="capacity-market">
+          C'est la réponse de la GB à ce missing money : payer des capacités pour <i>être disponibles</i>, en plus de ce
+          qu'elles gagnent sur le marché de l'énergie. Le mécanisme (enchères, de-rating) est détaillé sur sa page.
+        </Related>
 
         <h2>Le « merit order effect »</h2>
         <p>
@@ -379,9 +387,12 @@ function Detailed({ lang }: { lang: Lang }) {
         </p>
         <p>
           Le revers de la médaille : plus il y a d'éolien et de solaire, plus ils produisent tous en même temps, et plus ils
-          font baisser le prix précisément aux heures où ils vendent. C'est la <b>cannibalisation</b>, au cœur du chapitre
-          RES Trading.
+          font baisser le prix précisément aux heures où ils vendent. C'est la <b>cannibalisation</b>.
         </p>
+        <Related slug="capture-price">
+          Le merit order effect vu du côté du producteur renouvelable : le prix qu'il capte vraiment baisse à mesure que
+          la flotte grandit.
+        </Related>
         <Real lang={lang} />
 
         <h2>Les simplifications assumées</h2>
@@ -390,8 +401,9 @@ function Detailed({ lang }: { lang: Lang }) {
           <li>La production éolienne dépend de la météo.</li>
           <li>Le stockage, les interconnexions et la demande flexible ne sont pas modélisés.</li>
           <li>
-            Le modèle ignore le réseau : en vrai, une contrainte de transport peut obliger NESO à rappeler une centrale plus
-            chère à un endroit précis, ce qui se règle dans le Balancing Mechanism.
+            Le modèle ignore le réseau : en vrai, une{" "}
+            <NL slug="constraints">contrainte de transport</NL> peut obliger NESO à rappeler une centrale plus chère à un
+            endroit précis, ce qui se règle dans le Balancing Mechanism.
           </li>
         </ul>
         <Facts lang={lang} />
@@ -423,7 +435,7 @@ function Detailed({ lang }: { lang: Lang }) {
       <p>
         Across the day, the marginal plant changes: wind overnight (£1), nuclear during the day (£2), gas turbines at the
         evening peak (£4), the peaker on a still evening (£6). If even the peaker isn't enough, no price clears in this
-        model: that's where scarcity pricing and the Balancing Mechanism come in.
+        model: that's where scarcity pricing and the <NL slug="bm-concept">Balancing Mechanism</NL> come in.
       </p>
       <MeritOrderWidget />
 
@@ -461,7 +473,8 @@ function Detailed({ lang }: { lang: Lang }) {
 
       <h2>Where the steps come from: a gas plant's SRMC</h2>
       <p>
-        In GB, the marginal plant is most often a gas CCGT. Even in 2024, when wind supplied about 30% of generation and gas
+        SRMC is defined in <NL slug="capex-vs-srmc">CAPEX vs short-run marginal cost</NL>; here we compute it. In GB,
+        the marginal plant is most often a gas CCGT. Even in 2024, when wind supplied about 30% of generation and gas
         just over 25%, gas was still the technology "closing" the stack in most hours. Its SRMC works out as:
       </p>
       <p className="lr-formula">SRMC = gas price ÷ efficiency + carbon price × 0.184 ÷ efficiency + variable O&M</p>
@@ -494,12 +507,16 @@ function Detailed({ lang }: { lang: Lang }) {
       <p>
         In a competitive market, a plant asking more than the marginal price gets undercut by one with spare capacity, and
         nobody produces below cost. The only stable price is the marginal plant's cost, paid to <b>every</b> plant that
-        runs (see <i>Marginal pricing mechanism</i>).
+        runs (see <NL slug="marginal-pricing">Marginal pricing mechanism</NL>).
       </p>
       <p>
         Note that pay-as-clear isn't universal. In GB, the <b>Balancing Mechanism</b> runs <b>pay-as-bid</b>: each action
         NESO accepts is paid at its own price, not at a common one.
       </p>
+      <Related slug="bod-ladder">
+        After gate closure NESO no longer uses a single price: it works up a ladder of bids and offers, each paid at its
+        own price. Same cheapest-first logic, different payment rule.
+      </Related>
 
       <h2>Inframarginal rent, "missing money" and the Capacity Market</h2>
       <p>
@@ -512,10 +529,10 @@ function Detailed({ lang }: { lang: Lang }) {
         high-priced scarcity hours. If those spikes are capped or too rare, nobody funds the plants the system needs for
         its worst hours of the year: that's the <b>"missing money"</b> problem.
       </p>
-      <p>
-        GB's answer is the <b>Capacity Market</b>, introduced with Electricity Market Reform: plants (and storage, and
-        flexibility) are paid to <i>be available</i>, for security of supply, on top of what they earn selling energy.
-      </p>
+      <Related slug="capacity-market">
+        GB's answer to that missing money: pay capacity to <i>be available</i>, on top of what it earns in the energy
+        market. The mechanism itself (auctions, de-rating) is on its own page.
+      </Related>
 
       <h2>The "merit order effect"</h2>
       <p>
@@ -530,9 +547,12 @@ function Detailed({ lang }: { lang: Lang }) {
       </p>
       <p>
         The flip side: the more wind and solar there is, the more they all produce at the same time, and the more they push
-        the price down precisely in the hours they sell. That's <b>cannibalisation</b>, at the heart of the RES Trading
-        chapter.
+        the price down precisely in the hours they sell. That's <b>cannibalisation</b>.
       </p>
+      <Related slug="capture-price">
+        The merit order effect seen from the renewable generator's side: the price it actually captures falls as the
+        fleet grows.
+      </Related>
       <Real lang={lang} />
 
       <h2>Simplifications acknowledged</h2>
@@ -541,8 +561,8 @@ function Detailed({ lang }: { lang: Lang }) {
         <li>Wind output depends on the weather.</li>
         <li>Storage, interconnectors and flexible demand aren't modelled.</li>
         <li>
-          The model ignores the network: in reality, a transmission constraint can force NESO to call on a more expensive
-          plant in a specific place, which is settled in the Balancing Mechanism.
+          The model ignores the network: in reality, a <NL slug="constraints">transmission constraint</NL> can force NESO
+          to call on a more expensive plant in a specific place, which is settled in the Balancing Mechanism.
         </li>
       </ul>
       <Facts lang={lang} />

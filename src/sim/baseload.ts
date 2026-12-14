@@ -77,7 +77,7 @@ export const TYPICAL_CAPACITY_FACTOR: Record<FuelType, string> = {
   solar: "~11%",
   hydro: "~30%",
   ccgt: "~40%",
-  peaker: "~2–5% — runs a handful of days a year",
-  battery: "n/a — cycles daily, not a capacity factor story",
+  peaker: "~2–5%: runs a handful of days a year",
+  battery: "n/a: cycles daily, not a capacity factor story",
   interconnector: "varies with price spreads abroad",
 };

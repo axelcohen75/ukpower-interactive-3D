@@ -54,7 +54,7 @@ export function FrequencyGauge() {
   return (
     <div className="panel gauge-panel">
       <div className="panel-title">
-        Grid frequency <span className="hint">— the system's real-time health signal</span>
+        Grid frequency <span className="hint">· the system's real-time health signal</span>
       </div>
       <svg width="200" height="140" viewBox="0 0 200 140">
         <path d={arcPath(cx, cy, r, -120, 120)} stroke="#1f2937" strokeWidth={14} fill="none" strokeLinecap="round" />
@@ -93,7 +93,7 @@ export function FrequencyGauge() {
         )}
         {systemState === "normal" && activeLfddStages === 0 && !overFreqTrip.active && !inNormal && (
           <span className="badge badge-warn">
-            {supplyLead ? "Supply > demand — rising" : demandLead ? "Demand > supply — falling" : "Outside normal band"}
+            {supplyLead ? "Supply > demand, rising" : demandLead ? "Demand > supply, falling" : "Outside normal band"}
           </span>
         )}
       </div>
@@ -102,7 +102,7 @@ export function FrequencyGauge() {
       </div>
       <div className="freq-explainer">
         {systemState === "collapsed" ? (
-          <>The system has collapsed. Nothing is generating or consuming power — a manual <strong>Black Start</strong> is required.</>
+          <>The system has collapsed. Nothing is generating or consuming power: a manual <strong>Black Start</strong> is required.</>
         ) : (
           <>
             Normal 49.8–50.2 Hz, statutory 49.5–50.5 Hz (max 60s). Below 48.8 Hz,

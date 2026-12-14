@@ -1,5 +1,5 @@
 /* eslint-disable react/only-export-components -- content module: exports one data object whose fields are its page components */
-import { Analogy, Fact, KeyIdea, RealWorld, Sources, Timeline, Warning, type SourceLink, type TimelineStep } from "../components/blocks";
+import { Analogy, Fact, KeyIdea, NL, RealWorld, Related, Sources, Timeline, Warning, type SourceLink, type TimelineStep } from "../components/blocks";
 import { EfaDayWidget } from "../widgets/EfaDayWidget";
 import type { Lang } from "../prefs";
 import type { NotionContent } from "./types";
@@ -308,11 +308,15 @@ function Detailed({ lang }: { lang: Lang }) {
           <i>physique</i> (la FPN) ; la <b>Submission Deadline</b>, au début de la SP, fige la position <i>contractuelle</i>.
           Entre les deux, un trade ne change plus ce que la centrale produit, seulement l'exposition au cash-out.
         </p>
+        <Related slug="fpn">
+          La FPN est la position physique figée à la gate closure. Sa page montre comment elle diffère de la position
+          contractuelle, et pourquoi l'écart compte.
+        </Related>
 
         <h2>Granularité et liquidité</h2>
         <ul>
           <li>
-            Les <b>enchères horaires</b> (EPEX et N2EX) passent en premier et sont historiquement les plus liquides : elles
+            Les <b>enchères horaires</b> (EPEX et N2EX, voir <NL slug="spot-auctions">les enchères spot</NL>) passent en premier et sont historiquement les plus liquides : elles
             servent de prix de référence day-ahead. Chaque produit horaire couvre deux SP.
           </li>
           <li>
@@ -330,18 +334,22 @@ function Detailed({ lang }: { lang: Lang }) {
         <ul>
           <li>
             Chaque trade, quel que soit le produit, doit être converti en <b>volumes par SP</b> et notifié à Elexon :
-            ECVN pour un volume fixe en MWh, MVRN pour une part de la production mesurée d'une unité (typique des PPA
-            pay-as-produced).
+            ECVN pour un volume fixe en MWh, MVRN pour une part de la production mesurée d'une unité (typique des{" "}
+            <NL slug="ppa">PPA</NL> pay-as-produced).
           </li>
           <li>
-            Les imbalances sont mesurées et réglées <b>SP par SP</b>, à un System Price propre à chaque SP. Être long sur
-            SP35 et short sur SP36 ne se compense pas au sein du bloc : ce sont deux règlements distincts.
+            Les imbalances sont mesurées et réglées <b>SP par SP</b>, à un{" "}
+            <NL slug="cash-out">System Price</NL> propre à chaque SP. Être long sur SP35 et short sur SP36 ne se compense
+            pas au sein du bloc : ce sont deux règlements distincts.
           </li>
           <li>
             Les jours de changement d'heure, tout ce qui suppose 48 SP par jour (tableurs, notifications evergreen, calculs
             de volume) doit être vérifié.
           </li>
         </ul>
+        <Related slug="contract-notification">
+          Le côté pratique de la notification SP par SP : ECVN, MVRN, notification agents et Submission Deadline.
+        </Related>
         <Facts lang={lang} />
         <Sources items={SOURCES} />
       </>
@@ -406,11 +414,15 @@ function Detailed({ lang }: { lang: Lang }) {
         FPN); the <b>Submission Deadline</b>, at the start of the SP, locks the <i>contractual</i> position. Between the
         two, a trade no longer changes what the plant produces, only its cash-out exposure.
       </p>
+      <Related slug="fpn">
+        The FPN is the physical position locked at gate closure. Its page shows how it differs from the contractual
+        position, and why the gap matters.
+      </Related>
 
       <h2>Granularity and liquidity</h2>
       <ul>
         <li>
-          The <b>hourly auctions</b> (EPEX and N2EX) run first and are historically the most liquid: they act as the
+          The <b>hourly auctions</b> (EPEX and N2EX, see <NL slug="spot-auctions">spot auctions</NL>) run first and are historically the most liquid: they act as the
           day-ahead reference prices. Each hourly product covers two SPs.
         </li>
         <li>
@@ -427,10 +439,12 @@ function Detailed({ lang }: { lang: Lang }) {
       <ul>
         <li>
           Every trade, whatever the product, has to be turned into <b>volumes per SP</b> and notified to Elexon: an ECVN
-          for a fixed volume in MWh, an MVRN for a share of a unit's metered output (typical of pay-as-produced PPAs).
+          for a fixed volume in MWh, an MVRN for a share of a unit's metered output (typical of pay-as-produced{" "}
+          <NL slug="ppa">PPAs</NL>).
         </li>
         <li>
-          Imbalances are measured and settled <b>SP by SP</b>, at a System Price specific to each SP. Being long in SP35
+          Imbalances are measured and settled <b>SP by SP</b>, at a <NL slug="cash-out">System Price</NL> specific to
+          each SP. Being long in SP35
           and short in SP36 doesn't net out within the block: they are two separate settlements.
         </li>
         <li>
@@ -438,6 +452,9 @@ function Detailed({ lang }: { lang: Lang }) {
           calculations) needs checking.
         </li>
       </ul>
+      <Related slug="contract-notification">
+        The practical side of notifying SP by SP: ECVNs, MVRNs, notification agents and the Submission Deadline.
+      </Related>
       <Facts lang={lang} />
       <Sources items={SOURCES} />
     </>

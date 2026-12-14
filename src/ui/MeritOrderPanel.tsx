@@ -2,12 +2,14 @@ import { GENERATORS, TOTAL_CAPACITY_MW } from "../sim/generators";
 import { useSimStore } from "../sim/store";
 import { FUEL_COLOR, FUEL_LABEL } from "../sim/dispatch";
 
-const ORDERED = [...GENERATORS]
-  .filter((g) => g.type !== "battery")
-  .sort((a, b) => a.srmc - b.srmc);
+const UNITS = GENERATORS.filter((g) => g.type !== "battery");
 
 export function MeritOrderPanel() {
   const generators = useSimStore((s) => s.generators);
+  const srmc = useSimStore((s) => s.srmc);
+  const cost = (id: string) => srmc[id];
+  // Re-sorted live: gas units move up or down the stack with gas and carbon prices.
+  const ORDERED = [...UNITS].sort((a, b) => cost(a.id) - cost(b.id));
   const demandMW = useSimStore((s) => s.demandMW);
   const effectiveDemandMW = useSimStore((s) => s.effectiveDemandMW);
   const activeLfddStages = useSimStore((s) => s.activeLfddStages);
@@ -20,7 +22,7 @@ export function MeritOrderPanel() {
   return (
     <div className="panel">
       <div className="panel-title">
-        Merit order <span className="hint">— NESO calls the cheapest generator first</span>
+        Merit order <span className="hint">· NESO calls the cheapest generator first</span>
       </div>
       <div className="merit-bar-wrap">
         <div className="merit-bar">
@@ -36,7 +38,7 @@ export function MeritOrderPanel() {
                 key={g.id}
                 className={isMarginal ? "merit-seg merit-seg-marginal" : "merit-seg"}
                 style={{ width: `${widthPct}%` }}
-                title={`${g.name} · £${g.srmc}/MWh · ${g.capacityMW.toLocaleString()} MW capacity`}
+                title={`${g.name} · £${cost(g.id)}/MWh · ${g.capacityMW.toLocaleString()} MW capacity`}
               >
                 <div
                   className="merit-seg-fill"
@@ -66,7 +68,7 @@ export function MeritOrderPanel() {
 
       {activeLfddStages > 0 && (
         <div className="lfdd-note">
-          LFDD stage {activeLfddStages}/9 active — {Math.round(shedMW).toLocaleString()} MW of demand
+          LFDD stage {activeLfddStages}/9 active, {Math.round(shedMW).toLocaleString()} MW of demand
           disconnected so generation doesn't have to cover it.
         </div>
       )}
@@ -77,7 +79,7 @@ export function MeritOrderPanel() {
         {marginalId && (
           <span className="hint">
             {" "}
-            — set by the marginal unit, {FUEL_LABEL[GENERATORS.find((g) => g.id === marginalId)!.type]}
+            · set by the marginal unit, {FUEL_LABEL[GENERATORS.find((g) => g.id === marginalId)!.type]}
           </span>
         )}
       </div>
@@ -90,7 +92,7 @@ export function MeritOrderPanel() {
                 <span className="dot" style={{ background: FUEL_COLOR[g.type] }} />
                 {g.name}
               </td>
-              <td>£{g.srmc}/MWh</td>
+              <td>£{cost(g.id)}/MWh</td>
               <td>
                 {Math.round(generators[g.id]?.actualMW ?? 0).toLocaleString()} /{" "}
                 {g.capacityMW.toLocaleString()} MW

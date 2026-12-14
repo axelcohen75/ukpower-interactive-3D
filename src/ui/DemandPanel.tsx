@@ -8,6 +8,13 @@ const DRAX_MW = 3900;
 const SLIDER_MIN_MW = BASELOAD_MW;
 const SLIDER_MAX_MW = 48000;
 
+/** EFA block (1..6, starting 23:00) and GB Settlement Period (1..48, normal day) for a clock hour. */
+function efaAt(hour: number) {
+  const block = Math.floor((((hour - 23) % 24) + 24) % 24 / 4) + 1;
+  const sp = Math.min(48, Math.floor(hour * 2) + 1);
+  return { block, sp };
+}
+
 export function DemandPanel() {
   const mode = useSimStore((s) => s.demandMode);
   const manualDemandMW = useSimStore((s) => s.manualDemandMW);
@@ -24,7 +31,7 @@ export function DemandPanel() {
   return (
     <div className="panel">
       <div className="panel-title">
-        National demand <span className="hint">— how much GB is using right now</span>
+        National demand <span className="hint">· how much GB is using right now</span>
       </div>
 
       <div className="mode-toggle">
@@ -74,7 +81,14 @@ export function DemandPanel() {
 
       <div className="demand-readout">
         <div className="demand-value">{Math.round(demandMW).toLocaleString()} MW</div>
-        {mode === "scenario" && <div className="demand-time">{formatHour(hourOfDay)}</div>}
+        {mode === "scenario" && (
+          <div className="demand-time">
+            {formatHour(hourOfDay)}
+            <a className="efa-badge" href="#/n/efa-day" title="EFA block and Settlement Period: how GB power is traded and settled (opens the lesson)">
+              EFA {efaAt(hourOfDay).block} · SP{efaAt(hourOfDay).sp}
+            </a>
+          </div>
+        )}
       </div>
       <div className="scale-ref">
         ≈ {Math.round((demandMW / GB_PEAK_MW) * 100)}% of GB's record peak demand
@@ -82,7 +96,7 @@ export function DemandPanel() {
         {Math.round(demandMW / DRAX_MW)} Drax power stations running flat out
         {mode === "manual" && (
           <>
-            {" "}· capped at the {Math.round(BASELOAD_MW / 1000)}GW baseload floor — real GB
+            {" "}· capped at the {Math.round(BASELOAD_MW / 1000)}GW baseload floor, real GB
             demand never actually drops below it
           </>
         )}

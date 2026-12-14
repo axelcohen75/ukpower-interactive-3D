@@ -14,7 +14,7 @@ export function SystemStatusBanner() {
           <>
             <h2>System collapse</h2>
             <p>
-              Frequency fell too far, too fast for the defences to arrest it —
+              Frequency fell too far, too fast for the defences to arrest it,
               all nine LFDD stages shed and the system still couldn't recover.
               Every generator has tripped offline and the whole town is dark.
             </p>

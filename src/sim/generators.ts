@@ -66,7 +66,7 @@ export const GENERATORS: GeneratorDef[] = [
     name: "Gas CCGT (efficient)",
     type: "ccgt",
     capacityMW: 10000,
-    srmc: 58,
+    srmc: 78, // reference at 90 p/therm gas and £40/t UK ETS; live value from sim/fuel.ts
     inertiaFactor: 0.7,
     // This is an aggregate fleet (many ~500MW units), not one turbine — a
     // single unit ramps at maybe 5-10%/min, but the fleet can bring
@@ -79,7 +79,7 @@ export const GENERATORS: GeneratorDef[] = [
     name: "Gas CCGT (older)",
     type: "ccgt",
     capacityMW: 8000,
-    srmc: 78,
+    srmc: 89, // reference; live value from sim/fuel.ts
     inertiaFactor: 0.7,
     rampRateMWps: 350,
     position: [-29, 0, 3],
@@ -89,7 +89,7 @@ export const GENERATORS: GeneratorDef[] = [
     name: "Gas peakers (OCGT)",
     type: "peaker",
     capacityMW: 5000,
-    srmc: 165,
+    srmc: 121, // reference; live value from sim/fuel.ts
     inertiaFactor: 0.4,
     rampRateMWps: 400,
     position: [-24, 0, 3],
@@ -106,7 +106,7 @@ export const GENERATORS: GeneratorDef[] = [
   },
   {
     id: "interconnector-nordics",
-    name: "Interconnector — Nordics",
+    name: "Interconnector (Nordics)",
     type: "interconnector",
     capacityMW: 2800,
     srmc: 39,
@@ -118,7 +118,7 @@ export const GENERATORS: GeneratorDef[] = [
   },
   {
     id: "interconnector-europe",
-    name: "Interconnector — Western Europe",
+    name: "Interconnector (Western Europe)",
     type: "interconnector",
     capacityMW: 6000,
     srmc: 46,
@@ -130,7 +130,7 @@ export const GENERATORS: GeneratorDef[] = [
   },
   {
     id: "interconnector-ireland",
-    name: "Interconnector — Ireland",
+    name: "Interconnector (Ireland)",
     type: "interconnector",
     capacityMW: 1000,
     srmc: 51,

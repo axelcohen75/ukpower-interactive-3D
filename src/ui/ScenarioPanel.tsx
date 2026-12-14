@@ -19,6 +19,10 @@ export function ScenarioPanel() {
   const restartGenerator = useSimStore((s) => s.restartGenerator);
   const reset = useSimStore((s) => s.reset);
   const systemState = useSimStore((s) => s.systemState);
+  const gasPTherm = useSimStore((s) => s.gasPTherm);
+  const ukEts = useSimStore((s) => s.ukEts);
+  const setFuelPrices = useSimStore((s) => s.setFuelPrices);
+  const srmc = useSimStore((s) => s.srmc);
 
   const ccgtTripped = generators["ccgt-a"]?.tripped;
   const disabled = systemState !== "normal";
@@ -35,7 +39,7 @@ export function ScenarioPanel() {
   return (
     <div className="panel">
       <div className="panel-title">
-        Try it <span className="hint">— cause and effect</span>
+        Try it <span className="hint">· cause and effect</span>
       </div>
 
       {demandMode === "manual" ? (
@@ -56,6 +60,40 @@ export function ScenarioPanel() {
           Wind is set by the "{SCENARIOS[activeScenarioId].name}" scenario, not this slider.
         </div>
       )}
+
+      <div className="fuel-box">
+        <div className="fuel-head">
+          Fuel &amp; carbon <span className="hint">· moves gas up or down the merit order</span>
+        </div>
+        <label className="slider-row">
+          <span>Gas (NBP) {gasPTherm} p/therm</span>
+          <input
+            type="range"
+            min={30}
+            max={300}
+            step={5}
+            value={gasPTherm}
+            onChange={(e) => setFuelPrices(Number(e.target.value), ukEts)}
+          />
+        </label>
+        <label className="slider-row">
+          <span>UK ETS £{ukEts}/t (+ £18 CPS)</span>
+          <input
+            type="range"
+            min={0}
+            max={120}
+            step={1}
+            value={ukEts}
+            onChange={(e) => setFuelPrices(gasPTherm, Number(e.target.value))}
+          />
+        </label>
+        <div className="fuel-srmc">
+          SRMC · CCGT A £{srmc["ccgt-a"]} · CCGT B £{srmc["ccgt-b"]} · OCGT £{srmc["peaker"]} /MWh
+        </div>
+        <a className="learn-link" href="#/n/setting-the-price">
+          How SRMC sets the price →
+        </a>
+      </div>
 
       <select
         className="scenario-select"

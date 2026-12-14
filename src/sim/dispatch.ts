@@ -25,10 +25,14 @@ export function dispatch(
   demandMW: number,
   availability: AvailabilityMap,
   trippedIds: Set<string>,
+  /** Current SRMC per unit (gas units move with gas and carbon prices); falls
+   *  back to each unit's fixed reference SRMC. */
+  srmc: Record<string, number> = {},
 ): DispatchResult {
+  const cost = (id: string, fallback: number) => srmc[id] ?? fallback;
   const dispatchable = GENERATORS.filter(
     (g) => g.type !== "battery" && !trippedIds.has(g.id),
-  ).sort((a, b) => a.srmc - b.srmc);
+  ).sort((a, b) => cost(a.id, a.srmc) - cost(b.id, b.srmc));
 
   const targets: Record<string, number> = {};
   for (const g of GENERATORS) targets[g.id] = 0;
@@ -47,7 +51,7 @@ export function dispatch(
       totalDispatchedMW += take;
       remaining -= take;
       marginalGeneratorId = g.id;
-      clearingPriceGBPPerMWh = g.srmc;
+      clearingPriceGBPPerMWh = cost(g.id, g.srmc);
     }
   }
 

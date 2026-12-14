@@ -15,7 +15,7 @@ function StaticPriceReadout() {
   return (
     <div className="panel">
       <div className="panel-title">
-        Clearing price <span className="hint">— at this demand level</span>
+        Clearing price <span className="hint">· at this demand level</span>
       </div>
       <div className="price-static-value">£{clearingPrice.toFixed(0)}/MWh</div>
       <div className="hint" style={{ fontSize: 11 }}>
@@ -33,7 +33,7 @@ function PriceHistoryChart() {
     return (
       <div className="panel">
         <div className="panel-title">
-          Clearing price <span className="hint">— this scenario's timeline</span>
+          Clearing price <span className="hint">· this scenario's timeline</span>
         </div>
         <div className="hint">Collecting data…</div>
       </div>
@@ -55,7 +55,7 @@ function PriceHistoryChart() {
   return (
     <div className="panel">
       <div className="panel-title">
-        Clearing price <span className="hint">— this scenario's timeline</span>
+        Clearing price <span className="hint">· this scenario's timeline</span>
       </div>
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ display: "block" }}>
         <path d={areaPath} fill="rgba(56,189,248,0.15)" />

@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { GENERATORS, TOTAL_CAPACITY_MW } from "./generators";
 import { dispatch as economicDispatch } from "./dispatch";
+import { DEFAULT_GAS_P_THERM, DEFAULT_SRMC, DEFAULT_UK_ETS, srmcMap } from "./fuel";
 import { daylightFactor } from "./demandCurve";
 import { SCENARIOS, ECLIPSE_START_S, ECLIPSE_TOTALITY_S, ECLIPSE_RECOVER_S, type ScenarioId } from "./scenarios";
 import {
@@ -104,6 +105,9 @@ interface SimState {
   scenarioStartedS: number;
 
   windFactor: number; // 0..1, user-controlled "how windy is it"
+  gasPTherm: number; // NBP gas price, p/therm
+  ukEts: number; // UK ETS carbon price, £/tCO2 (Carbon Price Support added on top)
+  srmc: Record<string, number>; // live SRMC per unit, gas units follow gas & carbon
   cloud: { active: boolean; timeRemaining: number };
 
   generators: Record<string, GeneratorState>;
@@ -138,6 +142,7 @@ interface SimState {
   setManualDemand: (mw: number) => void;
   setHourOfDay: (h: number) => void;
   setWindFactor: (f: number) => void;
+  setFuelPrices: (gasPTherm: number, ukEts: number) => void;
   triggerCloud: () => void;
   triggerDemandDrop: () => void;
   triggerAug2019: () => void;
@@ -157,6 +162,9 @@ export const useSimStore = create<SimState>((set, get) => ({
   scenarioStartedS: 0,
 
   windFactor: 0.5,
+  gasPTherm: DEFAULT_GAS_P_THERM,
+  ukEts: DEFAULT_UK_ETS,
+  srmc: DEFAULT_SRMC,
   cloud: { active: false, timeRemaining: 0 },
 
   generators: initialGeneratorStates(),
@@ -200,6 +208,7 @@ export const useSimStore = create<SimState>((set, get) => ({
   setManualDemand: (mw) => set({ manualDemandMW: mw }),
   setHourOfDay: (h) => set({ hourOfDay: ((h % 24) + 24) % 24 }),
   setWindFactor: (f) => set({ windFactor: Math.min(1, Math.max(0, f)) }),
+  setFuelPrices: (gasPTherm, ukEts) => set({ gasPTherm, ukEts, srmc: srmcMap(gasPTherm, ukEts) }),
 
   triggerCloud: () =>
     set({ cloud: { active: true, timeRemaining: CLOUD_DURATION_S } }),
@@ -256,6 +265,9 @@ export const useSimStore = create<SimState>((set, get) => ({
       activeScenarioId: "calm",
       scenarioStartedS: 0,
       windFactor: 0.5,
+      gasPTherm: DEFAULT_GAS_P_THERM,
+      ukEts: DEFAULT_UK_ETS,
+      srmc: DEFAULT_SRMC,
       cloud: { active: false, timeRemaining: 0 },
       generators: initialGeneratorStates(),
       trippedIds: new Set(),
@@ -450,7 +462,7 @@ export const useSimStore = create<SimState>((set, get) => ({
     };
 
     const { targets, clearingPriceGBPPerMWh, marginalGeneratorId } =
-      economicDispatch(effectiveDemandMW, availability, s.trippedIds);
+      economicDispatch(effectiveDemandMW, availability, s.trippedIds, s.srmc);
 
     let priceHistory = s.priceHistory;
     let priceHistorySampledAtS = s.priceHistorySampledAtS;

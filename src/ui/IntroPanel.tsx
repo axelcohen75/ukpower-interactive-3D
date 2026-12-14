@@ -17,12 +17,12 @@ export function IntroPanel() {
         <p>
           The catch: <strong>electricity can't be stored at grid scale.</strong>{" "}
           Supply must match demand at every instant, or the system destabilises.
-          Watch the frequency gauge — it's the system's pulse, reacting live to
+          Watch the frequency gauge: it's the system's pulse, reacting live to
           every change you make.
         </p>
         <p className="intro-hint">
           Drag the demand slider, blow a cloud over the solar farm, or trip a
-          gas plant — and watch the merit order and frequency respond.
+          gas plant, and watch the merit order and frequency respond.
         </p>
         <button className="scenario-btn" onClick={() => setVisible(false)}>
           Start exploring
