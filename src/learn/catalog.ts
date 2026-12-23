@@ -112,6 +112,7 @@ export const CHAPTERS: Chapter[] = [
       fr: "Comment NESO équilibre le système après la gate closure, unité par unité.",
     },
     notions: [
+      n("bm-step-by-step", "The BM step by step (overview)", "Le BM pas à pas (vue d'ensemble)"),
       n("bm-concept", "The Balancing Mechanism: general concept", "Le Balancing Mechanism : principe"),
       n("fpn", "FPN: physical vs contractual position", "FPN : position physique vs contractuelle"),
       n("bm-units", "BM Units: primary, secondary & naming", "Les BM Units : primaires, secondaires & nommage"),
