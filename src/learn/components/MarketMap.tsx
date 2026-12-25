@@ -43,7 +43,7 @@ const STATIONS: Station[] = [
       en: "Sell the EFA 5 block (15:00–19:00) or a longer product. That hedges the price, not the half-hourly shape.",
       fr: "Vendre le bloc EFA 5 (15:00–19:00) ou un produit plus long. Ça couvre le prix, pas la forme demi-horaire.",
     },
-    notions: ["curve-market", "otc-vs-exchange", "efa-day"],
+    notions: ["curve-market", "otc-vs-exchange"],
   },
   {
     id: "day-ahead",
@@ -83,7 +83,7 @@ const STATIONS: Station[] = [
       en: "The wind forecast drops: buy back a few MWh so as not to end up short.",
       fr: "La prévision de vent baisse : racheter quelques MWh pour ne pas finir short.",
     },
-    notions: ["spot-continuous", "spot-da-id", "contract-notification"],
+    notions: ["spot-da-id", "spot-continuous"],
   },
   {
     id: "gate-closure",
@@ -123,7 +123,7 @@ const STATIONS: Station[] = [
       en: "If NESO needs less generation, it accepts the farm's bid: the farm turns down, is paid its (negative) bid, and that volume leaves its imbalance.",
       fr: "Si NESO a besoin de moins de production, il accepte le bid du parc : le parc baisse, touche son bid (négatif), et ce volume sort de son imbalance.",
     },
-    notions: ["bm-step-by-step", "bm-concept", "boas", "constraints"],
+    notions: ["bm-step-by-step", "bm-concept", "boas", "constraints", "contract-notification"],
   },
   {
     id: "delivery",

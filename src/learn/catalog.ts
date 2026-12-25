@@ -140,6 +140,15 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
   {
+    id: "contracts",
+    title: { en: "Contracts", fr: "Les contrats" },
+    blurb: {
+      en: "Forwards, PPAs, CfDs, take-or-pay: what each contract fixes, and who carries which risk.",
+      fr: "Forwards, PPA, CfD, take-or-pay : ce que fixe chaque contrat, et qui porte quel risque.",
+    },
+    notions: [n("contract-types", "Every type of contract, at a glance", "Tous les types de contrats, en un coup d'œil")],
+  },
+  {
     id: "assets",
     title: { en: "Assets & Revenues", fr: "Actifs & revenus" },
     blurb: {
@@ -215,6 +224,10 @@ export interface Part {
   roman: string;
   title: L;
   tagline: L;
+  /** Two or three sentences for the home page: what the part covers and why it comes here. */
+  intro: L;
+  /** The questions a reader can answer after the part. */
+  questions: L[];
   chapters: string[];
 }
 
@@ -227,6 +240,15 @@ export const PARTS: Part[] = [
       en: "No storage, no escape from the grid, a frequency to hold: the physics every price comes from.",
       fr: "Pas de stock, pas d'échappatoire au réseau, une fréquence à tenir : la physique d'où viennent tous les prix.",
     },
+    intro: {
+      en: "Before talking prices, you need the constraints that make power strange: it can't be stored, it can't leave its grid, and supply must match demand every second. This part goes from the physics to the four stages of the system and the frequency that holds it together.",
+      fr: "Avant de parler prix, il faut les contraintes qui rendent l'électricité étrange : elle ne se stocke pas, elle ne sort pas de son réseau, et l'offre doit égaler la demande à chaque seconde. Cette partie va de la physique aux quatre étapes du système et à la fréquence qui le tient.",
+    },
+    questions: [
+      { en: "Why do power prices spike and go negative when oil prices don't?", fr: "Pourquoi le prix de l'électricité explose ou devient négatif, alors que celui du pétrole non ?" },
+      { en: "How big is a megawatt, and what's the difference with a megawatt-hour?", fr: "Un megawatt, c'est gros comment, et quelle différence avec un megawattheure ?" },
+      { en: "What happens on the grid when a large plant trips?", fr: "Que se passe-t-il sur le réseau quand une grosse centrale décroche ?" },
+    ],
     chapters: ["fundamentals", "system"],
   },
   {
@@ -237,6 +259,15 @@ export const PARTS: Part[] = [
       en: "The merit order, the marginal plant, and why one unit's cost becomes everyone's price.",
       fr: "Le merit order, la centrale marginale, et pourquoi le coût d'une unité devient le prix de tous.",
     },
+    intro: {
+      en: "Every hour, plants line up from cheapest to most expensive, and the last one needed sets the price for all. This part builds the merit order, separates fixed costs from running costs, and explains the daily shape of prices.",
+      fr: "Chaque heure, les centrales se rangent de la moins chère à la plus chère, et la dernière appelée fixe le prix pour toutes. Cette partie construit le merit order, sépare coûts fixes et coûts de fonctionnement, et explique la forme des prix sur une journée.",
+    },
+    questions: [
+      { en: "Why does gas set the GB price in most hours?", fr: "Pourquoi le gaz fixe-t-il le prix GB la plupart du temps ?" },
+      { en: "Why are a nuclear plant and a gas peaker paid the same price?", fr: "Pourquoi une centrale nucléaire et une turbine de pointe touchent-elles le même prix ?" },
+      { en: "Why is the evening peak the most expensive moment of the day?", fr: "Pourquoi le pic du soir est-il le moment le plus cher de la journée ?" },
+    ],
     chapters: ["price-formation"],
   },
   {
@@ -247,6 +278,15 @@ export const PARTS: Part[] = [
       en: "From the forward curve to cash-out: every place you can trade, and who takes over when the market closes.",
       fr: "De la courbe forward au cash-out : tous les endroits où l'on trade, et qui prend le relais quand le marché ferme.",
     },
+    intro: {
+      en: "A MWh can be sold years ahead, re-sold the day before, adjusted an hour before, moved by NESO in real time and settled by Elexon afterwards. This part follows it through each step, in order: the market clock, the products, the Balancing Mechanism, then imbalance.",
+      fr: "Un MWh peut être vendu des années à l'avance, revendu la veille, ajusté une heure avant, déplacé par NESO en temps réel puis réglé par Elexon après coup. Cette partie le suit à chaque étape, dans l'ordre : l'horloge du marché, les produits, le Balancing Mechanism, puis l'imbalance.",
+    },
+    questions: [
+      { en: "What's the difference between a forward, a day-ahead auction and continuous intraday?", fr: "Quelle différence entre un forward, une enchère day-ahead et l'intraday continu ?" },
+      { en: "Why does NESO become the only buyer and seller one hour before delivery?", fr: "Pourquoi NESO devient-il le seul acheteur et vendeur une heure avant la livraison ?" },
+      { en: "Who pays when an asset doesn't deliver what it sold?", fr: "Qui paie quand un actif ne livre pas ce qu'il a vendu ?" },
+    ],
     chapters: ["gb-architecture", "trading", "balancing", "imbalance"],
   },
   {
@@ -257,7 +297,16 @@ export const PARTS: Part[] = [
       en: "Revenue stacks, support schemes, PPAs and the costs of trading wind and solar.",
       fr: "Revenue stacks, mécanismes de soutien, PPA et les coûts du trading éolien et solaire.",
     },
-    chapters: ["assets", "res-trading", "derivatives"],
+    intro: {
+      en: "An asset earns money through contracts: forwards, PPAs, CfDs, capacity agreements, balancing services. This part starts with the full toolbox of contracts, then stacks the revenues of a plant or a battery, and ends with the costs of trading wind and solar.",
+      fr: "Un actif gagne de l'argent à travers des contrats : forwards, PPA, CfD, contrats de capacité, services d'équilibrage. Cette partie commence par la boîte à outils complète des contrats, empile ensuite les revenus d'une centrale ou d'une batterie, et finit par les coûts du trading éolien et solaire.",
+    },
+    questions: [
+      { en: "What's the difference between a pay-as-produced PPA, a baseload PPA and a CfD?", fr: "Quelle différence entre un PPA pay-as-produced, un PPA baseload et un CfD ?" },
+      { en: "What does a take-or-pay clause commit you to?", fr: "À quoi t'engage une clause take-or-pay ?" },
+      { en: "Why does a solar farm earn less per MWh than the baseload price?", fr: "Pourquoi un parc solaire gagne-t-il moins par MWh que le prix baseload ?" },
+    ],
+    chapters: ["contracts", "assets", "res-trading", "derivatives"],
   },
   {
     id: "stress",
@@ -267,6 +316,15 @@ export const PARTS: Part[] = [
       en: "Cold snaps, wind droughts, heatwaves, eclipses: each one playable in the 3D Lab.",
       fr: "Vagues de froid, Dunkelflaute, canicules, éclipses : chacune jouable dans le Lab 3D.",
     },
+    intro: {
+      en: "Some weather patterns push the GB system to its limits: a still, cold week in January, a heatwave that cuts thermal output, a solar eclipse at midday. Each scenario is explained, then playable in the 3D Lab.",
+      fr: "Certaines situations météo poussent le système GB à ses limites : une semaine froide et sans vent en janvier, une canicule qui réduit le thermique, une éclipse solaire en pleine journée. Chaque scénario est expliqué, puis jouable dans le Lab 3D.",
+    },
+    questions: [
+      { en: "Why is a cold, windless week the worst case for GB?", fr: "Pourquoi une semaine froide et sans vent est-elle le pire scénario pour la GB ?" },
+      { en: "How can a heatwave reduce the output of thermal plants?", fr: "Comment une canicule peut-elle réduire la production des centrales thermiques ?" },
+      { en: "What does an eclipse do to the solar curve and to prices?", fr: "Que fait une éclipse à la courbe solaire et aux prix ?" },
+    ],
     chapters: ["weather"],
   },
 ];

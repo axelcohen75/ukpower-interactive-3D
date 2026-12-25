@@ -2,8 +2,8 @@ import { PARTS, chapterById } from "../catalog";
 import { NOTIONS } from "../notions";
 import { useT } from "../prefs";
 import { notionHref, partHref } from "../router";
-import { partProgress } from "./progress";
 import { MarketMap } from "./MarketMap";
+import { partProgress } from "./progress";
 
 export function PartPage({ id }: { id: string }) {
   const t = useT();
@@ -30,51 +30,66 @@ export function PartPage({ id }: { id: string }) {
         <span className="lr-part-roman">{part.roman}</span>
         <div>
           <h1>{t(part.title)}</h1>
-          <p>{t(part.tagline)}</p>
+          <p>{t(part.intro)}</p>
           <div className="lr-hero-meta">
-            {t({ en: `${ready} of ${total} pages written`, fr: `${ready} pages rédigées sur ${total}` })}
+            {t({ en: `${ready} of ${total} page${total > 1 ? "s" : ""} written`, fr: `${ready} page${ready > 1 ? "s" : ""} rédigée${ready > 1 ? "s" : ""} sur ${total}` })}
           </div>
         </div>
       </header>
 
-      {part.id === "journey" && <MarketMap />}
+      {part.id === "journey" && (
+        <>
+          <h2 className="lr-section-title">
+            <span className="lr-section-kicker">{t({ en: "The big picture", fr: "La vue d'ensemble" })}</span>
+            {t({ en: "The journey of a MWh", fr: "Le parcours d'un MWh" })}
+          </h2>
+          <MarketMap />
+        </>
+      )}
 
-      {part.chapters.map((cid) => {
+      {part.chapters.map((cid, ci) => {
         const c = chapterById(cid);
         if (!c) return null;
-        const written = c.notions.filter((n) => n.slug in NOTIONS);
-        const soon = c.notions.filter((n) => !(n.slug in NOTIONS));
         return (
           <section key={cid} className="lr-partchap">
-            <h2>{t(c.title)}</h2>
+            <h2>
+              <span className="lr-partchap-num">{ci + 1}</span>
+              {t(c.title)}
+            </h2>
             <p className="lr-partchap-blurb">{t(c.blurb)}</p>
-            {written.length > 0 && (
-              <div className="lr-cards">
-                {written.map((n) => {
-                  const content = NOTIONS[n.slug];
+            <ol className="lr-steps">
+              {c.notions.map((n, ni) => {
+                const content = NOTIONS[n.slug];
+                const num = `${ci + 1}.${ni + 1}`;
+                if (content) {
                   return (
-                    <a key={n.slug} href={notionHref(n.slug)} className="lr-card">
-                      <span className="lr-card-title">{t(n.title)}</span>
-                      <span className="lr-card-lede">{t(content.lede)}</span>
-                      <span className="lr-card-meta">
-                        {content.minutes} min · {t({ en: "interactive", fr: "interactif" })}
+                    <li key={n.slug} className="lr-step">
+                      <a href={notionHref(n.slug)} className="lr-step-link">
+                        <span className="lr-step-num">{num}</span>
+                        <span className="lr-step-main">
+                          <span className="lr-step-title">{t(n.title)}</span>
+                          <span className="lr-step-lede">{t(content.lede)}</span>
+                        </span>
+                        <span className="lr-step-meta">{content.minutes} min</span>
+                      </a>
+                    </li>
+                  );
+                }
+                return (
+                  <li key={n.slug} className="lr-step lr-step-soon">
+                    <a href={notionHref(n.slug)} className="lr-step-link">
+                      <span className="lr-step-num">{num}</span>
+                      <span className="lr-step-main">
+                        <span className="lr-step-title">{t(n.title)}</span>
+                      </span>
+                      <span className="lr-step-meta">
+                        {n.lab ? t({ en: "Lab only for now", fr: "Lab pour l'instant" }) : t({ en: "coming", fr: "à venir" })}
                       </span>
                     </a>
-                  );
-                })}
-              </div>
-            )}
-            {soon.length > 0 && (
-              <ul className="lr-soonlist">
-                {soon.map((n) => (
-                  <li key={n.slug}>
-                    {n.lab ? <a href={notionHref(n.slug)}>{t(n.title)}</a> : t(n.title)}
-                    <span className="lr-soon">{t({ en: "soon", fr: "bientôt" })}</span>
-                    {n.lab && <span className="lr-badge lr-badge-lab">{t({ en: "Lab scenario", fr: "Scénario Lab" })}</span>}
                   </li>
-                ))}
-              </ul>
-            )}
+                );
+              })}
+            </ol>
           </section>
         );
       })}

@@ -4,6 +4,7 @@ import { bmConcept } from "./bmConcept";
 import { bmUnits } from "./bmUnits";
 import { bmuParameters } from "./bmuParameters";
 import { boas } from "./boas";
+import { contractTypes } from "./contractTypes";
 import { bodLadder } from "./bodLadder";
 import { fpn } from "./fpn";
 import { efaDay } from "./efaDay";
@@ -15,5 +16,5 @@ import { settingThePrice } from "./settingThePrice";
 import type { NotionContent } from "./types";
 
 export const NOTIONS: Record<string, NotionContent> = Object.fromEntries(
-  [powerIsDifferent, physics, acVsDc, howBigIsAMegawatt, metricsRecap, settingThePrice, efaDay, bmStepByStep, bmConcept, fpn, bmUnits, bmuParameters, bodLadder, boas].map((n) => [n.slug, n]),
+  [powerIsDifferent, physics, acVsDc, howBigIsAMegawatt, metricsRecap, settingThePrice, efaDay, bmStepByStep, bmConcept, fpn, bmUnits, bmuParameters, bodLadder, boas, contractTypes].map((n) => [n.slug, n]),
 );
