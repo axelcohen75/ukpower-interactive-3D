@@ -20,7 +20,8 @@ const n = (slug: string, en: string, fr: string, lab?: string): CatalogNotion =>
   lab,
 });
 
-// Mirrors the "Power" page in Notion, chapter by chapter. Only notions with
+// Built from the "Power" page in Notion, regrouped where a notion is needed
+// earlier than the notes place it (shape, gas-power link). Only notions with
 // real content in the notes are listed; empty placeholders are left out.
 export const CHAPTERS: Chapter[] = [
   {
@@ -68,8 +69,21 @@ export const CHAPTERS: Chapter[] = [
       n("capex-vs-srmc", "CAPEX vs short-run marginal cost", "CAPEX vs short-run marginal cost"),
       n("generation-stack", "The generation stack & merit order", "Generation stack & merit order"),
       n("setting-the-price", "Setting the electricity price", "Comment se fixe le prix de l'électricité"),
+      n("gas-power-link", "The gas ↔ power link", "Le lien gaz ↔ power"),
       n("wholesale-market", "The wholesale market", "Le marché de gros"),
+    ],
+  },
+  {
+    id: "price-shape",
+    title: { en: "The shape of price", fr: "La forme du prix" },
+    blurb: {
+      en: "Price is a curve, not a number: why a production or consumption profile is worth more or less than a flat block.",
+      fr: "Le prix est une courbe, pas un chiffre : pourquoi un profil de production ou de consommation vaut plus ou moins qu'un bloc plat.",
+    },
+    notions: [
       n("daily-price-shape", "Typical electricity price over a day", "Le prix typique sur une journée"),
+      n("capture-price", "Capture price & cannibalisation", "Capture price & cannibalisation"),
+      n("shape", "Shape value, shape cost & shape risk", "Shape value, shape cost & shape risk"),
     ],
   },
   {
@@ -141,12 +155,15 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     id: "contracts",
-    title: { en: "Contracts", fr: "Les contrats" },
+    title: { en: "Contracts, hedging & derivatives", fr: "Contrats, couverture & dérivés" },
     blurb: {
-      en: "Forwards, PPAs, CfDs, take-or-pay: what each contract fixes, and who carries which risk.",
-      fr: "Forwards, PPA, CfD, take-or-pay : ce que fixe chaque contrat, et qui porte quel risque.",
+      en: "Forwards, PPAs, CfDs, take-or-pay, swaps: what each contract fixes, who carries which risk, and how to hedge across commodities.",
+      fr: "Forwards, PPA, CfD, take-or-pay, swaps : ce que fixe chaque contrat, qui porte quel risque, et comment couvrir entre commodities.",
     },
-    notions: [n("contract-types", "Every type of contract, at a glance", "Tous les types de contrats, en un coup d'œil")],
+    notions: [
+      n("contract-types", "Every type of contract, at a glance", "Tous les types de contrats, en un coup d'œil"),
+      n("cross-commodity-swap", "Cross-commodity swaps", "Les swaps cross-commodity"),
+    ],
   },
   {
     id: "assets",
@@ -179,7 +196,7 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     id: "res-trading",
-    title: { en: "RES Trading", fr: "RES Trading" },
+    title: { en: "Trading renewables", fr: "Le trading renouvelable" },
     blurb: {
       en: "PPAs, capture prices and the costs of trading intermittent renewables.",
       fr: "PPA, capture prices et les coûts du trading de renouvelables intermittents.",
@@ -188,8 +205,6 @@ export const CHAPTERS: Chapter[] = [
       n("what-res-traders-do", "What RES traders do", "Le métier de trader RES"),
       n("ppa", "PPAs (Power Purchase Agreements)", "Les PPA (Power Purchase Agreements)"),
       n("hybrid-ppa", "Hybrid PPAs", "Les PPA hybrides"),
-      n("capture-price", "Capture price & cannibalisation", "Capture price & cannibalisation"),
-      n("shape", "Shape value, shape cost & shape risk", "Shape value, shape cost & shape risk"),
       n("profile-cost", "Profile cost", "Profile cost"),
       n("balancing-cost", "Balancing cost", "Balancing cost"),
       // The next three may describe desk-specific methodology: review the
@@ -197,18 +212,6 @@ export const CHAPTERS: Chapter[] = [
       n("res-mtm", "RES mark-to-market", "Mark-to-market RES"),
       n("booking-structure", "Booking structure", "Booking structure"),
       n("risk-blocs", "Risk blocs & sensitivities", "Risk blocs & sensibilités"),
-    ],
-  },
-  {
-    id: "derivatives",
-    title: { en: "Derivatives", fr: "Dérivés" },
-    blurb: {
-      en: "Gas–power links and cross-commodity structures.",
-      fr: "Les liens gaz–power et les structures cross-commodity.",
-    },
-    notions: [
-      n("gas-power-link", "The gas ↔ power link", "Le lien gaz ↔ power"),
-      n("cross-commodity-swap", "Cross-commodity swaps", "Les swaps cross-commodity"),
     ],
   },
 ];
@@ -256,19 +259,19 @@ export const PARTS: Part[] = [
     roman: "II",
     title: { en: "Who sets the price", fr: "Qui fixe le prix" },
     tagline: {
-      en: "The merit order, the marginal plant, and why one unit's cost becomes everyone's price.",
-      fr: "Le merit order, la centrale marginale, et pourquoi le coût d'une unité devient le prix de tous.",
+      en: "The merit order, the marginal plant, and why a price that changes every half-hour gives every profile its own value.",
+      fr: "Le merit order, la centrale marginale, et pourquoi un prix qui change chaque demi-heure donne à chaque profil sa propre valeur.",
     },
     intro: {
-      en: "Every hour, plants line up from cheapest to most expensive, and the last one needed sets the price for all. This part builds the merit order, separates fixed costs from running costs, and explains the daily shape of prices.",
-      fr: "Chaque heure, les centrales se rangent de la moins chère à la plus chère, et la dernière appelée fixe le prix pour toutes. Cette partie construit le merit order, sépare coûts fixes et coûts de fonctionnement, et explique la forme des prix sur une journée.",
+      en: "Every hour, plants line up from cheapest to most expensive, and the last one needed sets the price for all, very often a gas plant. Because that price changes through the day, a MWh at noon and a MWh at 6pm are not the same product: that's the shape, central to everything that follows.",
+      fr: "Chaque heure, les centrales se rangent de la moins chère à la plus chère, et la dernière appelée fixe le prix pour toutes, très souvent une centrale gaz. Comme ce prix change au fil de la journée, un MWh à midi et un MWh à 18h ne sont pas le même produit : c'est le shape, central pour toute la suite.",
     },
     questions: [
       { en: "Why does gas set the GB price in most hours?", fr: "Pourquoi le gaz fixe-t-il le prix GB la plupart du temps ?" },
       { en: "Why are a nuclear plant and a gas peaker paid the same price?", fr: "Pourquoi une centrale nucléaire et une turbine de pointe touchent-elles le même prix ?" },
-      { en: "Why is the evening peak the most expensive moment of the day?", fr: "Pourquoi le pic du soir est-il le moment le plus cher de la journée ?" },
+      { en: "Why does a solar farm earn less per MWh than the baseload price?", fr: "Pourquoi un parc solaire gagne-t-il moins par MWh que le prix baseload ?" },
     ],
-    chapters: ["price-formation"],
+    chapters: ["price-formation", "price-shape"],
   },
   {
     id: "journey",
@@ -292,21 +295,21 @@ export const PARTS: Part[] = [
   {
     id: "money",
     roman: "IV",
-    title: { en: "Making money from power", fr: "Gagner sa vie avec l'électricité" },
+    title: { en: "Selling, hedging, valuing an asset", fr: "Vendre, couvrir, valoriser un actif" },
     tagline: {
-      en: "Revenue stacks, support schemes, PPAs and the costs of trading wind and solar.",
-      fr: "Revenue stacks, mécanismes de soutien, PPA et les coûts du trading éolien et solaire.",
+      en: "Contracts and derivatives, revenue stacks, support schemes, and the day-to-day of trading wind and solar.",
+      fr: "Contrats et dérivés, revenue stacks, mécanismes de soutien, et le quotidien du trading éolien et solaire.",
     },
     intro: {
-      en: "An asset earns money through contracts: forwards, PPAs, CfDs, capacity agreements, balancing services. This part starts with the full toolbox of contracts, then stacks the revenues of a plant or a battery, and ends with the costs of trading wind and solar.",
-      fr: "Un actif gagne de l'argent à travers des contrats : forwards, PPA, CfD, contrats de capacité, services d'équilibrage. Cette partie commence par la boîte à outils complète des contrats, empile ensuite les revenus d'une centrale ou d'une batterie, et finit par les coûts du trading éolien et solaire.",
+      en: "An asset earns money through contracts: forwards, PPAs, CfDs, capacity agreements, balancing services, and hedges them with derivatives. This part starts with that toolbox, then stacks the revenues of a plant or a battery, and ends with how a renewables desk sells and hedges output it can't predict.",
+      fr: "Un actif gagne de l'argent à travers des contrats (forwards, PPA, CfD, contrats de capacité, services d'équilibrage) et se couvre avec des dérivés. Cette partie commence par cette boîte à outils, empile ensuite les revenus d'une centrale ou d'une batterie, et finit par la façon dont un desk renouvelable vend et couvre une production qu'il ne connaît pas à l'avance.",
     },
     questions: [
       { en: "What's the difference between a pay-as-produced PPA, a baseload PPA and a CfD?", fr: "Quelle différence entre un PPA pay-as-produced, un PPA baseload et un CfD ?" },
       { en: "What does a take-or-pay clause commit you to?", fr: "À quoi t'engage une clause take-or-pay ?" },
-      { en: "Why does a solar farm earn less per MWh than the baseload price?", fr: "Pourquoi un parc solaire gagne-t-il moins par MWh que le prix baseload ?" },
+      { en: "Why does a wind farm's forecast error turn into a cost?", fr: "Pourquoi l'erreur de prévision d'un parc éolien se transforme-t-elle en coût ?" },
     ],
-    chapters: ["contracts", "assets", "res-trading", "derivatives"],
+    chapters: ["contracts", "assets", "res-trading"],
   },
   {
     id: "stress",
