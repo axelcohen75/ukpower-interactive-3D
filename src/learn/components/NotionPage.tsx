@@ -1,10 +1,13 @@
-import { CHAPTERS, findNotion } from "../catalog";
+import { PARTS, chapterById, findNotion } from "../catalog";
 import { NOTIONS } from "../notions";
 import { usePrefs, useT } from "../prefs";
-import { labHref, notionHref } from "../router";
+import { labHref, notionHref, partHref } from "../router";
 import { Pitfalls, Quiz } from "./blocks";
 
-const READY_ORDER = CHAPTERS.flatMap((c) => c.notions.map((n) => n.slug)).filter((slug) => slug in NOTIONS);
+// Reading order follows the parts, not the order of the notes.
+const READY_ORDER = PARTS.flatMap((p) => p.chapters)
+  .flatMap((id) => chapterById(id)?.notions.map((n) => n.slug) ?? [])
+  .filter((slug) => slug in NOTIONS);
 
 function LabButton({ scenario }: { scenario: string }) {
   const t = useT();
@@ -39,8 +42,6 @@ function Prereqs({ slugs }: { slugs: string[] }) {
 export function NotionPage({ slug }: { slug: string }) {
   const t = useT();
   const lang = usePrefs((s) => s.lang);
-  const depth = usePrefs((s) => s.depth);
-  const setDepth = usePrefs((s) => s.setDepth);
 
   const found = findNotion(slug);
   const content = NOTIONS[slug];
@@ -49,19 +50,28 @@ export function NotionPage({ slug }: { slug: string }) {
     return (
       <div className="lr-empty">
         <p>{t({ en: "This notion doesn't exist.", fr: "Cette notion n'existe pas." })}</p>
-        <a href="#/">← {t({ en: "All chapters", fr: "Tous les chapitres" })}</a>
+        <a href="#/">← {t({ en: "Home", fr: "Accueil" })}</a>
       </div>
     );
   }
 
-  const { chapter, chapterNumber, notion } = found;
+  const { chapter, notion, part } = found;
+  const crumb = (
+    <a className="lr-crumb" href={part ? partHref(part.id) : "#/"}>
+      {part && (
+        <>
+          {t({ en: "Part", fr: "Partie" })} {part.roman} · {t(part.title)}
+          <span className="lr-crumb-sep">›</span>
+        </>
+      )}
+      {t(chapter.title)}
+    </a>
+  );
 
   if (!content) {
     return (
       <div className="lr-empty">
-        <a className="lr-crumb" href="#/">
-          {t({ en: "Chapter", fr: "Chapitre" })} {chapterNumber} · {t(chapter.title)}
-        </a>
+        {crumb}
         <h1>{t(notion.title)}</h1>
         <p className="lr-empty-text">
           {t({
@@ -76,7 +86,7 @@ export function NotionPage({ slug }: { slug: string }) {
         </p>
         {notion.lab && <LabButton scenario={notion.lab} />}
         <p>
-          <a href="#/">← {t({ en: "All chapters", fr: "Tous les chapitres" })}</a>
+          <a href="#/">← {t({ en: "Home", fr: "Accueil" })}</a>
         </p>
       </div>
     );
@@ -85,26 +95,16 @@ export function NotionPage({ slug }: { slug: string }) {
   const idx = READY_ORDER.indexOf(slug);
   const prev = idx > 0 ? findNotion(READY_ORDER[idx - 1]) : null;
   const next = idx < READY_ORDER.length - 1 ? findNotion(READY_ORDER[idx + 1]) : null;
-  const Body = depth === "simple" ? content.Simple : content.Detailed;
+  const Body = content.Body;
 
   return (
     <article className="lr-article">
-      <a className="lr-crumb" href="#/">
-        {t({ en: "Chapter", fr: "Chapitre" })} {chapterNumber} · {t(chapter.title)}
-      </a>
+      {crumb}
       <h1>{t(notion.title)}</h1>
       <blockquote className="lr-keyline">{t(content.lede)}</blockquote>
       <Prereqs slugs={content.prereqs} />
 
       <div className="lr-depth-row">
-        <div className="lr-depth" role="group" aria-label={t({ en: "Explanation depth", fr: "Niveau d'explication" })}>
-          <button className={depth === "simple" ? "lr-depth-on" : ""} onClick={() => setDepth("simple")}>
-            {t({ en: "Simple", fr: "Simple" })}
-          </button>
-          <button className={depth === "detailed" ? "lr-depth-on" : ""} onClick={() => setDepth("detailed")}>
-            {t({ en: "Detailed", fr: "Détaillé" })}
-          </button>
-        </div>
         <span className="lr-minutes">
           {content.minutes} min {t({ en: "read", fr: "de lecture" })}
         </span>
@@ -116,25 +116,6 @@ export function NotionPage({ slug }: { slug: string }) {
 
       {notion.lab && <LabButton scenario={notion.lab} />}
 
-      {depth === "simple" && (
-        <button
-          className="lr-upsell"
-          onClick={() => {
-            setDepth("detailed");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-        >
-          <span>
-            <strong>{t({ en: "Ready for the full picture?", fr: "Prêt pour la version complète ?" })}</strong>
-            <br />
-            {t({
-              en: "The detailed version goes step by step, with the edge cases and the simplifications spelled out.",
-              fr: "La version détaillée avance pas à pas, avec les cas limites et les simplifications expliqués.",
-            })}
-          </span>
-          <span className="lr-upsell-cta">{t({ en: "Read the detailed version →", fr: "Lire la version détaillée →" })}</span>
-        </button>
-      )}
 
       <Pitfalls items={content.pitfalls} />
       <Quiz items={content.quiz} />

@@ -146,85 +146,7 @@ function Real({ lang }: { lang: Lang }) {
   );
 }
 
-function Simple({ lang }: { lang: Lang }) {
-  if (lang === "fr") {
-    return (
-      <>
-        <p>
-          L'électricité ne se stocke pas : à chaque instant, le système doit choisir quelles centrales tournent. Il le
-          fait d'une façon très simple, <b>la moins chère d'abord</b>.
-        </p>
-        <Analogy>
-          <p>
-            Imagine que tu dois acheter exactement 50 kg de pommes, tout de suite. Les vendeurs font la queue, du moins
-            cher au plus cher. Tu achètes au moins cher, puis au suivant, jusqu'à avoir tes 50 kg.
-          </p>
-          <p>
-            Le vendeur qui te fournit le <b>dernier kilo</b> est celui dont le prix compte. Paie-le moins, il s'en va et il
-            te manque des pommes. Paie-le plus, et un vendeur moins cher viendra le concurrencer. Son prix devient donc{" "}
-            <b>le</b> prix, et tous les vendeurs le touchent.
-          </p>
-        </Analogy>
-        <h2>Un mini système électrique</h2>
-        <p>
-          Prenons une petite ville (pic à 90 MW) alimentée par quatre types de centrales. Pour le prix, ce qui compte est
-          leur <b>short-run marginal cost</b> (SRMC) : ce que coûte la production d'un MWh de plus.
-        </p>
-        <UnitsTable lang={lang} />
-        <p>
-          À 14:00, la ville a besoin de 50 MW. L'éolien est le moins cher, il tourne en premier : 20 MW. Le nucléaire
-          couvre les 30 MW restants. Le gaz n'est pas appelé. La dernière centrale appelée est le nucléaire, donc le prix
-          est de <b>£2/MWh</b>. Et l'éolien touche aussi £2, alors qu'il aurait accepté £1.
-        </p>
-        <MeritOrderWidget />
-        <KeyIdea>
-          Le prix n'est pas une moyenne des coûts. C'est le coût de la <b>dernière</b> centrale nécessaire, la centrale
-          marginale. Quand la demande monte ou que le vent tombe, une centrale plus chère devient marginale et le prix
-          saute d'une marche.
-        </KeyIdea>
-        <Real lang={lang} />
-        <Facts lang={lang} />
-      </>
-    );
-  }
-  return (
-    <>
-      <p>
-        Electricity can't be stored, so at every moment the system has to choose which power plants run. It does it in a
-        very simple way: <b>cheapest first</b>.
-      </p>
-      <Analogy>
-        <p>
-          Imagine you must buy exactly 50 kg of apples, right now. Sellers line up from cheapest to most expensive. You
-          buy from the cheapest first, then the next one, until you have your 50 kg.
-        </p>
-        <p>
-          The seller who sells you the <b>last kilo</b> is the one whose price matters. Pay them any less and they walk
-          away, leaving you short. Pay them more and someone cheaper would undercut them. So their price becomes{" "}
-          <b>the</b> price, and every seller gets it.
-        </p>
-      </Analogy>
-      <h2>A tiny power system</h2>
-      <p>
-        Take a small town (peaking at 90 MW) supplied by four kinds of plant. What matters for the price is their{" "}
-        <b>short-run marginal cost</b> (SRMC): what it costs to produce one more MWh.
-      </p>
-      <UnitsTable lang={lang} />
-      <p>
-        At 14:00 the town needs 50 MW. Wind is cheapest, so it runs first: 20 MW. Nuclear covers the remaining 30 MW. Gas
-        isn't needed. The last unit called is nuclear, so the price is <b>£2/MWh</b>. And wind gets £2 too, even though it
-        would have accepted £1.
-      </p>
-      <MeritOrderWidget />
-      <KeyIdea>
-        The price isn't an average of costs. It's the cost of the <b>last</b> plant needed, the marginal plant. When
-        demand rises or the wind drops, a more expensive plant becomes marginal and the price jumps up a step.
-      </KeyIdea>
-      <Real lang={lang} />
-      <Facts lang={lang} />
-    </>
-  );
-}
+
 
 const SOURCES: SourceLink[] = [
   { label: "RTE, Bilan électrique 2024 (synthèse)", url: "https://analysesetdonnees.rte-france.com/bilan-electrique-2024/synthese" },
@@ -240,7 +162,7 @@ const SOURCES: SourceLink[] = [
   { label: "Nord Pool (N2EX)", url: "https://www.nordpoolgroup.com" },
 ];
 
-function Detailed({ lang }: { lang: Lang }) {
+function Body({ lang }: { lang: Lang }) {
   if (lang === "fr") {
     return (
       <>
@@ -250,6 +172,17 @@ function Detailed({ lang }: { lang: Lang }) {
           via un réseau de transport. La ville a un <b>pic de demande de 90 MW</b> et un profil journalier classique :
           basse la nuit, en hausse le matin, au plus haut en début de soirée, en baisse ensuite.
         </p>
+<Analogy>
+          <p>
+            Imagine que tu dois acheter exactement 50 kg de pommes, tout de suite. Les vendeurs font la queue, du moins
+            cher au plus cher. Tu achètes au moins cher, puis au suivant, jusqu'à avoir tes 50 kg.
+          </p>
+          <p>
+            Le vendeur qui te fournit le <b>dernier kilo</b> est celui dont le prix compte. Paie-le moins, il s'en va et il
+            te manque des pommes. Paie-le plus, et un vendeur moins cher viendra le concurrencer. Son prix devient donc{" "}
+            <b>le</b> prix, et tous les vendeurs le touchent.
+          </p>
+        </Analogy>
         <UnitsTable lang={lang} />
         <p>
           À 14:00, la demande est de <b>50 MW</b> (soit 50 MWh à fournir entre 14h et 15h). Journée venteuse : l'éolien
@@ -271,6 +204,11 @@ function Detailed({ lang }: { lang: Lang }) {
           <NL slug="bm-concept">Balancing Mechanism</NL>.
         </p>
         <MeritOrderWidget />
+<KeyIdea>
+          Le prix n'est pas une moyenne des coûts. C'est le coût de la <b>dernière</b> centrale nécessaire, la centrale
+          marginale. Quand la demande monte ou que le vent tombe, une centrale plus chère devient marginale et le prix
+          saute d'une marche.
+        </KeyIdea>
 
         <h2>Dans la vraie vie, le prix sort d'une enchère</h2>
         <p>
@@ -419,6 +357,17 @@ function Detailed({ lang }: { lang: Lang }) {
         system. The town has a <b>peak demand of 90 MW</b> and a typical daily profile: low overnight, rising in the
         morning, peaking in the early evening, falling again at night.
       </p>
+<Analogy>
+        <p>
+          Imagine you must buy exactly 50 kg of apples, right now. Sellers line up from cheapest to most expensive. You
+          buy from the cheapest first, then the next one, until you have your 50 kg.
+        </p>
+        <p>
+          The seller who sells you the <b>last kilo</b> is the one whose price matters. Pay them any less and they walk
+          away, leaving you short. Pay them more and someone cheaper would undercut them. So their price becomes{" "}
+          <b>the</b> price, and every seller gets it.
+        </p>
+      </Analogy>
       <UnitsTable lang={lang} />
       <p>
         At 14:00, demand is <b>50 MW</b> (i.e. 50 MWh needed between 2 and 3pm). It's a windy day, so wind runs at full
@@ -438,6 +387,10 @@ function Detailed({ lang }: { lang: Lang }) {
         model: that's where scarcity pricing and the <NL slug="bm-concept">Balancing Mechanism</NL> come in.
       </p>
       <MeritOrderWidget />
+<KeyIdea>
+        The price isn't an average of costs. It's the cost of the <b>last</b> plant needed, the marginal plant. When
+        demand rises or the wind drops, a more expensive plant becomes marginal and the price jumps up a step.
+      </KeyIdea>
 
       <h2>In real life, the price comes out of an auction</h2>
       <p>
@@ -579,8 +532,7 @@ export const settingThePrice: NotionContent = {
     fr: "À chaque instant, le prix de l'électricité est le coût de fonctionnement de la centrale la plus chère encore nécessaire pour couvrir la demande, et toutes les centrales appelées touchent ce même prix.",
   },
   prereqs: ["capex-vs-srmc", "generation-stack"],
-  Simple,
-  Detailed,
+  Body,
   pitfalls: [
     {
       myth: { en: "“The power price is the average cost of generation.”", fr: "« Le prix de l'électricité, c'est le coût moyen de production. »" },

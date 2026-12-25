@@ -33,65 +33,9 @@ function Facts({ lang }: { lang: Lang }) {
   );
 }
 
-function Simple({ lang }: { lang: Lang }) {
-  if (lang === "fr") {
-    return (
-      <>
-        <p>
-          Le courant, c'est un déplacement de charges électriques dans un conducteur. Il en existe deux formes :
-        </p>
-        <ul>
-          <li>
-            le <b>courant continu</b> (DC) circule toujours dans le même sens, comme celui d'une pile ;
-          </li>
-          <li>
-            le <b>courant alternatif</b> (AC) change de sens en permanence : c'est celui du réseau et de tes prises.
-          </li>
-        </ul>
-        <Analogy>
-          <p>
-            Le DC, c'est de l'eau qui coule tranquillement dans un tuyau, toujours dans le même sens. L'AC, c'est la même
-            eau qui fait des allers-retours très rapides dans le tuyau : elle ne va nulle part, mais elle transmet quand même
-            de l'énergie, comme une scie qu'on pousse et qu'on tire.
-          </p>
-        </Analogy>
-        <WaveWidget />
-        <KeyIdea>
-          La « fréquence » du réseau, c'est le rythme de ces allers-retours : 50 cycles par seconde en GB. Elle n'a de sens
-          que parce que le courant est alternatif.
-        </KeyIdea>
-        <Facts lang={lang} />
-      </>
-    );
-  }
-  return (
-    <>
-      <p>Current is the movement of electric charge through a conductor. It comes in two forms:</p>
-      <ul>
-        <li>
-          <b>direct current</b> (DC) always flows the same way, like a battery's;
-        </li>
-        <li>
-          <b>alternating current</b> (AC) keeps reversing direction: it's what the grid and your sockets carry.
-        </li>
-      </ul>
-      <Analogy>
-        <p>
-          DC is water flowing steadily one way through a pipe. AC is the same water sloshing back and forth very fast in the
-          pipe: it goes nowhere, but still delivers energy, like a saw you push and pull.
-        </p>
-      </Analogy>
-      <WaveWidget />
-      <KeyIdea>
-        The grid's "frequency" is the rhythm of that back-and-forth: 50 cycles a second in GB. It only makes sense because
-        the current alternates.
-      </KeyIdea>
-      <Facts lang={lang} />
-    </>
-  );
-}
 
-function Detailed({ lang }: { lang: Lang }) {
+
+function Body({ lang }: { lang: Lang }) {
   if (lang === "fr") {
     return (
       <>
@@ -107,6 +51,13 @@ function Detailed({ lang }: { lang: Lang }) {
             sens par seconde</b> (deux par cycle).
           </li>
         </ul>
+        <Analogy>
+          <p>
+            Le DC, c'est de l'eau qui coule tranquillement dans un tuyau, toujours dans le même sens. L'AC, c'est la même
+            eau qui fait des allers-retours très rapides dans le tuyau : elle ne va nulle part, mais elle transmet quand même
+            de l'énergie, comme une scie qu'on pousse et qu'on tire.
+          </p>
+        </Analogy>
         <WaveWidget />
 
         <h2>Les « 230 V » ne sont pas un maximum</h2>
@@ -115,6 +66,10 @@ function Detailed({ lang }: { lang: Lang }) {
           tension continue qui produirait la même chaleur dans une bouilloire. L'onde culmine en réalité à 230 × √2,
           environ <b>325 V</b>, puis descend à −325 V. Même logique pour les kV du réseau.
         </p>
+<KeyIdea>
+          La « fréquence » du réseau, c'est le rythme de ces allers-retours : 50 cycles par seconde en GB. Elle n'a de sens
+          que parce que le courant est alternatif.
+        </KeyIdea>
 
         <h2>Pourquoi le réseau est en alternatif</h2>
         <p>
@@ -185,6 +140,12 @@ function Detailed({ lang }: { lang: Lang }) {
           cycle).
         </li>
       </ul>
+      <Analogy>
+        <p>
+          DC is water flowing steadily one way through a pipe. AC is the same water sloshing back and forth very fast in the
+          pipe: it goes nowhere, but still delivers energy, like a saw you push and pull.
+        </p>
+      </Analogy>
       <WaveWidget />
 
       <h2>"230 V" isn't a maximum</h2>
@@ -193,6 +154,10 @@ function Detailed({ lang }: { lang: Lang }) {
         produce the same heat in a kettle. The wave actually peaks at 230 × √2, about <b>325 V</b>, then swings to −325 V.
         Same logic for the grid's kV.
       </p>
+<KeyIdea>
+        The grid's "frequency" is the rhythm of that back-and-forth: 50 cycles a second in GB. It only makes sense because
+        the current alternates.
+      </KeyIdea>
 
       <h2>Why the grid runs on AC</h2>
       <p>
@@ -253,8 +218,7 @@ export const acVsDc: NotionContent = {
     fr: "Le DC circule dans un seul sens ; l'AC s'inverse en permanence, 50 cycles complets par seconde en GB. Le réseau est en AC parce que les transformateurs changent facilement la tension, et le DC revient pour relier des réseaux et traverser les mers.",
   },
   prereqs: ["physics"],
-  Simple,
-  Detailed,
+  Body,
   pitfalls: [
     {
       myth: { en: "“50 Hz means the current changes direction 50 times a second.”", fr: "« 50 Hz, c'est 50 changements de sens par seconde. »" },

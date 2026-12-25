@@ -61,39 +61,19 @@ function UnitsTable({ lang }: { lang: Lang }) {
   );
 }
 
-function Simple({ lang }: { lang: Lang }) {
-  if (lang === "fr") {
-    return (
-      <>
-        <p>Six unités couvrent l'essentiel de ce que tu verras sur un desk power. Chacune répond à une question différente.</p>
-        <UnitsTable lang={lang} />
-        <KeyIdea>
-          MW = une photo, MWh = une vidéo. Presque toutes les erreurs d'unités sur un desk viennent de la confusion entre
-          les deux.
-        </KeyIdea>
-        <ConverterWidget />
-      </>
-    );
-  }
-  return (
-    <>
-      <p>Six units cover most of what you'll see on a power desk. Each one answers a different question.</p>
-      <UnitsTable lang={lang} />
-      <KeyIdea>
-        MW = a photo, MWh = a video. Almost every unit mistake on a desk comes from mixing the two up.
-      </KeyIdea>
-      <ConverterWidget />
-    </>
-  );
-}
 
-function Detailed({ lang }: { lang: Lang }) {
+
+function Body({ lang }: { lang: Lang }) {
   if (lang === "fr") {
     return (
       <>
         <p>Le tableau de référence, puis chaque unité avec l'endroit où elle compte vraiment.</p>
         <UnitsTable lang={lang} />
         <ConverterWidget />
+<KeyIdea>
+          MW = une photo, MWh = une vidéo. Presque toutes les erreurs d'unités sur un desk viennent de la confusion entre
+          les deux.
+        </KeyIdea>
 
         <h2>MW et MWh : position et livraison</h2>
         <p>
@@ -162,6 +142,9 @@ function Detailed({ lang }: { lang: Lang }) {
       <p>The reference table, then each unit with where it really matters.</p>
       <UnitsTable lang={lang} />
       <ConverterWidget />
+<KeyIdea>
+        MW = a photo, MWh = a video. Almost every unit mistake on a desk comes from mixing the two up.
+      </KeyIdea>
 
       <h2>MW and MWh: position and delivery</h2>
       <p>
@@ -227,8 +210,7 @@ export const metricsRecap: NotionContent = {
     fr: "Six unités couvrent l'essentiel d'un desk power : MW pour l'instant, MWh pour la quantité, kV pour le réseau, Hz pour l'équilibre, MVAr pour la tension, et £/MWh pour le prix.",
   },
   prereqs: ["how-big-is-a-megawatt"],
-  Simple,
-  Detailed,
+  Body,
   pitfalls: [
     {
       myth: { en: "“100 MW over one Settlement Period is 100 MWh.”", fr: "« 100 MW sur une Settlement Period, c'est 100 MWh. »" },

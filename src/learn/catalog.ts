@@ -204,11 +204,81 @@ export const CHAPTERS: Chapter[] = [
   },
 ];
 
+/**
+ * The big parts the home page shows. Chapters stay the unit of the notes, but
+ * readers see five parts, ordered like the life of a MWh: what it is, what
+ * sets its price, how it is traded and balanced, who earns from it, and what
+ * happens when the system gets tight.
+ */
+export interface Part {
+  id: string;
+  roman: string;
+  title: L;
+  tagline: L;
+  chapters: string[];
+}
+
+export const PARTS: Part[] = [
+  {
+    id: "product",
+    roman: "I",
+    title: { en: "A product like no other", fr: "Un produit pas comme les autres" },
+    tagline: {
+      en: "No storage, no escape from the grid, a frequency to hold: the physics every price comes from.",
+      fr: "Pas de stock, pas d'échappatoire au réseau, une fréquence à tenir : la physique d'où viennent tous les prix.",
+    },
+    chapters: ["fundamentals", "system"],
+  },
+  {
+    id: "price",
+    roman: "II",
+    title: { en: "Who sets the price", fr: "Qui fixe le prix" },
+    tagline: {
+      en: "The merit order, the marginal plant, and why one unit's cost becomes everyone's price.",
+      fr: "Le merit order, la centrale marginale, et pourquoi le coût d'une unité devient le prix de tous.",
+    },
+    chapters: ["price-formation"],
+  },
+  {
+    id: "journey",
+    roman: "III",
+    title: { en: "The journey of a MWh", fr: "Le parcours d'un MWh" },
+    tagline: {
+      en: "From the forward curve to cash-out: every place you can trade, and who takes over when the market closes.",
+      fr: "De la courbe forward au cash-out : tous les endroits où l'on trade, et qui prend le relais quand le marché ferme.",
+    },
+    chapters: ["gb-architecture", "trading", "balancing", "imbalance"],
+  },
+  {
+    id: "money",
+    roman: "IV",
+    title: { en: "Making money from power", fr: "Gagner sa vie avec l'électricité" },
+    tagline: {
+      en: "Revenue stacks, support schemes, PPAs and the costs of trading wind and solar.",
+      fr: "Revenue stacks, mécanismes de soutien, PPA et les coûts du trading éolien et solaire.",
+    },
+    chapters: ["assets", "res-trading", "derivatives"],
+  },
+  {
+    id: "stress",
+    roman: "V",
+    title: { en: "When the system gets tight", fr: "Quand le système se tend" },
+    tagline: {
+      en: "Cold snaps, wind droughts, heatwaves, eclipses: each one playable in the 3D Lab.",
+      fr: "Vagues de froid, Dunkelflaute, canicules, éclipses : chacune jouable dans le Lab 3D.",
+    },
+    chapters: ["weather"],
+  },
+];
+
+export const chapterById = (id: string) => CHAPTERS.find((c) => c.id === id);
+export const partOfChapter = (chapterId: string) => PARTS.find((p) => p.chapters.includes(chapterId));
+
 export function findNotion(slug: string) {
   for (let ci = 0; ci < CHAPTERS.length; ci++) {
     const chapter = CHAPTERS[ci];
     const notion = chapter.notions.find((x) => x.slug === slug);
-    if (notion) return { chapter, chapterNumber: ci + 1, notion };
+    if (notion) return { chapter, chapterNumber: ci + 1, notion, part: partOfChapter(chapter.id) };
   }
   return null;
 }

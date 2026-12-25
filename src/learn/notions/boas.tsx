@@ -44,7 +44,9 @@ function DatasetTable({ lang }: { lang: Lang }) {
   );
 }
 
-function Simple({ lang }: { lang: Lang }) {
+
+
+function Body({ lang }: { lang: Lang }) {
   const fr = lang === "fr";
   return (
     <>
@@ -63,35 +65,6 @@ function Simple({ lang }: { lang: Lang }) {
           </>
         )}
       </p>
-      <BoaWidget />
-      <KeyIdea>
-        <p>
-          {fr ? (
-            <>
-              Le volume accepté est l'écart entre cette trajectoire (la <b>BOAL</b>) et le <b>FPN</b>, payé au prix de la
-              paire utilisée. <b>Livrée correctement, la BOA ne crée aucune imbalance</b> ; sinon, l'écart part au cash-out.
-            </>
-          ) : (
-            <>
-              The accepted volume is the gap between this trajectory (the <b>BOAL</b>) and the <b>FPN</b>, paid at the price
-              of the pair used. <b>Delivered correctly, the BOA creates no imbalance</b>; otherwise the gap goes to cash-out.
-            </>
-          )}
-        </p>
-      </KeyIdea>
-      <Related slug="bod-ladder">
-        {fr
-          ? "Le prix payé pour chaque MWh de la BOA vient de la paire du BOD dans laquelle tombe l'écart au FPN."
-          : "The price paid for each MWh of the BOA comes from the BOD pair the deviation from the FPN falls into."}
-      </Related>
-    </>
-  );
-}
-
-function Detailed({ lang }: { lang: Lang }) {
-  const fr = lang === "fr";
-  return (
-    <>
       <h2>{fr ? "Comment une BOA fonctionne" : "How a BOA works"}</h2>
       <ul>
         {fr ? (
@@ -150,6 +123,21 @@ function Detailed({ lang }: { lang: Lang }) {
         )}
       </ul>
       <BoaWidget />
+<KeyIdea>
+        <p>
+          {fr ? (
+            <>
+              Le volume accepté est l'écart entre cette trajectoire (la <b>BOAL</b>) et le <b>FPN</b>, payé au prix de la
+              paire utilisée. <b>Livrée correctement, la BOA ne crée aucune imbalance</b> ; sinon, l'écart part au cash-out.
+            </>
+          ) : (
+            <>
+              The accepted volume is the gap between this trajectory (the <b>BOAL</b>) and the <b>FPN</b>, paid at the price
+              of the pair used. <b>Delivered correctly, the BOA creates no imbalance</b>; otherwise the gap goes to cash-out.
+            </>
+          )}
+        </p>
+      </KeyIdea>
       <h2>{fr ? "Lire les données d'acceptation" : "Reading the acceptance data"}</h2>
       <DatasetTable lang={lang} />
       <p>
@@ -217,6 +205,11 @@ function Detailed({ lang }: { lang: Lang }) {
           ? "Un SO flag à True signale souvent une contrainte réseau : la BOA a été choisie pour sa localisation, pas pour son prix."
           : "An SO flag set to True often signals a network constraint: the BOA was chosen for its location, not its price."}
       </Related>
+      <Related slug="bod-ladder">
+        {fr
+          ? "Le prix payé pour chaque MWh de la BOA vient de la paire du BOD dans laquelle tombe l'écart au FPN."
+          : "The price paid for each MWh of the BOA comes from the BOD pair the deviation from the FPN falls into."}
+      </Related>
       <Fact title={fr ? "Une acceptation, plusieurs SP" : "One acceptance, several SPs"}>
         <p>
           {fr
@@ -237,8 +230,7 @@ export const boas: NotionContent = {
     fr: "Une BOA est une trajectoire, pas un volume : des spot points que l'unité doit suivre. Le volume est l'écart entre cette trajectoire et le FPN, payé au prix de la paire.",
   },
   prereqs: ["fpn", "bod-ladder"],
-  Simple,
-  Detailed,
+  Body,
   pitfalls: [
     {
       myth: { en: "\"Two BOAs add up.\"", fr: "« Deux BOA s'additionnent. »" },

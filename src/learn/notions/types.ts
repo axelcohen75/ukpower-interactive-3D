@@ -14,12 +14,12 @@ export interface Pitfall {
 export interface NotionContent {
   slug: string;
   minutes: number;
-  /** One-sentence takeaway shown under the title, in both depths. */
+  /** One-sentence takeaway shown under the title. */
   lede: L;
   /** Slugs of notions worth reading first (may point to notions not written yet). */
   prereqs: string[];
-  Simple: ComponentType<{ lang: Lang }>;
-  Detailed: ComponentType<{ lang: Lang }>;
+  /** The page itself: one complete version (no simple/detailed split). */
+  Body: ComponentType<{ lang: Lang }>;
   pitfalls: Pitfall[];
   quiz: QuizItem[];
 }

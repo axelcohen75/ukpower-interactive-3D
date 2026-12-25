@@ -114,80 +114,9 @@ function Facts({ lang }: { lang: Lang }) {
   );
 }
 
-function Simple({ lang }: { lang: Lang }) {
-  if (lang === "fr") {
-    return (
-      <>
-        <p>
-          Un baril de pétrole peut dormir dans une cuve pendant des mois. Un MWh, lui, n'existe que l'instant où il est
-          produit, et seulement sur le réseau où il est produit.
-        </p>
-        <Analogy>
-          <p>
-            Compare une boulangerie et un concert. Le pain se cuit la nuit et se vend le matin : le stock lisse tout. Un
-            concert n'existe que pendant qu'il est joué, dans la salle où il est joué. Impossible de garder les places
-            vides de ce soir pour les vendre la semaine prochaine, ou de les envoyer dans une autre ville.
-          </p>
-          <p>L'électricité, c'est le concert.</p>
-        </Analogy>
-        <h2>Contrainte 1 : aucun tampon</h2>
-        <p>
-          Le pétrole a des cuves, le gaz des cavernes. Quand l'offre manque, on puise dans le stock et le prix bouge peu.
-          L'électricité n'a rien entre la production et la consommation : à chaque instant, l'offre doit égaler la
-          demande. Si elle manque, il faut démarrer une centrale plus chère, ou couper des clients.
-        </p>
-        <h2>Contrainte 2 : une géographie captive</h2>
-        <p>
-          L'électricité ne circule que dans son <b>réseau synchrone</b>, où tous les générateurs tournent au même rythme.
-          La GB forme le sien : un MWh produit en France n'y entre que par un câble spécial, en quantité limitée.
-        </p>
-        <ShockWidget />
-        <KeyIdea>
-          Les pics de prix, les prix négatifs, les prix qui diffèrent entre deux endroits voisins : ce ne sont pas des
-          anomalies, c'est la conséquence normale d'un produit qu'on ne peut ni stocker ni déplacer librement.
-        </KeyIdea>
-        <Real lang={lang} />
-        <Facts lang={lang} />
-      </>
-    );
-  }
-  return (
-    <>
-      <p>
-        A barrel of oil can sit in a tank for months. A MWh only exists the instant it's produced, and only on the grid
-        it's produced on.
-      </p>
-      <Analogy>
-        <p>
-          Compare a bakery and a concert. Bread is baked at night and sold in the morning: stock smooths everything out. A
-          concert only exists while it's being played, in the hall where it's played. You can't keep tonight's empty seats
-          to sell next week, or ship them to another city.
-        </p>
-        <p>Power is the concert.</p>
-      </Analogy>
-      <h2>Constraint 1: no buffer</h2>
-      <p>
-        Oil has tanks, gas has caverns. When supply falls short, you draw on stock and the price barely moves. Power has
-        nothing between production and consumption: at every instant, supply must equal demand. If it falls short, a more
-        expensive plant has to start, or customers get cut off.
-      </p>
-      <h2>Constraint 2: captive geography</h2>
-      <p>
-        Power only flows within its <b>synchronous grid</b>, where every generator turns in lockstep. GB is its own: a MWh
-        produced in France only gets in through a special cable, in limited amounts.
-      </p>
-      <ShockWidget />
-      <KeyIdea>
-        Price spikes, negative prices, prices that differ between neighbouring places: these aren't anomalies, they're the
-        normal consequence of a product you can neither store nor move freely.
-      </KeyIdea>
-      <Real lang={lang} />
-      <Facts lang={lang} />
-    </>
-  );
-}
 
-function Detailed({ lang }: { lang: Lang }) {
+
+function Body({ lang }: { lang: Lang }) {
   if (lang === "fr") {
     return (
       <>
@@ -196,6 +125,14 @@ function Detailed({ lang }: { lang: Lang }) {
           sort pas du réseau synchrone où elle a été produite. Presque tout ce qui paraît « excentrique » sur les marchés
           power découle de ces deux faits.
         </p>
+<Analogy>
+          <p>
+            Compare une boulangerie et un concert. Le pain se cuit la nuit et se vend le matin : le stock lisse tout. Un
+            concert n'existe que pendant qu'il est joué, dans la salle où il est joué. Impossible de garder les places
+            vides de ce soir pour les vendre la semaine prochaine, ou de les envoyer dans une autre ville.
+          </p>
+          <p>L'électricité, c'est le concert.</p>
+        </Analogy>
 
         <h2>Contrainte 1 : aucun tampon</h2>
         <p>
@@ -227,6 +164,10 @@ function Detailed({ lang }: { lang: Lang }) {
           il ne lisse pas une saison.
         </Related>
         <ShockWidget />
+<KeyIdea>
+          Les pics de prix, les prix négatifs, les prix qui diffèrent entre deux endroits voisins : ce ne sont pas des
+          anomalies, c'est la conséquence normale d'un produit qu'on ne peut ni stocker ni déplacer librement.
+        </KeyIdea>
         <p>
           Chaque déséquilibre, même d'une seconde, se voit immédiatement dans la <b>fréquence</b> du réseau : c'est le
           « bilan comptable » instantané du système.
@@ -295,6 +236,14 @@ function Detailed({ lang }: { lang: Lang }) {
         Power has two structural constraints no other commodity has: it can't be stored, and it can't leave the synchronous
         grid it was generated on. Almost every "eccentric" feature of power markets traces back to these two facts.
       </p>
+<Analogy>
+        <p>
+          Compare a bakery and a concert. Bread is baked at night and sold in the morning: stock smooths everything out. A
+          concert only exists while it's being played, in the hall where it's played. You can't keep tonight's empty seats
+          to sell next week, or ship them to another city.
+        </p>
+        <p>Power is the concert.</p>
+      </Analogy>
 
       <h2>Constraint 1: no buffer</h2>
       <p>
@@ -323,6 +272,10 @@ function Detailed({ lang }: { lang: Lang }) {
         doesn't play the role of an oil stock: it shifts energy by a few hours, it doesn't smooth a season.
       </Related>
       <ShockWidget />
+<KeyIdea>
+        Price spikes, negative prices, prices that differ between neighbouring places: these aren't anomalies, they're the
+        normal consequence of a product you can neither store nor move freely.
+      </KeyIdea>
       <p>
         Every imbalance, even for a second, shows up immediately in the grid's <b>frequency</b>: it's the system's
         real-time balance sheet.
@@ -390,8 +343,7 @@ export const powerIsDifferent: NotionContent = {
     fr: "L'électricité ne se stocke pas et ne sort pas du réseau synchrone où elle a été produite. L'offre doit donc égaler la demande à chaque instant et à chaque endroit, et presque toutes les bizarreries des marchés power en découlent.",
   },
   prereqs: [],
-  Simple,
-  Detailed,
+  Body,
   pitfalls: [
     {
       myth: { en: "“With batteries, power can be stored now.”", fr: "« Avec les batteries, l'électricité se stocke maintenant. »" },

@@ -48,7 +48,9 @@ function PositionsTable({ lang }: { lang: Lang }) {
   );
 }
 
-function Simple({ lang }: { lang: Lang }) {
+
+
+function Body({ lang }: { lang: Lang }) {
   const fr = lang === "fr";
   return (
     <>
@@ -67,39 +69,6 @@ function Simple({ lang }: { lang: Lang }) {
           </>
         )}
       </p>
-      <FpnWidget />
-      <KeyIdea>
-        <p>
-          {fr ? (
-            <>
-              Le FPN est la <b>référence de NESO</b> : tout bid ou offer se mesure par rapport à lui. Mais ton{" "}
-              <b>imbalance</b> compare le compteur à tes <b>contrats</b>, pas au FPN.
-            </>
-          ) : (
-            <>
-              The FPN is <b>NESO's baseline</b>: every bid or offer is measured from it. But your <b>imbalance</b> compares
-              the meter with your <b>contracts</b>, not with the FPN.
-            </>
-          )}
-        </p>
-      </KeyIdea>
-      <PositionsTable lang={lang} />
-      <Related slug="contract-notification">
-        {fr
-          ? "Comment les contrats sont notifiés à Elexon (ECVN, MVRN) jusqu'à la Submission Deadline : c'est l'autre moitié du tableau."
-          : "How contracts are notified to Elexon (ECVN, MVRN) up to the Submission Deadline: the other half of the table."}
-      </Related>
-      <Related slug="bm-step-by-step">
-        {fr ? "Le FPN est l'étape 1 de la vue d'ensemble : tout le reste se construit dessus." : "The FPN is step 1 of the overview: everything else is built on it."}
-      </Related>
-    </>
-  );
-}
-
-function Detailed({ lang }: { lang: Lang }) {
-  const fr = lang === "fr";
-  return (
-    <>
       <p>
         {fr
           ? "Le FPN est un objet simple en apparence, mais il porte trois rôles : l'information de NESO, la base des volumes BM, et une obligation de sincérité. Le confondre avec la position contractuelle est l'erreur la plus courante en arrivant sur un desk power."
@@ -136,6 +105,21 @@ function Detailed({ lang }: { lang: Lang }) {
         )}
       </ul>
       <FpnWidget />
+<KeyIdea>
+        <p>
+          {fr ? (
+            <>
+              Le FPN est la <b>référence de NESO</b> : tout bid ou offer se mesure par rapport à lui. Mais ton{" "}
+              <b>imbalance</b> compare le compteur à tes <b>contrats</b>, pas au FPN.
+            </>
+          ) : (
+            <>
+              The FPN is <b>NESO's baseline</b>: every bid or offer is measured from it. But your <b>imbalance</b> compares
+              the meter with your <b>contracts</b>, not with the FPN.
+            </>
+          )}
+        </p>
+      </KeyIdea>
       <h2>{fr ? "Deux positions, deux destinataires" : "Two positions, two recipients"}</h2>
       <PositionsTable lang={lang} />
       <h2>{fr ? "À quoi il sert" : "What it is used for"}</h2>
@@ -183,6 +167,14 @@ function Detailed({ lang }: { lang: Lang }) {
           ? "Le FPN dit ce que l'actif prévoit ; le MEL dit le maximum qu'il pourrait faire. L'écart entre les deux est la marge à la hausse de NESO."
           : "The FPN says what the asset plans; MEL says the most it could do. The gap between them is NESO's upward room."}
       </Related>
+      <Related slug="bm-step-by-step">
+        {fr ? "Le FPN est l'étape 1 de la vue d'ensemble : tout le reste se construit dessus." : "The FPN is step 1 of the overview: everything else is built on it."}
+      </Related>
+      <Related slug="contract-notification">
+        {fr
+          ? "Comment les contrats sont notifiés à Elexon (ECVN, MVRN) jusqu'à la Submission Deadline : c'est l'autre moitié du tableau."
+          : "How contracts are notified to Elexon (ECVN, MVRN) up to the Submission Deadline: the other half of the table."}
+      </Related>
       <Fact title={fr ? "Le FPN est public un quart d'heure après" : "The FPN goes public a quarter of an hour later"}>
         <p>
           {fr
@@ -203,8 +195,7 @@ export const fpn: NotionContent = {
     fr: "Chaque BMU tient deux positions : ce qu'il a vendu (à Elexon) et ce qu'il va physiquement faire (le FPN, à NESO). Le FPN est la référence de NESO ; tes contrats décident de ton imbalance.",
   },
   prereqs: ["bm-concept", "efa-day"],
-  Simple,
-  Detailed,
+  Body,
   pitfalls: [
     {
       myth: { en: "\"Imbalance = metered − FPN.\"", fr: "« Imbalance = mesuré − FPN. »" },

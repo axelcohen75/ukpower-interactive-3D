@@ -109,15 +109,19 @@ function Facts({ lang }: { lang: Lang }) {
   );
 }
 
-function Simple({ lang }: { lang: Lang }) {
+
+
+function Body({ lang }: { lang: Lang }) {
   if (lang === "fr") {
     return (
       <>
+        <h2>Puissance et énergie</h2>
         <p>
-          Un <b>watt</b> est un débit : à quelle vitesse l'énergie circule, maintenant. Un <b>wattheure</b> est une
-          quantité : combien ce débit a livré au fil du temps.
+          Le watt mesure une <b>puissance</b> : un débit d'énergie à un instant donné. Le wattheure mesure une{" "}
+          <b>énergie</b> : ce débit multiplié par une durée. Comme le dit Power 101, un watt est un débit, pas une quantité.
+          La relation est simple : énergie (MWh) = puissance (MW) × durée (h).
         </p>
-        <Analogy>
+<Analogy>
           <p>
             C'est la vitesse et la distance. 100 km/h, c'est une vitesse ; rouler une heure à cette vitesse, c'est 100 km.
             De même, 100 MW est un débit ; le tenir une heure, c'est 100 MWh.
@@ -129,54 +133,10 @@ function Simple({ lang }: { lang: Lang }) {
           </p>
         </Analogy>
         <ScaleWidget />
-        <KeyIdea>
+<KeyIdea>
           Seuls les MWh s'accumulent. Les MW décrivent un instant (une capacité, une demande, une position) ; les MWh
           décrivent une période (ce qui a été produit, consommé, livré).
         </KeyIdea>
-        <Real lang={lang} />
-        <Facts lang={lang} />
-      </>
-    );
-  }
-  return (
-    <>
-      <p>
-        A <b>watt</b> is a rate: how fast energy is flowing, right now. A <b>watt-hour</b> is a quantity: how much that rate
-        has delivered over time.
-      </p>
-      <Analogy>
-        <p>
-          It's speed versus distance. 100 km/h is a speed; driving at it for an hour covers 100 km. Likewise, 100 MW is a
-          rate; holding it for an hour delivers 100 MWh.
-        </p>
-        <p>
-          For anyone coming from oil: <b>MW</b> is like <b>barrels per day</b> (a capacity, a flow), and <b>MWh</b> is like{" "}
-          <b>barrels</b> (what was actually produced). You wouldn't say a well "produced 500 barrels/day over the year"; you
-          can't say a plant "produced 500 MW over the year" either.
-        </p>
-      </Analogy>
-      <ScaleWidget />
-      <KeyIdea>
-        Only MWh accumulate. MW describe an instant (a capacity, a demand, a position); MWh describe a period (what was
-        produced, consumed, delivered).
-      </KeyIdea>
-      <Real lang={lang} />
-      <Facts lang={lang} />
-    </>
-  );
-}
-
-function Detailed({ lang }: { lang: Lang }) {
-  if (lang === "fr") {
-    return (
-      <>
-        <h2>Puissance et énergie</h2>
-        <p>
-          Le watt mesure une <b>puissance</b> : un débit d'énergie à un instant donné. Le wattheure mesure une{" "}
-          <b>énergie</b> : ce débit multiplié par une durée. Comme le dit Power 101, un watt est un débit, pas une quantité.
-          La relation est simple : énergie (MWh) = puissance (MW) × durée (h).
-        </p>
-        <ScaleWidget />
 
         <h2>L'échelle, avec un repère à chaque barreau</h2>
         <LadderTable lang={lang} />
@@ -227,7 +187,22 @@ function Detailed({ lang }: { lang: Lang }) {
         rate multiplied by a duration. As Power 101 puts it, a watt is a rate rather than a quantity. The relationship is
         simple: energy (MWh) = power (MW) × duration (h).
       </p>
+<Analogy>
+        <p>
+          It's speed versus distance. 100 km/h is a speed; driving at it for an hour covers 100 km. Likewise, 100 MW is a
+          rate; holding it for an hour delivers 100 MWh.
+        </p>
+        <p>
+          For anyone coming from oil: <b>MW</b> is like <b>barrels per day</b> (a capacity, a flow), and <b>MWh</b> is like{" "}
+          <b>barrels</b> (what was actually produced). You wouldn't say a well "produced 500 barrels/day over the year"; you
+          can't say a plant "produced 500 MW over the year" either.
+        </p>
+      </Analogy>
       <ScaleWidget />
+<KeyIdea>
+        Only MWh accumulate. MW describe an instant (a capacity, a demand, a position); MWh describe a period (what was
+        produced, consumed, delivered).
+      </KeyIdea>
 
       <h2>The scale ladder, with an anchor on each rung</h2>
       <LadderTable lang={lang} />
@@ -278,8 +253,7 @@ export const howBigIsAMegawatt: NotionContent = {
     fr: "Un watt est un débit, un wattheure une quantité : la vitesse et la distance. Les MW disent à quelle vitesse l'énergie circule maintenant ; les MWh, combien a été livré.",
   },
   prereqs: [],
-  Simple,
-  Detailed,
+  Body,
   pitfalls: [
     {
       myth: { en: "“The plant produced 500 MW over the year.”", fr: "« La centrale a produit 500 MW sur l'année. »" },

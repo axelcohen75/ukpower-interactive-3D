@@ -81,7 +81,9 @@ function Ladder({ lang }: { lang: Lang }) {
   );
 }
 
-function Simple({ lang }: { lang: Lang }) {
+
+
+function Body({ lang }: { lang: Lang }) {
   const fr = lang === "fr";
   return (
     <>
@@ -99,38 +101,6 @@ function Simple({ lang }: { lang: Lang }) {
           </>
         )}
       </p>
-      <OfferBidTable lang={lang} />
-      <BodWidget />
-      <KeyIdea>
-        <p>
-          {fr ? (
-            <>
-              Les mots sont <b>ceux du participant</b> : une offer vend de l'énergie en plus à NESO, un bid rachète de
-              l'énergie que l'unité avait prévu de produire. D'où le prix : <b>offer ≥ coût de produire plus</b>,{" "}
-              <b>bid ≤ ce que l'unité économise en produisant moins</b>.
-            </>
-          ) : (
-            <>
-              The words are <b>the participant's</b>: an offer sells extra energy to NESO, a bid buys back energy the unit had
-              planned to produce. Hence the pricing: <b>offer ≥ cost of producing more</b>, <b>bid ≤ what the unit saves by
-              producing less</b>.
-            </>
-          )}
-        </p>
-      </KeyIdea>
-      <Related slug="bm-step-by-step">
-        {fr
-          ? "À l'étape 3 de la vue d'ensemble, les paires sont dessinées autour du FPN de la batterie, de l'éolien et de la CCGT."
-          : "In step 3 of the overview, the pairs are drawn around the FPN of the battery, the wind farm and the CCGT."}
-      </Related>
-    </>
-  );
-}
-
-function Detailed({ lang }: { lang: Lang }) {
-  const fr = lang === "fr";
-  return (
-    <>
       <p>
         {fr
           ? "Le BOD (Bid-Offer Data) est la liste de prix d'un BMU pour une SP. C'est lui qui transforme une capacité physique en action achetable par NESO, et c'est là que se joue la stratégie commerciale d'un actif flexible."
@@ -180,6 +150,23 @@ function Detailed({ lang }: { lang: Lang }) {
         )}
       </ul>
       <BodWidget />
+<KeyIdea>
+        <p>
+          {fr ? (
+            <>
+              Les mots sont <b>ceux du participant</b> : une offer vend de l'énergie en plus à NESO, un bid rachète de
+              l'énergie que l'unité avait prévu de produire. D'où le prix : <b>offer ≥ coût de produire plus</b>,{" "}
+              <b>bid ≤ ce que l'unité économise en produisant moins</b>.
+            </>
+          ) : (
+            <>
+              The words are <b>the participant's</b>: an offer sells extra energy to NESO, a bid buys back energy the unit had
+              planned to produce. Hence the pricing: <b>offer ≥ cost of producing more</b>, <b>bid ≤ what the unit saves by
+              producing less</b>.
+            </>
+          )}
+        </p>
+      </KeyIdea>
       <h2>{fr ? "Comment chaque actif fixe son prix" : "How each asset prices"}</h2>
       <ul>
         {fr ? (
@@ -241,6 +228,11 @@ function Detailed({ lang }: { lang: Lang }) {
       <Related slug="capex-vs-srmc">
         {fr ? "Pour une centrale thermique, le SRMC est le plancher naturel de l'offer et le plafond du bid." : "For a thermal plant, SRMC is the natural floor for the offer and the ceiling for the bid."}
       </Related>
+      <Related slug="bm-step-by-step">
+        {fr
+          ? "À l'étape 3 de la vue d'ensemble, les paires sont dessinées autour du FPN de la batterie, de l'éolien et de la CCGT."
+          : "In step 3 of the overview, the pairs are drawn around the FPN of the battery, the wind farm and the CCGT."}
+      </Related>
       <Fact title={fr ? "Un bid positif, c'est l'actif qui paie" : "A positive bid means the asset pays"}>
         <p>
           {fr
@@ -261,8 +253,7 @@ export const bodLadder: NotionContent = {
     fr: "Les Bid-Offer Data fixent le prix auquel un BMU accepte de s'écarter de son FPN : une échelle de cinq paires au plus au-dessus et cinq en dessous, chacune avec une offer et un bid.",
   },
   prereqs: ["fpn", "bmu-parameters"],
-  Simple,
-  Detailed,
+  Body,
   pitfalls: [
     {
       myth: { en: "\"A bid is the price the asset gets paid.\"", fr: "« Le bid, c'est le prix que l'actif touche. »" },

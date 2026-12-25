@@ -168,50 +168,7 @@ function Links({ lang }: { lang: Lang }) {
 
 // ---------- Simple ----------
 
-function Simple({ lang }: { lang: Lang }) {
-  const fr = lang === "fr";
-  return (
-    <>
-      <p>
-        {fr ? (
-          <>
-            Le marché s'arrête à la <b>Gate Closure</b>, une heure avant chaque Settlement Period. Après, il reste un seul
-            acheteur et vendeur : <b>NESO</b>, qui corrige les écarts en temps réel. Le Balancing Mechanism tient en six
-            étapes, toujours dans le même ordre : un plan, des limites, des prix, une instruction, une livraison, une
-            facture.
-          </>
-        ) : (
-          <>
-            The market stops at <b>Gate Closure</b>, one hour before each Settlement Period. After that there is a single
-            buyer and seller: <b>NESO</b>, fixing the gaps in real time. The Balancing Mechanism fits in six steps, always
-            in the same order: a plan, limits, prices, an instruction, delivery, a bill.
-          </>
-        )}
-      </p>
-      <FlightAnalogy lang={lang} />
-      <BmWalkthroughWidget />
-      <KeyIdea>
-        <p>
-          {fr ? (
-            <>
-              Tout se mesure par rapport au <b>FPN</b> : une offer t'emmène au-dessus, un bid en dessous. Et une BOA{" "}
-              <b>livrée correctement ne crée aucune imbalance</b> : elle est payée à son prix, puis neutralisée.
-            </>
-          ) : (
-            <>
-              Everything is measured against the <b>FPN</b>: an offer takes you above it, a bid below it. And a BOA{" "}
-              <b>delivered as instructed creates no imbalance</b>: it is paid at its price, then neutralised.
-            </>
-          )}
-        </p>
-      </KeyIdea>
-      <h2>{fr ? "Offer et bid, actif par actif" : "Offer and bid, asset by asset"}</h2>
-      <AssetsTable lang={lang} />
-      <BatteryWarning lang={lang} />
-      <Links lang={lang} />
-    </>
-  );
-}
+
 
 // ---------- Detailed ----------
 
@@ -341,7 +298,7 @@ const SOURCES: SourceLink[] = [
   { label: "NESO, Battery storage", url: "https://www.neso.energy/industry-information/balancing-services/battery-storage" },
 ];
 
-function Detailed({ lang }: { lang: Lang }) {
+function Body({ lang }: { lang: Lang }) {
   const fr = lang === "fr";
   return (
     <>
@@ -364,6 +321,21 @@ function Detailed({ lang }: { lang: Lang }) {
       <Timeline steps={TIMELINE[lang]} />
       <FlightAnalogy lang={lang} />
       <BmWalkthroughWidget />
+<KeyIdea>
+        <p>
+          {fr ? (
+            <>
+              Tout se mesure par rapport au <b>FPN</b> : une offer t'emmène au-dessus, un bid en dessous. Et une BOA{" "}
+              <b>livrée correctement ne crée aucune imbalance</b> : elle est payée à son prix, puis neutralisée.
+            </>
+          ) : (
+            <>
+              Everything is measured against the <b>FPN</b>: an offer takes you above it, a bid below it. And a BOA{" "}
+              <b>delivered as instructed creates no imbalance</b>: it is paid at its price, then neutralised.
+            </>
+          )}
+        </p>
+      </KeyIdea>
 
       <h2>{fr ? "1. Le FPN : deux positions, deux destinataires" : "1. The FPN: two positions, two recipients"}</h2>
       <p>
@@ -596,8 +568,7 @@ export const bmStepByStep: NotionContent = {
     fr: "Après la Gate Closure, NESO déplace les actifs par rapport à leur FPN en acceptant leurs bids et leurs offers. Chaque étape, du plan à la facture, se mesure par rapport à ce FPN.",
   },
   prereqs: ["efa-day", "setting-the-price"],
-  Simple,
-  Detailed,
+  Body,
   pitfalls: [
     {
       myth: { en: "\"An offer means exporting power.\"", fr: "« Une offer, c'est injecter de l'électricité. »" },

@@ -54,7 +54,9 @@ function ParamsTable({ lang }: { lang: Lang }) {
   );
 }
 
-function Simple({ lang }: { lang: Lang }) {
+
+
+function Body({ lang }: { lang: Lang }) {
   const fr = lang === "fr";
   return (
     <>
@@ -72,8 +74,13 @@ function Simple({ lang }: { lang: Lang }) {
           </>
         )}
       </p>
+      <p>
+        {fr
+          ? "Dans la BSC, ces paramètres forment le « Dynamic Data Set » (Section Q 2.1) : rampes de montée et de descente, NDZ, NTO, NTB, MZT, MNZT, SEL, SIL et, depuis la modification GC0166, Maximum Delivery Offer et Maximum Delivery Bid. MEL et MIL sont traités à part (Section Q 2.2). Tous peuvent être changés à tout moment en le notifiant à NESO."
+          : "In the BSC these parameters form the \"Dynamic Data Set\" (Section Q 2.1): run-up and run-down rates, NDZ, NTO, NTB, MZT, MNZT, SEL, SIL and, since modification GC0166, Maximum Delivery Offer and Maximum Delivery Bid. MEL and MIL are handled separately (Section Q 2.2). All of them can be changed at any time by notifying NESO."}
+      </p>
       <ParamsWidget />
-      <KeyIdea>
+<KeyIdea>
         <p>
           {fr ? (
             <>
@@ -88,26 +95,6 @@ function Simple({ lang }: { lang: Lang }) {
           )}
         </p>
       </KeyIdea>
-      <ParamsTable lang={lang} />
-      <Related slug="fpn">
-        {fr
-          ? "Le FPN dit ce que l'unité prévoit, le MEL ce qu'elle pourrait faire : l'écart entre les deux est la marge à la hausse de NESO."
-          : "The FPN says what the unit plans, MEL what it could do: the gap between them is NESO's upward room."}
-      </Related>
-    </>
-  );
-}
-
-function Detailed({ lang }: { lang: Lang }) {
-  const fr = lang === "fr";
-  return (
-    <>
-      <p>
-        {fr
-          ? "Dans la BSC, ces paramètres forment le « Dynamic Data Set » (Section Q 2.1) : rampes de montée et de descente, NDZ, NTO, NTB, MZT, MNZT, SEL, SIL et, depuis la modification GC0166, Maximum Delivery Offer et Maximum Delivery Bid. MEL et MIL sont traités à part (Section Q 2.2). Tous peuvent être changés à tout moment en le notifiant à NESO."
-          : "In the BSC these parameters form the \"Dynamic Data Set\" (Section Q 2.1): run-up and run-down rates, NDZ, NTO, NTB, MZT, MNZT, SEL, SIL and, since modification GC0166, Maximum Delivery Offer and Maximum Delivery Bid. MEL and MIL are handled separately (Section Q 2.2). All of them can be changed at any time by notifying NESO."}
-      </p>
-      <ParamsWidget />
       <ParamsTable lang={lang} />
       <h2>{fr ? "MEL vs FPN" : "MEL vs FPN"}</h2>
       <ul>
@@ -183,6 +170,11 @@ function Detailed({ lang }: { lang: Lang }) {
           ? "Les paramètres décident si une action est faisable pour l'unité ; les contraintes réseau, si elle l'est pour le système."
           : "Parameters decide whether an action is feasible for the unit; network constraints, whether it is feasible for the system."}
       </Related>
+      <Related slug="fpn">
+        {fr
+          ? "Le FPN dit ce que l'unité prévoit, le MEL ce qu'elle pourrait faire : l'écart entre les deux est la marge à la hausse de NESO."
+          : "The FPN says what the unit plans, MEL what it could do: the gap between them is NESO's upward room."}
+      </Related>
       <Fact title={fr ? "Tout est redéclarable, rien n'est caché" : "Everything can be redeclared, nothing is hidden"}>
         <p>
           {fr
@@ -203,8 +195,7 @@ export const bmuParameters: NotionContent = {
     fr: "Les bid-offer data disent à quel prix une unité accepte de bouger ; les paramètres physiques disent ce qu'elle peut vraiment faire, à quelle vitesse et avec quel préavis.",
   },
   prereqs: ["fpn", "bm-units"],
-  Simple,
-  Detailed,
+  Body,
   pitfalls: [
     {
       myth: { en: "\"MEL is frozen at Gate Closure, like the FPN.\"", fr: "« Le MEL est figé à la Gate Closure, comme le FPN. »" },

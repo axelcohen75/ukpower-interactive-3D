@@ -1,7 +1,6 @@
 import { create } from "zustand";
 
 export type Lang = "en" | "fr";
-export type Depth = "simple" | "detailed";
 /** A value available in both site languages. */
 export type L<T = string> = { en: T; fr: T };
 
@@ -33,16 +32,13 @@ const systemTheme: Theme =
 
 interface PrefsState {
   lang: Lang;
-  depth: Depth;
   theme: Theme;
   setLang: (lang: Lang) => void;
-  setDepth: (depth: Depth) => void;
   setTheme: (theme: Theme) => void;
 }
 
 export const usePrefs = create<PrefsState>((set) => ({
   lang: load("lr-lang", ["en", "fr"] as const, browserLang),
-  depth: load("lr-depth", ["simple", "detailed"] as const, "simple"),
   theme: load("lr-theme", ["light", "dark"] as const, systemTheme),
   setTheme: (theme) => {
     save("lr-theme", theme);
@@ -51,10 +47,6 @@ export const usePrefs = create<PrefsState>((set) => ({
   setLang: (lang) => {
     save("lr-lang", lang);
     set({ lang });
-  },
-  setDepth: (depth) => {
-    save("lr-depth", depth);
-    set({ depth });
   },
 }));
 

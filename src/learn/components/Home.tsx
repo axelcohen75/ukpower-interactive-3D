@@ -1,7 +1,9 @@
-import { CHAPTERS } from "../catalog";
+import { CHAPTERS, PARTS, chapterById } from "../catalog";
 import { NOTIONS } from "../notions";
 import { useT } from "../prefs";
-import { labHref, notionHref } from "../router";
+import { labHref, partHref } from "../router";
+import { MarketMap } from "./MarketMap";
+import { partProgress } from "./progress";
 
 export function Home() {
   const t = useT();
@@ -11,80 +13,63 @@ export function Home() {
   return (
     <>
       <section className="lr-hero">
-        <h1>{t({ en: "The GB power market, one notion at a time", fr: "Le marché électrique GB, une notion à la fois" })}</h1>
+        <h1>{t({ en: "The GB power market, from physics to cash-out", fr: "Le marché électrique GB, de la physique au cash-out" })}</h1>
         <p>
           {t({
-            en: "From the physics of the grid to the Balancing Mechanism and RES trading. Each notion has a simple explanation, a detailed one and, where it helps, something to play with.",
-            fr: "De la physique du réseau au Balancing Mechanism et au RES trading. Chaque notion a une explication simple, une version détaillée et, quand c'est utile, un widget à manipuler.",
+            en: "Five parts, built from course notes and checked against Elexon, NESO and the exchanges. Every page has something to play with.",
+            fr: "Cinq parties, construites à partir de notes de cours et vérifiées auprès d'Elexon, de NESO et des exchanges. Chaque page a un widget à manipuler.",
           })}
         </p>
         <div className="lr-hero-meta">
-          {t({
-            en: `${readyCount} of ${total} notions written · ${CHAPTERS.length} chapters`,
-            fr: `${readyCount} notions rédigées sur ${total} · ${CHAPTERS.length} chapitres`,
-          })}
+          {t({ en: `${readyCount} of ${total} pages written`, fr: `${readyCount} pages rédigées sur ${total}` })}
         </div>
       </section>
 
-      <a className="lr-lab-card" href={labHref()}>
-        <div>
-          <div className="lr-lab-card-title">{t({ en: "The 3D Lab", fr: "Le Lab 3D" })}</div>
-          <div className="lr-lab-card-text">
-            {t({
-              en: "A playable GB grid with the merit order, frequency, LFDD and named weather scenarios (cold snap, Dunkelflaute, eclipse).",
-              fr: "Un réseau GB jouable, avec le merit order, la fréquence, le LFDD et des scénarios météo (vague de froid, Dunkelflaute, éclipse).",
-            })}
-          </div>
-        </div>
-        <span className="lr-lab-card-arrow">→</span>
-      </a>
+      <h2 className="lr-section-title">
+        <span className="lr-section-kicker">{t({ en: "The big picture", fr: "La vue d'ensemble" })}</span>
+        {t({ en: "The journey of a MWh", fr: "Le parcours d'un MWh" })}
+      </h2>
+      <MarketMap />
 
-      <ol className="lr-chapters">
-        {CHAPTERS.map((chapter, ci) => (
-          <li key={chapter.id} className="lr-chapter">
-            <div className="lr-chapter-head">
-              <span className="lr-chapter-num">{ci + 1}</span>
-              <div>
-                <h2>{t(chapter.title)}</h2>
-                <p>{t(chapter.blurb)}</p>
-              </div>
-            </div>
-            <ul className="lr-notion-list">
-              {chapter.notions.map((notion) => {
-                const ready = notion.slug in NOTIONS;
-                if (ready) {
-                  return (
-                    <li key={notion.slug}>
-                      <a href={notionHref(notion.slug)} className="lr-notion-link">
-                        {t(notion.title)}
-                        <span className="lr-badge">{t({ en: "Interactive", fr: "Interactif" })}</span>
-                      </a>
-                    </li>
-                  );
-                }
-                if (notion.lab) {
-                  // Opens the reading page (with a Lab button on it), not the Lab itself.
-                  return (
-                    <li key={notion.slug}>
-                      <a href={notionHref(notion.slug)} className="lr-notion-link lr-notion-link-soon">
-                        {t(notion.title)}
-                        <span className="lr-soon">{t({ en: "soon", fr: "bientôt" })}</span>
-                        <span className="lr-badge lr-badge-lab">{t({ en: "Lab scenario", fr: "Scénario Lab" })}</span>
-                      </a>
-                    </li>
-                  );
-                }
-                return (
-                  <li key={notion.slug} className="lr-notion-soon">
-                    {t(notion.title)}
-                    <span className="lr-soon">{t({ en: "soon", fr: "bientôt" })}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </li>
-        ))}
-      </ol>
+      <h2 className="lr-section-title">
+        <span className="lr-section-kicker">{t({ en: "The course", fr: "Le cours" })}</span>
+        {t({ en: "Five parts", fr: "Cinq parties" })}
+      </h2>
+      <div className="lr-parts">
+        {PARTS.map((p) => {
+          const { ready, total: tot } = partProgress(p.chapters);
+          return (
+            <a key={p.id} href={partHref(p.id)} className={`lr-part lr-part-${p.id}`}>
+              <span className="lr-part-roman">{p.roman}</span>
+              <span className="lr-part-title">{t(p.title)}</span>
+              <span className="lr-part-tagline">{t(p.tagline)}</span>
+              <span className="lr-part-chapters">
+                {p.chapters.map((id) => {
+                  const c = chapterById(id);
+                  return c ? <span key={id}>{t(c.title)}</span> : null;
+                })}
+              </span>
+              <span className="lr-part-progress">
+                <span className="lr-part-bar">
+                  <span style={{ width: `${(100 * ready) / Math.max(tot, 1)}%` }} />
+                </span>
+                {ready}/{tot}
+              </span>
+            </a>
+          );
+        })}
+        <a className="lr-part lr-part-lab" href={labHref()}>
+          <span className="lr-part-roman">3D</span>
+          <span className="lr-part-title">{t({ en: "The Lab", fr: "Le Lab" })}</span>
+          <span className="lr-part-tagline">
+            {t({
+              en: "A playable GB grid: merit order, frequency, LFDD and weather scenarios.",
+              fr: "Un réseau GB jouable : merit order, fréquence, LFDD et scénarios météo.",
+            })}
+          </span>
+          <span className="lr-part-cta">{t({ en: "Open the Lab →", fr: "Ouvrir le Lab →" })}</span>
+        </a>
+      </div>
     </>
   );
 }

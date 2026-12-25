@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Home } from "./learn/components/Home";
 import { Layout } from "./learn/components/Layout";
 import { NotionPage } from "./learn/components/NotionPage";
+import { PartPage } from "./learn/components/PartPage";
 import { useRoute } from "./learn/router";
 import "./learn/learn.css";
 
@@ -21,8 +22,14 @@ export function Root() {
   }
 
   return (
-    <Layout>
-      {route.name === "notion" ? <NotionPage key={route.slug} slug={route.slug} /> : <Home />}
+    <Layout wide={route.name !== "notion"}>
+      {route.name === "notion" ? (
+        <NotionPage key={route.slug} slug={route.slug} />
+      ) : route.name === "part" ? (
+        <PartPage key={route.id} id={route.id} />
+      ) : (
+        <Home />
+      )}
     </Layout>
   );
 }

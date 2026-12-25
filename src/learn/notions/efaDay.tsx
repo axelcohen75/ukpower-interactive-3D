@@ -125,81 +125,7 @@ function Facts({ lang }: { lang: Lang }) {
   );
 }
 
-function Simple({ lang }: { lang: Lang }) {
-  if (lang === "fr") {
-    return (
-      <>
-        <p>
-          Sur le marché électrique GB, deux horloges tournent en même temps. Les produits se <b>tradent</b> sur l'une, et
-          se <b>livrent et se paient</b> sur l'autre.
-        </p>
-        <Analogy>
-          <p>
-            Une boulangerie vend le pain à la plaque, mais la caisse enregistre chaque baguette une par une. La plaque,
-            c'est comme ça qu'on commande ; la baguette, c'est comme ça qu'on est facturé.
-          </p>
-          <p>
-            En électricité GB, la plaque est l'<b>EFA block</b> (4 heures) et la baguette est la <b>Settlement Period</b>{" "}
-            (une demi-heure).
-          </p>
-        </Analogy>
-        <h2>L'EFA day : comment on trade</h2>
-        <p>
-          L'EFA day commence à <b>23:00 la veille</b> et se découpe en <b>six blocs de 4 heures</b> (EFA 1 à 6), chacun
-          coupé en deux sous-blocs A et B de 2 heures.
-        </p>
-        <h2>Les Settlement Periods : comment tout se règle</h2>
-        <p>
-          En dessous, tout est réglé en <b>48 demi-heures</b>, de minuit à minuit en heure locale : SP1 va de 00:00 à
-          00:30, SP48 de 23:30 à minuit. Résultat : <b>EFA 1 commence par les SP47 et SP48 de la veille</b>.
-        </p>
-        <EfaDayWidget />
-        <KeyIdea>
-          On trade en EFA blocks, mais chaque trade est au final notifié, livré et réglé <b>SP par SP</b>.
-        </KeyIdea>
-        <ClockChangeWarning lang={lang} />
-        <Real lang={lang} />
-        <Facts lang={lang} />
-      </>
-    );
-  }
-  return (
-    <>
-      <p>
-        In GB power, two clocks run at the same time. Products are <b>traded</b> on one, and <b>delivered and paid</b> on
-        the other.
-      </p>
-      <Analogy>
-        <p>
-          A bakery sells bread by the tray, but the till rings up every loaf one by one. The tray is how you order; the
-          loaf is how you're billed.
-        </p>
-        <p>
-          In GB power, the tray is the <b>EFA block</b> (4 hours) and the loaf is the <b>Settlement Period</b> (half an
-          hour).
-        </p>
-      </Analogy>
-      <h2>The EFA day: how things are traded</h2>
-      <p>
-        The EFA day starts at <b>23:00 the evening before</b> and is split into <b>six 4-hour blocks</b> (EFA 1 to 6), each
-        cut into two 2-hour sub-blocks, A and B.
-      </p>
-      <h2>Settlement Periods: how everything is settled</h2>
-      <p>
-        Underneath, everything is settled in <b>48 half-hours</b>, midnight to midnight in local time: SP1 runs from 00:00
-        to 00:30, SP48 from 23:30 to midnight. As a result, <b>EFA 1 starts with SP47 and SP48 of the previous calendar
-        day</b>.
-      </p>
-      <EfaDayWidget />
-      <KeyIdea>
-        You trade in EFA blocks, but every trade is ultimately notified, delivered and settled <b>SP by SP</b>.
-      </KeyIdea>
-      <ClockChangeWarning lang={lang} />
-      <Real lang={lang} />
-      <Facts lang={lang} />
-    </>
-  );
-}
+
 
 const SP35_TIMELINE: { en: TimelineStep[]; fr: TimelineStep[] } = {
   en: [
@@ -241,7 +167,7 @@ const SOURCES: SourceLink[] = [
   { label: "Wikipedia: Electricity in Great Britain", url: "https://en.wikipedia.org/wiki/Electricity_sector_in_the_United_Kingdom" },
 ];
 
-function Detailed({ lang }: { lang: Lang }) {
+function Body({ lang }: { lang: Lang }) {
   if (lang === "fr") {
     return (
       <>
@@ -253,6 +179,16 @@ function Detailed({ lang }: { lang: Lang }) {
           bloc se divise à son tour en deux <b>sous-blocs A et B</b> de 2 heures (EFA 5A = 15:00 à 17:00, EFA 5B = 17:00 à
           19:00).
         </p>
+<Analogy>
+          <p>
+            Une boulangerie vend le pain à la plaque, mais la caisse enregistre chaque baguette une par une. La plaque,
+            c'est comme ça qu'on commande ; la baguette, c'est comme ça qu'on est facturé.
+          </p>
+          <p>
+            En électricité GB, la plaque est l'<b>EFA block</b> (4 heures) et la baguette est la <b>Settlement Period</b>{" "}
+            (une demi-heure).
+          </p>
+        </Analogy>
         <BlocksTable lang={lang} />
 
         <h2>Les Settlement Periods</h2>
@@ -269,6 +205,9 @@ function Detailed({ lang }: { lang: Lang }) {
           tradé en volumes à notifier.
         </p>
         <EfaDayWidget />
+<KeyIdea>
+          On trade en EFA blocks, mais chaque trade est au final notifié, livré et réglé <b>SP par SP</b>.
+        </KeyIdea>
 
         <h2>Des produits longs aux produits fins</h2>
         <p>
@@ -364,6 +303,16 @@ function Detailed({ lang }: { lang: Lang }) {
         <b>six 4-hour blocks</b>. So EFA block 1 on 16 September runs from 23:00 on the 15th to 03:00 on the 16th. Each
         block splits again into two 2-hour <b>A and B sub-blocks</b> (EFA 5A = 15:00 to 17:00, EFA 5B = 17:00 to 19:00).
       </p>
+<Analogy>
+        <p>
+          A bakery sells bread by the tray, but the till rings up every loaf one by one. The tray is how you order; the
+          loaf is how you're billed.
+        </p>
+        <p>
+          In GB power, the tray is the <b>EFA block</b> (4 hours) and the loaf is the <b>Settlement Period</b> (half an
+          hour).
+        </p>
+      </Analogy>
       <BlocksTable lang={lang} />
 
       <h2>Settlement Periods</h2>
@@ -380,6 +329,9 @@ function Detailed({ lang }: { lang: Lang }) {
         into volumes to notify.
       </p>
       <EfaDayWidget />
+<KeyIdea>
+        You trade in EFA blocks, but every trade is ultimately notified, delivered and settled <b>SP by SP</b>.
+      </KeyIdea>
 
       <h2>From long products to fine ones</h2>
       <p>The GB forward curve trades in big chunks first, then in finer and finer pieces as delivery gets closer:</p>
@@ -469,8 +421,7 @@ export const efaDay: NotionContent = {
     fr: "L'électricité GB se trade en EFA blocks de 4 heures qui commencent à 23:00 la veille, mais tout se livre et se règle en 48 Settlement Periods d'une demi-heure qui commencent à minuit.",
   },
   prereqs: ["how-big-is-a-megawatt", "whos-who"],
-  Simple,
-  Detailed,
+  Body,
   pitfalls: [
     {
       myth: { en: "“EFA block 1 on 16 September starts at midnight on the 16th.”", fr: "« L'EFA block 1 du 16 septembre commence à minuit le 16. »" },

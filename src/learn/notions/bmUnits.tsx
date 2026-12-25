@@ -46,7 +46,9 @@ function PrimarySecondary({ lang }: { lang: Lang }) {
   );
 }
 
-function Simple({ lang }: { lang: Lang }) {
+
+
+function Body({ lang }: { lang: Lang }) {
   const fr = lang === "fr";
   return (
     <>
@@ -66,8 +68,13 @@ function Simple({ lang }: { lang: Lang }) {
           </>
         )}
       </p>
+      <p>
+        {fr
+          ? "Le BMU est l'unité de compte de tout le reste : FPN, paramètres, BOD et BOA sont tous déclarés par BMU. Savoir lire son nom, c'est savoir où le chercher et qui porte son imbalance."
+          : "The BMU is the unit of account for everything else: FPN, parameters, BOD and BOAs are all declared per BMU. Reading its name tells you where to look it up and who carries its imbalance."}
+      </p>
       <BmuIdWidget />
-      <KeyIdea>
+<KeyIdea>
         <p>
           {fr ? (
             <>
@@ -82,24 +89,6 @@ function Simple({ lang }: { lang: Lang }) {
           )}
         </p>
       </KeyIdea>
-      <PrimarySecondary lang={lang} />
-      <Related slug="fpn">
-        {fr ? "Chaque BMU envoie son propre FPN : c'est à cette maille que NESO voit le système." : "Each BMU sends its own FPN: that's the level at which NESO sees the system."}
-      </Related>
-    </>
-  );
-}
-
-function Detailed({ lang }: { lang: Lang }) {
-  const fr = lang === "fr";
-  return (
-    <>
-      <p>
-        {fr
-          ? "Le BMU est l'unité de compte de tout le reste : FPN, paramètres, BOD et BOA sont tous déclarés par BMU. Savoir lire son nom, c'est savoir où le chercher et qui porte son imbalance."
-          : "The BMU is the unit of account for everything else: FPN, parameters, BOD and BOAs are all declared per BMU. Reading its name tells you where to look it up and who carries its imbalance."}
-      </p>
-      <BmuIdWidget />
       <h2>{fr ? "Primaire ou secondaire" : "Primary or secondary"}</h2>
       <PrimarySecondary lang={lang} />
       <ul>
@@ -162,6 +151,9 @@ function Detailed({ lang }: { lang: Lang }) {
           ? "Quand un petit site est dans le BMU du fournisseur, c'est le PPA qui dit qui paie l'imbalance au final."
           : "When a small site sits in its supplier's BMU, the PPA decides who ultimately pays the imbalance."}
       </Related>
+      <Related slug="fpn">
+        {fr ? "Chaque BMU envoie son propre FPN : c'est à cette maille que NESO voit le système." : "Each BMU sends its own FPN: that's the level at which NESO sees the system."}
+      </Related>
       <Fact title={fr ? "Un même parc, plusieurs BMU" : "One wind farm, several BMUs"}>
         <p>
           {fr
@@ -182,8 +174,7 @@ export const bmUnits: NotionContent = {
     fr: "Un BMU est la plus petite brique mesurable et pilotable séparément. Son préfixe dit comment il est raccordé, comment il est réglé et qui porte son imbalance.",
   },
   prereqs: ["bm-concept"],
-  Simple,
-  Detailed,
+  Body,
   pitfalls: [
     {
       myth: { en: "\"Every BMU is in the BM.\"", fr: "« Tout BMU participe au BM. »" },

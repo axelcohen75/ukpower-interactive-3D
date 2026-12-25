@@ -1,5 +1,5 @@
 /* eslint-disable react/only-export-components -- content module: exports one data object whose fields are its page components */
-import { Analogy, Fact, KeyIdea, NL, RealWorld, Related, Sources, type SourceLink } from "../components/blocks";
+import { Analogy, Fact, KeyIdea, RealWorld, Related, Sources, type SourceLink } from "../components/blocks";
 import { LossesWidget } from "../widgets/LossesWidget";
 import { PhaseWidget } from "../widgets/PhaseWidget";
 import type { Lang } from "../prefs";
@@ -113,82 +113,9 @@ function Facts({ lang }: { lang: Lang }) {
   );
 }
 
-function Simple({ lang }: { lang: Lang }) {
-  if (lang === "fr") {
-    return (
-      <>
-        <p>Trois faits physiques expliquent presque tout ce qui est structurel sur les marchés de l'électricité :</p>
-        <ul>
-          <li>
-            les pertes dans un câble suivent le <b>carré du courant</b>, d'où le transport à très haute tension ;
-          </li>
-          <li>
-            tension × courant ne donne des watts « utiles » que si les deux sont <b>en phase</b>, d'où la puissance
-            réactive ;
-          </li>
-          <li>
-            l'électricité est un <b>processus</b>, pas une substance : il n'y a rien à stocker entre production et
-            consommation.
-          </li>
-        </ul>
-        <Analogy>
-          <p>
-            Pense à de l'eau dans un tuyau. La tension, c'est la pression ; le courant, c'est le débit. Les frottements (la
-            chaleur perdue) grimpent très vite avec le débit. Pour livrer beaucoup d'eau loin, on pousse plus fort avec un
-            débit plus faible, plutôt que de faire couler un torrent.
-          </p>
-        </Analogy>
-        <LossesWidget />
-        <KeyIdea>
-          Même puissance, tension doublée : le courant est divisé par deux et les pertes par quatre. C'est toute la raison
-          d'être du réseau à 400 kV.
-        </KeyIdea>
-        <p>
-          Le deuxième fait, la puissance réactive, se voit dans la version détaillée. Le troisième est la racine physique de
-          la contrainte « aucun tampon » (voir <NL slug="power-is-different">ce qui rend l'électricité unique</NL>).
-        </p>
-        <Real lang={lang} />
-        <Facts lang={lang} />
-      </>
-    );
-  }
-  return (
-    <>
-      <p>Three physical facts explain almost everything structural about power markets:</p>
-      <ul>
-        <li>
-          losses in a cable grow with the <b>square of the current</b>, hence very high-voltage transmission;
-        </li>
-        <li>
-          voltage × current only gives "useful" watts when the two move <b>in step</b>, hence reactive power;
-        </li>
-        <li>
-          electricity is a <b>process</b>, not a substance: there's nothing to store between production and consumption.
-        </li>
-      </ul>
-      <Analogy>
-        <p>
-          Think of water in a pipe. Voltage is the pressure; current is the flow. Friction (the heat lost) climbs very fast
-          with the flow. To deliver a lot of water far away, you push harder with a smaller flow, rather than send a
-          torrent.
-        </p>
-      </Analogy>
-      <LossesWidget />
-      <KeyIdea>
-        Same power, double the voltage: the current halves and the losses fall by four. That's the whole reason the 400 kV
-        grid exists.
-      </KeyIdea>
-      <p>
-        The second fact, reactive power, is in the detailed version. The third is the physical root of the "no buffer"
-        constraint (see <NL slug="power-is-different">what makes power different</NL>).
-      </p>
-      <Real lang={lang} />
-      <Facts lang={lang} />
-    </>
-  );
-}
 
-function Detailed({ lang }: { lang: Lang }) {
+
+function Body({ lang }: { lang: Lang }) {
   if (lang === "fr") {
     return (
       <>
@@ -199,6 +126,13 @@ function Detailed({ lang }: { lang: Lang }) {
           puissance avec une tension deux fois plus haute et un courant deux fois plus faible : les pertes tombent au
           quart.
         </p>
+<Analogy>
+          <p>
+            Pense à de l'eau dans un tuyau. La tension, c'est la pression ; le courant, c'est le débit. Les frottements (la
+            chaleur perdue) grimpent très vite avec le débit. Pour livrer beaucoup d'eau loin, on pousse plus fort avec un
+            débit plus faible, plutôt que de faire couler un torrent.
+          </p>
+        </Analogy>
         <p>
           C'est toute la raison pour laquelle le transport tourne à des centaines de kV alors qu'une prise tourne à 230 V :
           minimiser le courant, donc les pertes, sur de longues distances. Comme le résume Power 101 : envoyer la même
@@ -207,6 +141,10 @@ function Detailed({ lang }: { lang: Lang }) {
           tournent autour de 5,9 % selon Power 101.
         </p>
         <LossesWidget />
+<KeyIdea>
+          Même puissance, tension doublée : le courant est divisé par deux et les pertes par quatre. C'est toute la raison
+          d'être du réseau à 400 kV.
+        </KeyIdea>
         <p>En GB, l'échelle des tensions ressemble à ceci :</p>
         <VoltageLadder lang={lang} />
         <Related slug="transmission">
@@ -275,6 +213,13 @@ function Detailed({ lang }: { lang: Lang }) {
         <b>R × I²</b>. Double the current and losses quadruple. Instead, you can send the same power at twice the voltage
         and half the current: losses fall to a quarter.
       </p>
+<Analogy>
+        <p>
+          Think of water in a pipe. Voltage is the pressure; current is the flow. Friction (the heat lost) climbs very fast
+          with the flow. To deliver a lot of water far away, you push harder with a smaller flow, rather than send a
+          torrent.
+        </p>
+      </Analogy>
       <p>
         That's the whole reason transmission runs at hundreds of kV while a socket runs at 230 V: minimise the current, and
         so the losses, over long distances. As Power 101 puts it: sending the same power at a higher voltage means lower
@@ -282,6 +227,10 @@ function Detailed({ lang }: { lang: Lang }) {
         distribution losses run near 5.9%, according to Power 101.
       </p>
       <LossesWidget />
+<KeyIdea>
+        Same power, double the voltage: the current halves and the losses fall by four. That's the whole reason the 400 kV
+        grid exists.
+      </KeyIdea>
       <p>In GB, the voltage ladder looks like this:</p>
       <VoltageLadder lang={lang} />
       <Related slug="transmission">
@@ -347,8 +296,7 @@ export const physics: NotionContent = {
     fr: "Trois faits physiques façonnent le marché : les pertes suivent le carré du courant, volts × ampères ne donne des watts réels que s'ils sont en phase, et l'électricité est un processus, pas un stock.",
   },
   prereqs: ["power-is-different"],
-  Simple,
-  Detailed,
+  Body,
   pitfalls: [
     {
       myth: { en: "“High voltage is a necessary evil.”", fr: "« La haute tension, c'est un mal nécessaire. »" },

@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import { usePrefs } from "../prefs";
 import { labHref } from "../router";
 
-export function Layout({ children }: { children: ReactNode }) {
+export function Layout({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   const lang = usePrefs((s) => s.lang);
   const setLang = usePrefs((s) => s.setLang);
   const theme = usePrefs((s) => s.theme);
@@ -42,7 +42,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
-      <main className="lr-main">{children}</main>
+      <main className={wide ? "lr-main lr-main-wide" : "lr-main"}>{children}</main>
       <footer className="lr-footer">
         {fr
           ? "Notes personnelles sur le marché électrique GB, à but pédagogique. Pas un conseil."

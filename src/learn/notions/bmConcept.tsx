@@ -48,7 +48,9 @@ function CompareTable({ lang }: { lang: Lang }) {
   );
 }
 
-function Simple({ lang }: { lang: Lang }) {
+
+
+function Body({ lang }: { lang: Lang }) {
   const fr = lang === "fr";
   return (
     <>
@@ -68,7 +70,22 @@ function Simple({ lang }: { lang: Lang }) {
           </>
         )}
       </p>
-      <Analogy>
+      <p>
+        {fr ? (
+          <>
+            Le BM est né avec <b>NETA</b>, le 27 mars 2001, en même temps que la <b>Balancing and Settlement Code</b>{" "}
+            (BSC), le règlement qui dit ce que les participants peuvent faire et comment ils sont réglés. <b>Elexon</b>{" "}
+            administre la BSC ; <b>NESO</b> exploite le système et accepte les bids et offers.
+          </>
+        ) : (
+          <>
+            The BM was born with <b>NETA</b> on 27 March 2001, together with the <b>Balancing and Settlement Code</b> (BSC),
+            the rulebook that says what participants can do and how they are settled. <b>Elexon</b> administers the BSC;{" "}
+            <b>NESO</b> runs the system and accepts bids and offers.
+          </>
+        )}
+      </p>
+<Analogy>
         <p>
           {fr
             ? "Le marché, ce sont les réservations du restaurant : tout est calé avant le service. Le BM, c'est la cuisine pendant le service : un plat manque, un client arrive en plus, et le chef (NESO) réajuste en direct avec ce qu'il a sous la main, en payant le prix que chacun demande."
@@ -76,7 +93,7 @@ function Simple({ lang }: { lang: Lang }) {
         </p>
       </Analogy>
       <BmChoiceWidget />
-      <KeyIdea>
+<KeyIdea>
         <p>
           {fr ? (
             <>
@@ -93,39 +110,6 @@ function Simple({ lang }: { lang: Lang }) {
           )}
         </p>
       </KeyIdea>
-      <CompareTable lang={lang} />
-      <Related slug="bm-step-by-step">
-        {fr
-          ? "La vue d'ensemble en six étapes, de la FPN à la facture, avec une batterie, un éolien et une CCGT."
-          : "The six-step overview, from FPN to the bill, with a battery, a wind farm and a CCGT."}
-      </Related>
-      <Related slug="efa-day">
-        {fr ? "La Gate Closure tombe une heure avant chaque Settlement Period : c'est là que le BM prend le relais." : "Gate Closure falls one hour before each Settlement Period: that's where the BM takes over."}
-      </Related>
-    </>
-  );
-}
-
-function Detailed({ lang }: { lang: Lang }) {
-  const fr = lang === "fr";
-  return (
-    <>
-      <p>
-        {fr ? (
-          <>
-            Le BM est né avec <b>NETA</b>, le 27 mars 2001, en même temps que la <b>Balancing and Settlement Code</b>{" "}
-            (BSC), le règlement qui dit ce que les participants peuvent faire et comment ils sont réglés. <b>Elexon</b>{" "}
-            administre la BSC ; <b>NESO</b> exploite le système et accepte les bids et offers.
-          </>
-        ) : (
-          <>
-            The BM was born with <b>NETA</b> on 27 March 2001, together with the <b>Balancing and Settlement Code</b> (BSC),
-            the rulebook that says what participants can do and how they are settled. <b>Elexon</b> administers the BSC;{" "}
-            <b>NESO</b> runs the system and accepts bids and offers.
-          </>
-        )}
-      </p>
-      <BmChoiceWidget />
       <h2>{fr ? "Pourquoi le système n'est jamais équilibré" : "Why the system is never balanced"}</h2>
       <ul>
         {fr ? (
@@ -212,6 +196,14 @@ function Detailed({ lang }: { lang: Lang }) {
           ? "Les prix des BOA acceptées alimentent le calcul du prix de cash-out : le BM fixe, en partie, le prix de ceux qui ne sont pas équilibrés."
           : "Accepted BOA prices feed the cash-out price calculation: the BM partly sets the price paid by those who are out of balance."}
       </Related>
+      <Related slug="bm-step-by-step">
+        {fr
+          ? "La vue d'ensemble en six étapes, de la FPN à la facture, avec une batterie, un éolien et une CCGT."
+          : "The six-step overview, from FPN to the bill, with a battery, a wind farm and a CCGT."}
+      </Related>
+      <Related slug="efa-day">
+        {fr ? "La Gate Closure tombe une heure avant chaque Settlement Period : c'est là que le BM prend le relais." : "Gate Closure falls one hour before each Settlement Period: that's where the BM takes over."}
+      </Related>
       <Fact title={fr ? "Une BOA est un message, confirmé par l'actif" : "A BOA is a message, confirmed by the asset"}>
         <p>
           {fr
@@ -232,8 +224,7 @@ export const bmConcept: NotionContent = {
     fr: "Une fois le marché fermé, NESO devient le seul acheteur et vendeur : il corrige les écarts en temps réel en acceptant des bids et des offers, chacun payé à son propre prix.",
   },
   prereqs: ["efa-day"],
-  Simple,
-  Detailed,
+  Body,
   pitfalls: [
     {
       myth: { en: "\"The BM is just another auction.\"", fr: "« Le BM, c'est une enchère comme une autre. »" },
