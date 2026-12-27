@@ -134,9 +134,21 @@ export const CHAPTERS: Chapter[] = [
       n("bod-ladder", "Bids, Offers & the BOD ladder", "Bids, offers & l'échelle BOD"),
       n("boas", "BOAs: instructions, spot points & delivery", "BOA : instructions, spot points & livraison"),
       n("constraints", "Technical and network constraints", "Contraintes techniques et réseau"),
-      n("ancillary-services", "Introduction to ancillary services", "Introduction aux ancillary services"),
       n("neso-trades", "NESO trades, PGBT, SO-to-SO & BSAD", "NESO trades, PGBT, SO-to-SO & BSAD"),
       n("system-stress", "System stress: from margin warnings to load shedding", "Tension système : des margin warnings au délestage"),
+    ],
+  },
+  {
+    id: "ancillary",
+    title: { en: "Ancillary services", fr: "Les ancillary services" },
+    blurb: {
+      en: "What NESO buys besides energy: frequency response, reserve, voltage, stability and restoration, and the auctions it uses to buy them.",
+      fr: "Ce que NESO achète en plus de l'énergie : réponse en fréquence, réserve, tension, stabilité et restauration, et les enchères qui servent à les acheter.",
+    },
+    notions: [
+      n("ancillary-services", "Ancillary services: the big picture", "Les ancillary services : vue d'ensemble"),
+      n("reverse-auction", "Reverse auctions: how NESO buys its services", "Les enchères inversées : comment NESO achète ses services"),
+      n("frequency-response", "Frequency response: DC, DM, DR", "La frequency response : DC, DM, DR"),
     ],
   },
   {
@@ -177,7 +189,49 @@ export const CHAPTERS: Chapter[] = [
       n("support-schemes", "Support schemes: CfD, RO & REGOs", "Mécanismes de soutien : CfD, RO & REGO"),
       n("cfd-impact", "Impact of CfDs on the market", "L'impact des CfD sur le marché"),
       n("capacity-market", "The Capacity Market", "Le Capacity Market"),
-      n("storage", "Storage assets", "Les actifs de stockage"),
+    ],
+  },
+  {
+    id: "bess-basics",
+    title: { en: "Understanding a battery", fr: "Comprendre une batterie" },
+    blurb: {
+      en: "Power, energy, duration, efficiency, cycling: the few numbers that decide what a battery can do.",
+      fr: "Puissance, énergie, durée, rendement, cyclage : les quelques chiffres qui décident de ce qu'une batterie peut faire.",
+    },
+    notions: [
+      n("storage", "Storage assets: batteries vs pumped hydro", "Les actifs de stockage : batteries vs pumped hydro"),
+      n("bess-specs", "MW, MWh, duration, efficiency: a battery's spec sheet", "MW, MWh, durée, rendement : la fiche technique d'une batterie"),
+      n("bess-soc", "State of charge, cycles and degradation", "State of charge, cycles et dégradation"),
+      n("bess-fleet-gb", "The GB battery fleet in figures", "Le parc de batteries GB en chiffres"),
+    ],
+  },
+  {
+    id: "bess-revenues",
+    title: { en: "How a battery makes money", fr: "Comment une batterie gagne de l'argent" },
+    blurb: {
+      en: "Wholesale arbitrage, the Balancing Mechanism, frequency response, reserve and the Capacity Market: one MW, several markets.",
+      fr: "Arbitrage wholesale, Balancing Mechanism, frequency response, réserve et Capacity Market : un seul MW, plusieurs marchés.",
+    },
+    notions: [
+      n("bess-revenue-stack", "A battery's revenue stack", "Le revenue stack d'une batterie"),
+      n("bess-arbitrage", "Wholesale arbitrage: day-ahead and intraday", "L'arbitrage wholesale : day-ahead et intraday"),
+      n("bess-bm", "Batteries in the BM: dispatch and skip rates", "Les batteries dans le BM : dispatch et skip rates"),
+      n("bess-ancillary", "Frequency response and reserve: stacking services", "Frequency response et réserve : stacker les services"),
+      n("bess-capacity-market", "The Capacity Market and de-rating", "Le Capacity Market et le de-rating"),
+    ],
+  },
+  {
+    id: "bess-operations",
+    title: { en: "Optimising and contracting a battery", fr: "Optimiser et contracter une batterie" },
+    blurb: {
+      en: "Who decides what the battery does every half-hour, the contracts that share the risk, and what storage can't solve.",
+      fr: "Qui décide de ce que fait la batterie chaque demi-heure, les contrats qui partagent le risque, et ce que le stockage ne résout pas.",
+    },
+    notions: [
+      n("bess-optimiser", "The optimiser's job (route-to-market)", "Le rôle de l'optimiseur (route-to-market)"),
+      n("bess-contracts", "Tolling, floors and revenue sharing", "Tolling, floors et partage de revenus"),
+      n("bess-colocation", "Co-location and hybrid sites", "Co-location et sites hybrides"),
+      n("bess-limits", "What batteries don't solve: long-duration storage", "Ce que les batteries ne résolvent pas : le stockage longue durée"),
     ],
   },
   {
@@ -282,15 +336,16 @@ export const PARTS: Part[] = [
       fr: "De la courbe forward au cash-out : tous les endroits où l'on trade, et qui prend le relais quand le marché ferme.",
     },
     intro: {
-      en: "A MWh can be sold years ahead, re-sold the day before, adjusted an hour before, moved by NESO in real time and settled by Elexon afterwards. This part follows it through each step, in order: the market clock, the products, the Balancing Mechanism, then imbalance.",
-      fr: "Un MWh peut être vendu des années à l'avance, revendu la veille, ajusté une heure avant, déplacé par NESO en temps réel puis réglé par Elexon après coup. Cette partie le suit à chaque étape, dans l'ordre : l'horloge du marché, les produits, le Balancing Mechanism, puis l'imbalance.",
+      en: "A MWh can be sold years ahead, re-sold the day before, adjusted an hour before, moved by NESO in real time and settled by Elexon afterwards. This part follows it through each step, in order: the market clock, the products, the Balancing Mechanism and the ancillary services NESO buys alongside it, then imbalance.",
+      fr: "Un MWh peut être vendu des années à l'avance, revendu la veille, ajusté une heure avant, déplacé par NESO en temps réel puis réglé par Elexon après coup. Cette partie le suit à chaque étape, dans l'ordre : l'horloge du marché, les produits, le Balancing Mechanism et les ancillary services que NESO achète à côté, puis l'imbalance.",
     },
     questions: [
       { en: "What's the difference between a forward, a day-ahead auction and continuous intraday?", fr: "Quelle différence entre un forward, une enchère day-ahead et l'intraday continu ?" },
       { en: "Why does NESO become the only buyer and seller one hour before delivery?", fr: "Pourquoi NESO devient-il le seul acheteur et vendeur une heure avant la livraison ?" },
+      { en: "How does NESO buy frequency response, and why do batteries win most of it?", fr: "Comment NESO achète-t-il la frequency response, et pourquoi les batteries en remportent-elles l'essentiel ?" },
       { en: "Who pays when an asset doesn't deliver what it sold?", fr: "Qui paie quand un actif ne livre pas ce qu'il a vendu ?" },
     ],
-    chapters: ["gb-architecture", "trading", "balancing", "imbalance"],
+    chapters: ["gb-architecture", "trading", "balancing", "ancillary", "imbalance"],
   },
   {
     id: "money",
@@ -312,8 +367,27 @@ export const PARTS: Part[] = [
     chapters: ["contracts", "assets", "res-trading"],
   },
   {
-    id: "stress",
+    id: "batteries",
     roman: "V",
+    title: { en: "Batteries", fr: "Les batteries" },
+    tagline: {
+      en: "The asset that lives off volatility: what a battery is, the markets it plays in, and who runs it.",
+      fr: "L'actif qui vit de la volatilité : ce qu'est une batterie, les marchés où elle joue, et qui la pilote.",
+    },
+    intro: {
+      en: "A battery produces nothing: it moves energy in time and sells speed. That makes it the asset that touches every market seen so far, from day-ahead spreads to the BM, frequency response and the Capacity Market. This part starts with the spec sheet, then stacks its revenues, and ends with how it is optimised and contracted.",
+      fr: "Une batterie ne produit rien : elle déplace de l'énergie dans le temps et vend de la vitesse. C'est donc l'actif qui touche tous les marchés vus jusqu'ici, des spreads day-ahead au BM, à la frequency response et au Capacity Market. Cette partie commence par la fiche technique, empile ensuite ses revenus, et finit par la façon dont elle est optimisée et contractée.",
+    },
+    questions: [
+      { en: "Why is a 50 MW / 100 MWh battery called a two-hour battery?", fr: "Pourquoi une batterie de 50 MW / 100 MWh est-elle appelée une batterie de deux heures ?" },
+      { en: "Where does a GB battery's revenue come from, and why has the mix changed so fast?", fr: "D'où viennent les revenus d'une batterie GB, et pourquoi le mix a-t-il changé si vite ?" },
+      { en: "What does an optimiser do, and how is the risk shared with the owner?", fr: "Que fait un optimiseur, et comment le risque est-il partagé avec le propriétaire ?" },
+    ],
+    chapters: ["bess-basics", "bess-revenues", "bess-operations"],
+  },
+  {
+    id: "stress",
+    roman: "VI",
     title: { en: "When the system gets tight", fr: "Quand le système se tend" },
     tagline: {
       en: "Cold snaps, wind droughts, heatwaves, eclipses: each one playable in the 3D Lab.",

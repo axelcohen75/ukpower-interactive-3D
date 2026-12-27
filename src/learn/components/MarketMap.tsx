@@ -143,7 +143,7 @@ const STATIONS: Station[] = [
       en: "The wind eases: the farm produces 45 MWh after selling 50.",
       fr: "Le vent faiblit : le parc produit 45 MWh alors qu'il en a vendu 50.",
     },
-    notions: ["efa-day", "frequency", "ancillary-services"],
+    notions: ["efa-day", "frequency", "ancillary-services", "frequency-response"],
   },
   {
     id: "imbalance",
